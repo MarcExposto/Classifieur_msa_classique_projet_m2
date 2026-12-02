@@ -1,58 +1,124 @@
-# Classifieur_msa_classique_projet_m2
-Classifieur arabe classique / arabe standard moderne (MSA) sur le corpus OpenITI : comparaison d’un modèle à n-grammes et de CAMeLBERT, avec contrôle des biais d’auteur et de thème. Projet de TAL M2 pour les langues peu dotées.
+# Classifieur arabe classique / arabe standard moderne
 
+Projet de Master 2 TAL (cours « TAL pour les langues peu dotées »).
+Équipe : Mehimda Anès, Exposto Marc, Yaya Sara.
 
-## Question idées
+## Le projet en bref
 
-Peut-on distinguer automatiquement l'arabe classique de la MSA, sans que le modèle
-apprenne le thème ou l'auteur à la place ?
+L'arabe s'écrit sous deux grandes formes :
+
+- l'**arabe classique** (CA), la langue des textes anciens : Coran, poésie, histoire, droit, du VIIe au XIXe siècle ;
+- l'**arabe standard moderne** (MSA), la langue écrite d'aujourd'hui : presse, livres, administration.
+
+Les deux se ressemblent beaucoup : même alphabet, même grammaire de base, une grande partie du vocabulaire en commun. Nous construisons un programme qui lit un extrait de texte de 100 mots et dit s'il est en arabe classique ou en arabe moderne.
+
+La difficulté n'est pas seulement d'obtenir un bon score. Un programme peut avoir un très bon score pour de mauvaises raisons : reconnaître l'auteur, le sujet (religion contre actualité) ou la façon dont le texte a été édité, au lieu de reconnaître la langue. Une bonne partie du projet consiste à repérer et empêcher ces raccourcis.
+
+## Questions de recherche
+
+Peut-on distinguer automatiquement l'arabe classique de la MSA, sans que le modèle apprenne le thème ou l'auteur à la place ?
 
 - **Q1.** Un modèle simple (n-grammes de caractères + SVM) suffit-il ?
-- **Q2.** Un modèle pré-entraîné (CAMeLBERT, version MSA et version CA) fait-il mieux, surtout avec peu de données ?
-- **Q3.** Le classifieur repose-t-il sur la variété de langue, ou sur le thème, l'auteur et les voyelles ?
+- **Q2.** Un modèle pré-entraîné (CAMeLBERT, version MSA et version classique) fait-il mieux, surtout avec peu de données ?
+- **Q3.** Le classifieur repose-t-il sur la variété de langue, ou sur le thème, l'auteur et les conventions d'édition ?
 
-## Données Corpus
+Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 
-Le dépôt **ne contient pas les textes** (pas le droit avec les licences ):
+## Où en est le projet
+
+| Étape | État |
+|---|---|
+| Audit du corpus OpenITI | fait |
+| Sélection des œuvres et étiquetage CA / MSA | fait |
+| Nettoyage des textes et découpage en passages de 100 mots | fait (200 276 passages) |
+| Partitions entraînement / validation / test | fait |
+| Modèles simples (M0, M1, M2) et expérience E1 | à faire |
+| Modèles CAMeLBERT (M3, M4) | à faire |
+| Autres expériences (E2 à E6) | à faire |
+
+## Les données
+
+Les textes viennent d'**OpenITI**, une grande bibliothèque numérique de textes arabes anciens et modernes (version 2025.1.9).
+
+**Comment on sait si un texte est classique ou moderne ?** On regarde l'année de mort de son auteur, en calendrier de l'hégire. Elle figure au début de l'identifiant de chaque texte : `0310Tabari` = al-Ṭabarī, mort en 310 de l'hégire (vers 923).
+
+- **CA** : auteur mort avant 1200 H (vers 1786) ;
+- **MSA** : auteur mort après 1350 H (vers 1932) ;
+- auteurs morts entre les deux : exclus, car c'est une période de transition où la frontière est floue.
+
+Cette règle a des pièges (dates conventionnelles, textes anciens publiés sous le nom de leur éditeur moderne) : ils sont décrits dans le [journal des décisions](docs/decisions.md).
+
+**Le dépôt ne contient pas les textes**, car leurs licences n'autorisent pas à les redistribuer. Il contient les scripts pour les télécharger et les préparer, et les listes d'identifiants des extraits utilisés.
 
 | Source | Rôle | Lien |
 |---|---|---|
-| OpenITI, versions principales | Entraînement et test (CA et MSA) | https://doi.org/10.5281/zenodo.7764025 |
-| KSUCCA | Test externe CA | https://sourceforge.net/projects/ksucca-corpus |
-| OSIAN | Test externe MSA | https://aclanthology.org/W19-4619/ |
+| OpenITI 2025.1.9 | Entraînement et test (CA et MSA) | https://doi.org/10.5281/zenodo.7764025 |
+| KSUCCA | Test externe, arabe classique (prévu) | https://sourceforge.net/projects/ksucca-corpus |
+| OSIAN | Test externe, arabe moderne de presse (prévu) | https://aclanthology.org/W19-4619/ |
 
-**Étiquetage.** L'etiquetage des donnée ( aconfirmer) La classe vient de l'année de mort de l'auteur, en hégire, lue dans
-l'identifiant OpenITI (`0310Tabari` = mort en 310 H) :
+## Comment fonctionne le système
 
-- CA : auteur mort avant 1200 H ;
-- MSA : auteur mort après 1350 H ;
-- auteurs morts entre 1200 et 1350 H : exclus (période de transition).(possible dans inclure si pas assez de donnée dans une partie ou l'autre)
+1. **Audit** : on compte combien de textes, d'auteurs et de mots on a pour chaque classe.
+2. **Sélection** : on garde les œuvres utilisables et on leur donne l'étiquette CA ou MSA.
+3. **Préparation** : on nettoie les textes (balises techniques, numéros de page, notes d'éditeur, chiffres) et on les découpe en passages de 100 mots.
+4. **Partitions** : on sépare les passages en trois groupes : entraînement (pour apprendre), validation (pour régler les modèles) et test (pour la note finale). Un même auteur n'apparaît jamais dans deux groupes.
+5. **Modèles et évaluation** (à venir) : on entraîne plusieurs modèles et on compare leurs résultats.
 
-## Utilisation
+Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](docs/pipeline.md).
+
+## Organisation du dépôt
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| `src/` | les scripts Python, un par étape |
+| `docs/pipeline.md` | les étapes du système et les commandes pour les relancer |
+| `docs/decisions.md` | les difficultés rencontrées et les choix faits, avec leurs raisons |
+| `docs/glossaire.md` | les termes techniques expliqués simplement |
+| `manifests/` | les listes d'identifiants : œuvres retenues (`works.csv`) et passages de chaque partition (`E1A_*.csv`, `E1B_*.csv`) |
+| `results/audit/` | les résultats de l'audit du corpus |
+| `results/figures/`, `results/metrics/` | graphiques et scores (vides pour l'instant) |
+| `configs/`, `tests/`, `annotations/` | réglages, tests automatiques et annotations manuelles (vides pour l'instant) |
+| `data/` | les textes téléchargés et préparés ; **absent du dépôt**, chacun le recrée chez soi |
+| `requirements.txt` | les bibliothèques Python nécessaires |
+| `organisation.docx` | répartition du travail dans l'équipe |
+
+## Lancer le projet
+
+Il faut Python 3.9 ou plus récent et environ 15 Go d'espace disque.
 
 ```bash
-python nom_script.py
-python 
+# 1. Installer les bibliothèques
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# 2. Télécharger les données OpenITI (2,9 Go)
+mkdir -p data/raw
+curl -L -o data/raw/OpenITI_metadata_2025-1-9_pri.tsv \
+  https://zenodo.org/api/records/18613982/files/OpenITI_metadata_2025-1-9_pri.tsv/content
+curl -L -o data/raw/OpenITI-pri-data_v9.zip \
+  https://zenodo.org/api/records/18613982/files/OpenITI-pri-data_v9.zip/content
+
+# 3. Lancer les étapes dans l'ordre
+.venv/bin/python src/audit_corpus.py --meta data/raw/OpenITI_metadata_2025-1-9_pri.tsv
+.venv/bin/python src/select_works.py --meta data/raw/OpenITI_metadata_2025-1-9_pri.tsv
+.venv/bin/python src/build_passages.py --zip data/raw/OpenITI-pri-data_v9.zip
+.venv/bin/python src/split_dataset.py
 ```
 
+La préparation des passages prend une dizaine de minutes. Relancer ces commandes redonne exactement les mêmes fichiers.
+
 ## Références
-(article déja dans la presentation)
+
 - Alkhazi & Teahan (2017). *Classifying and Segmenting Classical and Modern Standard Arabic using Minimum Cross-Entropy.* IJACSA 8(4).
 - Belinkov et al. (2019). *Studying the History of the Arabic Language: Language Technology and a Large-Scale Historical Corpus.* Language Resources and Evaluation.
 - Inoue et al. (2021). *The Interplay of Variant, Size, and Task Type in Arabic Pre-trained Language Models.* WANLP.
 - Alhathloul & Ahmad (2026). *Automatic Classification of Arabic Literature into Historical Eras.* arXiv:2601.16138.
-  
-(Autre article et reference)
-
--
--
 
 ## Licences
 
 - **Code** : MIT (voir `LICENSE`).
-- **Données utilisé** : non incluses, chaque source garde sa licence.
+- **Données** : non incluses, chaque source garde sa licence.
   - OpenITI : CC BY-NC-SA 4.0
   - KSUCCA : CC BY-NC 2.0
   - OSIAN : CC BY-NC 4.0
-- **Fichiers dérivés** (identifiants des passages, annotations de genre) : CC BY-NC-SA 4.0, comme OpenITI.
-
+- **Fichiers dérivés** (identifiants des passages, annotations) : CC BY-NC-SA 4.0, comme OpenITI.

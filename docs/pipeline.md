@@ -1,7 +1,7 @@
 # Chaîne de traitement
 
 Ce document décrit les étapes du système, dans l'ordre, avec les commandes pour les relancer.
-Les raisons des choix sont dans `docs/decisions.md` (références D01, D02…).
+Les raisons des choix sont dans `docs/decisions.md` (références D01, D02…), et les termes techniques sont expliqués dans `docs/glossaire.md`.
 
 ## Vue d'ensemble
 
