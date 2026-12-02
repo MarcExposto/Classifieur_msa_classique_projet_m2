@@ -103,6 +103,23 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
   - **E1-A** : mêmes passages et mêmes tailles qu'E1-B, mais répartis au hasard ; les auteurs sont alors partagés entre partitions, ce qui est le but de la comparaison.
 - **Justification :** empêcher le modèle de reconnaître les auteurs (cahier des charges, § 9) ; comparer E1-A et E1-B à volume égal.
 - **Limite :** seuls les doublons exacts sont retirés ; les quasi-doublons (même ḥadīth avec de légères variantes) restent possibles entre auteurs.
+- **Résultat :** 200 276 passages construits (146 441 CA, 53 835 MSA), 54 doublons exacts supprimés.
+
+  | Partition | Passages par classe | Auteurs CA | Auteurs MSA |
+  |---|---:|---:|---:|
+  | Entraînement | 20 655 | 1 531 | 396 |
+  | Validation | 4 660 | 326 | 85 |
+  | Test | 4 395 | 326 | 85 |
+
+  Les critères de faisabilité du cahier des charges (§ 5.4) sont largement dépassés : 85 auteurs MSA en test pour un minimum de 5.
+- **Statut :** proposée.
+
+## D11 — Conventions orthographiques des sources
+
+- **Date :** 02/12/2026
+- **Difficulté :** en relisant des passages, on trouve des graphies propres à certaines éditions, par exemple « وفى » (alif maqṣūra à la place du yāʾ final), courante dans les livres égyptiens de la fondation Hindawi (classe MSA).
+- **Décision :** pas de normalisation dans la version principale ; ces graphies sont à surveiller dans l'analyse des erreurs et des traits (E6). Si elles ressortent parmi les traits discriminants, une variante normalisée (ى → ي, alif hamzés → ا) sera testée dans E2.
+- **Justification :** ne pas effacer de vraies caractéristiques sans preuve qu'elles faussent le modèle (cahier des charges, § 6.5).
 - **Statut :** proposée.
 
 ---

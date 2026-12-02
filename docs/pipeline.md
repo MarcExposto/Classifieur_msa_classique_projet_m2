@@ -100,6 +100,14 @@ Test rapide sur quelques œuvres : ajouter `--limite 20`.
 
 Les fichiers `manifests/E1A_*.csv` et `manifests/E1B_*.csv` ne contiennent que des identifiants : ils peuvent être publiés.
 
+Résultat sur le corpus complet (200 276 passages, 54 doublons supprimés) :
+
+| Partition | Passages CA | Passages MSA | Auteurs CA | Auteurs MSA |
+|---|---:|---:|---:|---:|
+| Entraînement | 20 655 | 20 655 | 1 531 | 396 |
+| Validation | 4 660 | 4 660 | 326 | 85 |
+| Test | 4 395 | 4 395 | 326 | 85 |
+
 ## 5. Modèles et évaluation
 
 À venir : M0 (baseline naïve), M1 (n-grammes de caractères + SVM), M2 (n-grammes de mots + régression logistique), M3 et M4 (CAMeLBERT).
