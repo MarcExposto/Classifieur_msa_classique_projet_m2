@@ -54,9 +54,46 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Limite :** style de traduction possiblement différent de la MSA rédigée directement ; à signaler dans les limites et à surveiller dans l'analyse d'erreurs.
 - **Statut :** proposée.
 
+## D07 — Absence de vocalisation dans OpenITI
+
+- **Date :** 02/12/2026
+- **Difficulté :** sur un échantillon de 100 œuvres par classe, le taux de ḥarakāt est nul dans les deux classes : les versions principales d'OpenITI (étiquette `CLEANED_VERSION`) sont déjà dévocalisées.
+- **Décision :** la suppression des ḥarakāt reste dans le prétraitement par sécurité, mais l'expérience E2 ne compare plus « avec ou sans voyelles ». Elle compare les passages avec et sans ponctuation (colonnes `text_clean` et `text_nopunct`).
+- **Justification :** le biais de vocalisation prévu dans la présentation (slide 19) ne se pose pas avec ce corpus ; la ponctuation, ajoutée par les éditeurs modernes dans les deux classes, reste un indice éditorial possible.
+- **Statut :** proposée.
+
+## D08 — Ajouts éditoriaux qui trahissent la classe
+
+- **Date :** 02/12/2026
+- **Difficulté :** mesures pour 1 000 mots, sur 100 œuvres par classe :
+
+  | Indice | CA | MSA |
+  |---|---:|---:|
+  | Chiffres | 33 | 73 |
+  | Appels de note « (1) » | 0,5 | 2,3 |
+  | Chiffre collé à un mot (appel de note) | 0,03 | 0,28 |
+  | Références coraniques « [الحج: 52] » | 0,32 | 0,04 |
+  | Mots en lettres latines | 2,0 | 4,2 |
+
+  Ces indices viennent des éditions et des numérisations, pas de la langue : le modèle pourrait classer à partir d'eux.
+- **Décision :** suppression dans tous les passages (`src/build_passages.py`) des chiffres, des appels de note, des références entre crochets contenant un chiffre, des lettres latines, des crochets, accolades et guillemets, et des noms de mètres poétiques ajoutés par les éditeurs (« البحر : طويل »). Le balisage OpenITI est retiré (pages, jalons `ms`, étiquettes `@…@`, séparateurs de vers `%~%`, titres `###`).
+- **Conséquence :** le cahier des charges prévoyait ces traitements dans la variante P2 ; ils passent dans la version principale. Les dates disparaissent aussi (« سنة » reste seul).
+- **Limite :** quelques défauts des fichiers sources restent (mots coupés, comme « ف ستقلت »).
+- **Statut :** proposée.
+
+## D09 — Découpage en passages
+
+- **Date :** 02/12/2026
+- **Décision :**
+  - passages de 100 mots consécutifs, sans chevauchement, à l'intérieur d'une même section (entre deux titres `###`) ; la fin d'une section trop courte est ignorée ;
+  - les 5 % du début et de la fin de chaque œuvre sont ignorés (introductions d'éditeur, index, tables) ;
+  - 30 passages au plus par œuvre, tirés au hasard (graine 42) ; le plafond par auteur sera appliqué au moment du découpage en partitions.
+- **Justification :** longueur fixée par le cahier des charges ; ne pas mélanger des sections éloignées ; limiter le volume (706 M de mots en CA) sans perdre la diversité des œuvres.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D06.
-- Nettoyage des textes : balises OpenITI, notes et introductions d'éditeurs (à documenter après inspection des fichiers).
+- Validation par l'équipe des décisions D01 à D09.
+- Plafond de passages par auteur et partitions par auteur.
