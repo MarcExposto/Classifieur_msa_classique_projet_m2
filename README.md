@@ -30,7 +30,7 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 |---|---|
 | Audit du corpus OpenITI | fait |
 | Sélection des œuvres et étiquetage CA / MSA | fait |
-| Nettoyage des textes et découpage en passages de 100 mots | fait (200 256 passages) |
+| Nettoyage des textes et découpage en passages de 100 mots | fait (200 255 passages) |
 | Partitions entraînement / validation / test | fait |
 | Modèles simples (M0, M1, M2) et expérience E1 (biais d'auteur) | fait : F1 macro 0,88 sur des auteurs jamais vus |
 | Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |

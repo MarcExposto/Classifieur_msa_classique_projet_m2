@@ -102,11 +102,11 @@ Test rapide sur quelques œuvres : ajouter `--limite 20`.
 
 Les fichiers `manifests/E1A_*.csv` et `manifests/E1B_*.csv` ne contiennent que des identifiants : ils peuvent être publiés.
 
-Résultat sur le corpus complet (200 256 passages, 67 doublons supprimés) :
+Résultat sur le corpus complet (200 255 passages, 62 doublons supprimés) :
 
 | Partition | Passages CA | Passages MSA | Auteurs CA | Auteurs MSA |
 |---|---:|---:|---:|---:|
-| Entraînement | 20 651 | 20 651 | 1 524 | 396 |
+| Entraînement | 20 656 | 20 656 | 1 524 | 396 |
 | Validation | 4 658 | 4 658 | 326 | 85 |
 | Test | 4 394 | 4 394 | 329 | 85 |
 
@@ -144,7 +144,15 @@ Option `--texte text_nopunct` : même chose sans ponctuation (expérience E2).
 
 Entraîne M1 et M2 sur 100, 250, 500, 1 000, 3 000, 10 000 passages par classe puis sur tout l'entraînement E1-B, avec la même validation et le même test. Les sous-ensembles sont imbriqués ; jusqu'à 1 000, le tirage est répété avec trois graines. Sorties : `results/metrics/E5_classic.json` et `results/figures/E5_courbe.png`.
 
-## 7. À venir
+## 7. Analyse de la formule de bénédiction chiite
+
+```bash
+.venv/bin/python src/analyse_formule.py --modele M1
+```
+
+Mesure la part des passages qui contiennent « عليه وآله » ou « وآله وسلم » dans chaque classe, les résultats du modèle avec et sans cette formule, et la part des erreurs qu'elle concerne (décision D13). Sortie : `results/metrics/E1B_M1_formule.json`.
+
+## 8. À venir
 
 M3 et M4 (CAMeLBERT), expériences E2, E3, E4, E6.
 

@@ -103,11 +103,11 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
   - **E1-A** : mêmes passages et mêmes tailles qu'E1-B, mais répartis au hasard ; les auteurs sont alors partagés entre partitions, ce qui est le but de la comparaison.
 - **Justification :** empêcher le modèle de reconnaître les auteurs (cahier des charges, § 9) ; comparer E1-A et E1-B à volume égal.
 - **Limite :** seuls les doublons exacts sont retirés ; les quasi-doublons (même ḥadīth avec de légères variantes) restent possibles entre auteurs.
-- **Résultat (après D12) :** 200 256 passages construits (146 427 CA, 53 829 MSA), 67 doublons exacts supprimés.
+- **Résultat (après D12 et D13) :** 200 255 passages construits (146 426 CA, 53 829 MSA), 62 doublons exacts supprimés.
 
   | Partition | Passages par classe | Auteurs CA | Auteurs MSA |
   |---|---:|---:|---:|
-  | Entraînement | 20 651 | 1 524 | 396 |
+  | Entraînement | 20 656 | 1 524 | 396 |
   | Validation | 4 658 | 326 | 85 |
   | Test | 4 394 | 329 | 85 |
 
@@ -137,18 +137,18 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Date :** 02/12/2026
 - **Difficulté :** parmi les 30 traits MSA les plus forts de M2 (E1-B, après D12), plusieurs ne relèvent pas de la variété de langue :
   - restes de références : « ج » seul (tome sans page), « و و » (de « 3 و 4 »), « سنة » (année dont le chiffre a été retiré) ;
-  - formule de bénédiction surtout chiite (« صلى الله عليه وآله وسلم ») : « وآله وسلم », « عليه وآله ». Beaucoup de textes modernes d'OpenITI sont des ouvrages savants chiites (auteurs datés 1450 H notamment) ; le modèle associe en partie ce courant religieux à la MSA ;
+  - formule de bénédiction surtout chiite (« صلى الله عليه وآله وسلم ») : « وآله وسلم », « عليه وآله » ; on craignait que le modèle associe ce courant religieux à la MSA ;
   - indices de genre : « ترجمه » (traductions), « اللي » (dialecte dans les romans).
-- **Options :**
-  1. retirer « ج » suivi d'un nombre et les intervalles « N و N » avant la suppression des chiffres (même logique que D12) ;
-  2. pour la formule chiite : soit la neutraliser (remplacer « عليه وآله وسلم » par « عليه وسلم »), soit la garder et la discuter comme biais de corpus dans les limites ;
-  3. « سنة », « ترجمه », « اللي » : à garder (vrais mots), à discuter dans l'analyse des traits.
-- **Décision :** en attente de l'équipe. Les résultats actuels sont présentés avec ces réserves.
-- **Statut :** à décider.
+- **Décision :**
+  1. **restes de références : retirés.** Avant la suppression des chiffres, on retire aussi « ج » suivi d'un nombre (tome cité sans page) et les intervalles de numéros (« 3 و 4 », « 12-15 »). Même logique que D12. Tout est recalculé.
+  2. **formule chiite : gardée et mesurée** (`src/analyse_formule.py`). Résultat : elle figure dans 3,1 % des passages CA et 3,0 % des passages MSA de l'entraînement, donc elle ne peut pas servir de raccourci à elle seule. Les passages qui la contiennent sont en revanche plus difficiles dans les deux classes (M1 : 79 % de bonnes réponses en CA contre 93 % sans formule ; 61 % en MSA contre 86 %), et représentent 85 des 1 002 erreurs de M1 (8,5 %). Ce sont des textes religieux chiites des deux époques, au style proche. À présenter dans l'analyse des erreurs comme un sous-ensemble difficile, pas comme un biais.
+  3. **« سنة », « ترجمه », « اللي » : gardés** (vrais mots), à discuter dans l'analyse des traits (E6).
+- **Résultat :** « ج » disparaît des traits discriminants. « و و » reste parmi eux, mais ne vient plus de références : ce sont des listes de lettres dans quelques dictionnaires (60 passages au total, dont 12 dans un seul ouvrage). Scores quasi inchangés : M1 en E1-B passe de 0,884 à 0,886.
+- **Statut :** proposée.
 
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D12, et choix pour D13.
+- Validation par l'équipe des décisions D01 à D13.
 - Repérage des quasi-doublons entre auteurs.
