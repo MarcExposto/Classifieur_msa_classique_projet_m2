@@ -91,9 +91,23 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Justification :** longueur fixée par le cahier des charges ; ne pas mélanger des sections éloignées ; limiter le volume (706 M de mots en CA) sans perdre la diversité des œuvres.
 - **Statut :** proposée.
 
+## D10 — Plafond par auteur et partitions
+
+- **Date :** 02/12/2026
+- **Difficulté :** quelques auteurs très productifs pèseraient beaucoup plus que les autres ; la classe CA compte environ 4 fois plus d'auteurs que la classe MSA ; un même texte peut apparaître dans plusieurs œuvres (ḥadīth, citations).
+- **Décision (`src/split_dataset.py`) :**
+  - suppression des passages au texte identique, toutes œuvres confondues ;
+  - 100 passages au plus par auteur, tirés tour à tour dans chacune de ses œuvres ;
+  - **E1-B** : les auteurs de chaque classe sont répartis 70 / 15 / 15 entre entraînement, validation et test (graine 42) ; aucun auteur ni aucune œuvre n'est partagé entre partitions, et le script s'arrête s'il en détecte ;
+  - dans chaque partition, la classe la plus nombreuse est sous-échantillonnée pour avoir autant de passages CA que MSA ;
+  - **E1-A** : mêmes passages et mêmes tailles qu'E1-B, mais répartis au hasard ; les auteurs sont alors partagés entre partitions, ce qui est le but de la comparaison.
+- **Justification :** empêcher le modèle de reconnaître les auteurs (cahier des charges, § 9) ; comparer E1-A et E1-B à volume égal.
+- **Limite :** seuls les doublons exacts sont retirés ; les quasi-doublons (même ḥadīth avec de légères variantes) restent possibles entre auteurs.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D09.
-- Plafond de passages par auteur et partitions par auteur.
+- Validation par l'équipe des décisions D01 à D10.
+- Repérage des quasi-doublons entre auteurs.
