@@ -1,0 +1,5 @@
+classe,auteurs,oeuvres,versions,mots,mots_median_par_auteur,part_top10_auteurs,versions_ocr_non_corrige
+CA,2434,6083,6083,746324923,57984,0.131,463
+INDET,8,2,48,39303,1784,1.0,0
+MSA,610,1903,1903,210202098,88893,0.225,14
+TRANSITION,329,769,769,121976832,82066,0.367,8

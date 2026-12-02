@@ -1,0 +1,12 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+torch
+transformers
+datasets
+camel-tools
+pytest

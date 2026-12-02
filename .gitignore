@@ -1,0 +1,23 @@
+# Donnees (licences : textes non redistribuables)
+data/
+*.parquet
+*.jsonl
+
+# Modeles et checkpoints
+models/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Systeme / editeurs
+.DS_Store
+.vscode/
+.idea/
