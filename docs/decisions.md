@@ -103,13 +103,13 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
   - **E1-A** : mêmes passages et mêmes tailles qu'E1-B, mais répartis au hasard ; les auteurs sont alors partagés entre partitions, ce qui est le but de la comparaison.
 - **Justification :** empêcher le modèle de reconnaître les auteurs (cahier des charges, § 9) ; comparer E1-A et E1-B à volume égal.
 - **Limite :** seuls les doublons exacts sont retirés ; les quasi-doublons (même ḥadīth avec de légères variantes) restent possibles entre auteurs.
-- **Résultat :** 200 276 passages construits (146 441 CA, 53 835 MSA), 54 doublons exacts supprimés.
+- **Résultat (après D12) :** 200 256 passages construits (146 427 CA, 53 829 MSA), 67 doublons exacts supprimés.
 
   | Partition | Passages par classe | Auteurs CA | Auteurs MSA |
   |---|---:|---:|---:|
-  | Entraînement | 20 655 | 1 531 | 396 |
-  | Validation | 4 660 | 326 | 85 |
-  | Test | 4 395 | 326 | 85 |
+  | Entraînement | 20 651 | 1 524 | 396 |
+  | Validation | 4 658 | 326 | 85 |
+  | Test | 4 394 | 329 | 85 |
 
   Les critères de faisabilité du cahier des charges (§ 5.4) sont largement dépassés : 85 auteurs MSA en test pour un minimum de 5.
 - **Statut :** proposée.
@@ -129,11 +129,26 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Décision :** retirer les références entières **avant** de supprimer les chiffres : toute parenthèse contenant un chiffre, les formes « ج 3 ص 45 » et « ص 12 », les dates suivies de « هـ », « ه » ou « م ». Les passages, partitions et résultats sont recalculés.
 - **Justification :** même raison que D08 : ce sont des conventions d'édition, pas des traits de la langue.
 - **Intérêt pour le rapport :** exemple concret de l'importance de l'analyse des traits (E6) : sans elle, le score aurait été accepté tel quel. Les traits CA en tête (« ثنا », « حدثنا », « نا » : formules de transmission des ḥadīth ; « قوله », « فصل ») sont, eux, des traits réels de la langue et des genres classiques.
+- **Résultat :** après recalcul, les scores ne changent presque pas (M1 en E1-B : 0,886 avant, 0,884 après). Les références ne faisaient donc pas le score, mais elles faussaient la liste des traits discriminants.
 - **Statut :** proposée.
+
+## D13 — Indices restants après D12
+
+- **Date :** 02/12/2026
+- **Difficulté :** parmi les 30 traits MSA les plus forts de M2 (E1-B, après D12), plusieurs ne relèvent pas de la variété de langue :
+  - restes de références : « ج » seul (tome sans page), « و و » (de « 3 و 4 »), « سنة » (année dont le chiffre a été retiré) ;
+  - formule de bénédiction surtout chiite (« صلى الله عليه وآله وسلم ») : « وآله وسلم », « عليه وآله ». Beaucoup de textes modernes d'OpenITI sont des ouvrages savants chiites (auteurs datés 1450 H notamment) ; le modèle associe en partie ce courant religieux à la MSA ;
+  - indices de genre : « ترجمه » (traductions), « اللي » (dialecte dans les romans).
+- **Options :**
+  1. retirer « ج » suivi d'un nombre et les intervalles « N و N » avant la suppression des chiffres (même logique que D12) ;
+  2. pour la formule chiite : soit la neutraliser (remplacer « عليه وآله وسلم » par « عليه وسلم »), soit la garder et la discuter comme biais de corpus dans les limites ;
+  3. « سنة », « ترجمه », « اللي » : à garder (vrais mots), à discuter dans l'analyse des traits.
+- **Décision :** en attente de l'équipe. Les résultats actuels sont présentés avec ces réserves.
+- **Statut :** à décider.
 
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D10.
+- Validation par l'équipe des décisions D01 à D12, et choix pour D13.
 - Repérage des quasi-doublons entre auteurs.

@@ -17,6 +17,8 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 2. Sélection | `src/select_works.py` | métadonnées | `manifests/works.csv` | D03 à D06 |
 | 3. Passages | `src/build_passages.py` | archive zip + `works.csv` | `data/processed/passages.parquet` | D07 à D09 |
 | 4. Partitions | `src/split_dataset.py` | `passages.parquet` | `manifests/E1A_*.csv`, `manifests/E1B_*.csv` | D10 |
+| 5. Modèles simples, E1 | `src/train_classic.py`, `src/evaluate.py` | passages + manifestes | `results/metrics/`, `results/predictions/` | D12, D13 |
+| 6. Courbe d'apprentissage, E5 | `src/learning_curve.py`, `src/plot_learning_curve.py` | passages + manifestes E1-B | `results/metrics/E5_classic.json`, `results/figures/` | — |
 
 ## 0. Installation et données
 
@@ -100,17 +102,51 @@ Test rapide sur quelques œuvres : ajouter `--limite 20`.
 
 Les fichiers `manifests/E1A_*.csv` et `manifests/E1B_*.csv` ne contiennent que des identifiants : ils peuvent être publiés.
 
-Résultat sur le corpus complet (200 276 passages, 54 doublons supprimés) :
+Résultat sur le corpus complet (200 256 passages, 67 doublons supprimés) :
 
 | Partition | Passages CA | Passages MSA | Auteurs CA | Auteurs MSA |
 |---|---:|---:|---:|---:|
-| Entraînement | 20 655 | 20 655 | 1 531 | 396 |
-| Validation | 4 660 | 4 660 | 326 | 85 |
-| Test | 4 395 | 4 395 | 326 | 85 |
+| Entraînement | 20 651 | 20 651 | 1 524 | 396 |
+| Validation | 4 658 | 4 658 | 326 | 85 |
+| Test | 4 394 | 4 394 | 329 | 85 |
 
-## 5. Modèles et évaluation
+## 5. Modèles simples et expérience E1
 
-À venir : M0 (baseline naïve), M1 (n-grammes de caractères + SVM), M2 (n-grammes de mots + régression logistique), M3 et M4 (CAMeLBERT).
+```bash
+.venv/bin/python src/train_classic.py --experience E1B
+.venv/bin/python src/train_classic.py --experience E1A
+```
+
+Entraîne et évalue trois modèles :
+
+- **M0** : baseline naïve (toujours la même classe, ou au hasard) ;
+- **M1** : n-grammes de 2 à 5 caractères, pondération TF-IDF, SVM linéaire ;
+- **M2** : mots et paires de mots, pondération TF-IDF, régression logistique.
+
+Le paramètre de régularisation C (0,1 ; 1 ; 10) est choisi sur la validation ; le test ne sert qu'à la note finale. Les mesures sont calculées par `src/evaluate.py` : F1 macro, exactitude, précision et rappel par classe, matrice de confusion, et intervalle de confiance à 95 % par bootstrap groupé par auteur (on tire des auteurs avec remise, avec tous leurs passages).
+
+Sorties :
+
+| Fichier | Contenu |
+|---|---|
+| `results/metrics/E1A.json`, `E1B.json` | scores de chaque modèle |
+| `results/predictions/E1B_M1.csv`… | réponse du modèle pour chaque passage du test (sans le texte) |
+| `results/metrics/E1B_M2_traits.csv` | les 30 mots les plus typiques de chaque classe selon M2 |
+
+Option `--texte text_nopunct` : même chose sans ponctuation (expérience E2).
+
+## 6. Courbe d'apprentissage (E5)
+
+```bash
+.venv/bin/python src/learning_curve.py
+.venv/bin/python src/plot_learning_curve.py
+```
+
+Entraîne M1 et M2 sur 100, 250, 500, 1 000, 3 000, 10 000 passages par classe puis sur tout l'entraînement E1-B, avec la même validation et le même test. Les sous-ensembles sont imbriqués ; jusqu'à 1 000, le tirage est répété avec trois graines. Sorties : `results/metrics/E5_classic.json` et `results/figures/E5_courbe.png`.
+
+## 7. À venir
+
+M3 et M4 (CAMeLBERT), expériences E2, E3, E4, E6.
 
 ## Reproductibilité
 

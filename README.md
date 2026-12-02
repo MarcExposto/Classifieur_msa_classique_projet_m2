@@ -30,11 +30,14 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 |---|---|
 | Audit du corpus OpenITI | fait |
 | Sélection des œuvres et étiquetage CA / MSA | fait |
-| Nettoyage des textes et découpage en passages de 100 mots | fait (200 276 passages) |
+| Nettoyage des textes et découpage en passages de 100 mots | fait (200 256 passages) |
 | Partitions entraînement / validation / test | fait |
-| Modèles simples (M0, M1, M2) et expérience E1 | à faire |
+| Modèles simples (M0, M1, M2) et expérience E1 (biais d'auteur) | fait : F1 macro 0,88 sur des auteurs jamais vus |
+| Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |
 | Modèles CAMeLBERT (M3, M4) | à faire |
-| Autres expériences (E2 à E6) | à faire |
+| Autres expériences (E2, E3, E4, E6) | à faire |
+
+Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
 
 ## Les données
 
@@ -62,7 +65,7 @@ Cette règle a des pièges (dates conventionnelles, textes anciens publiés sous
 2. **Sélection** : on garde les œuvres utilisables et on leur donne l'étiquette CA ou MSA.
 3. **Préparation** : on nettoie les textes (balises techniques, numéros de page, notes d'éditeur, chiffres) et on les découpe en passages de 100 mots.
 4. **Partitions** : on sépare les passages en trois groupes : entraînement (pour apprendre), validation (pour régler les modèles) et test (pour la note finale). Un même auteur n'apparaît jamais dans deux groupes.
-5. **Modèles et évaluation** (à venir) : on entraîne plusieurs modèles et on compare leurs résultats.
+5. **Modèles et évaluation** : on entraîne plusieurs modèles, on mesure leurs résultats sur le test, et on regarde quels mots ils utilisent pour décider, afin de repérer les raccourcis.
 
 Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](docs/pipeline.md).
 
@@ -74,9 +77,11 @@ Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](doc
 | `docs/pipeline.md` | les étapes du système et les commandes pour les relancer |
 | `docs/decisions.md` | les difficultés rencontrées et les choix faits, avec leurs raisons |
 | `docs/glossaire.md` | les termes techniques expliqués simplement |
+| `docs/bilan.md` | où en est le projet : résultats et points à décider |
 | `manifests/` | les listes d'identifiants : œuvres retenues (`works.csv`) et passages de chaque partition (`E1A_*.csv`, `E1B_*.csv`) |
 | `results/audit/` | les résultats de l'audit du corpus |
-| `results/figures/`, `results/metrics/` | graphiques et scores (vides pour l'instant) |
+| `results/metrics/`, `results/figures/` | scores des modèles, mots discriminants et graphiques |
+| `results/predictions/` | réponse des modèles pour chaque passage du test (sans le texte) |
 | `configs/`, `tests/`, `annotations/` | réglages, tests automatiques et annotations manuelles (vides pour l'instant) |
 | `data/` | les textes téléchargés et préparés ; **absent du dépôt**, chacun le recrée chez soi |
 | `requirements.txt` | les bibliothèques Python nécessaires |
@@ -103,6 +108,10 @@ curl -L -o data/raw/OpenITI-pri-data_v9.zip \
 .venv/bin/python src/select_works.py --meta data/raw/OpenITI_metadata_2025-1-9_pri.tsv
 .venv/bin/python src/build_passages.py --zip data/raw/OpenITI-pri-data_v9.zip
 .venv/bin/python src/split_dataset.py
+.venv/bin/python src/train_classic.py --experience E1B
+.venv/bin/python src/train_classic.py --experience E1A
+.venv/bin/python src/learning_curve.py
+.venv/bin/python src/plot_learning_curve.py
 ```
 
 La préparation des passages prend une dizaine de minutes. Relancer ces commandes redonne exactement les mêmes fichiers.
