@@ -122,6 +122,15 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Justification :** ne pas effacer de vraies caractéristiques sans preuve qu'elles faussent le modèle (cahier des charges, § 6.5).
 - **Statut :** proposée.
 
+## D12 — Références bibliographiques restées dans les textes
+
+- **Date :** 02/12/2026
+- **Difficulté :** les premiers résultats (version 1, conservés dans `results/*/v1_avant_D12/`) donnent un F1 macro d'environ 0,88 pour M1 et M2. Mais parmi les traits les plus discriminants de M2 pour la classe MSA, on trouve en tête « (مسألة », « ص », « (ج », « (ج ص » et « ه. ». Ce sont les restes de références bibliographiques et de dates (« (ج 3 ص 45) » = tome 3, page 45 ; « (مسألة 12) » ; « 310 هـ. ») une fois les chiffres supprimés par D08. Ces restes sont rares (1 à 3 % des passages) mais plus fréquents en MSA, typiques des ouvrages savants modernes, et le modèle s'en sert.
+- **Décision :** retirer les références entières **avant** de supprimer les chiffres : toute parenthèse contenant un chiffre, les formes « ج 3 ص 45 » et « ص 12 », les dates suivies de « هـ », « ه » ou « م ». Les passages, partitions et résultats sont recalculés.
+- **Justification :** même raison que D08 : ce sont des conventions d'édition, pas des traits de la langue.
+- **Intérêt pour le rapport :** exemple concret de l'importance de l'analyse des traits (E6) : sans elle, le score aurait été accepté tel quel. Les traits CA en tête (« ثنا », « حدثنا », « نا » : formules de transmission des ḥadīth ; « قوله », « فصل ») sont, eux, des traits réels de la langue et des genres classiques.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente

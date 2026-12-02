@@ -28,7 +28,9 @@ RE_SYMBOLES = re.compile(r"[$|]|\* \* \*|#~:\w+:")
 # --- ajouts editoriaux ------------------------------------------------------
 CHIFFRES = "0-9٠-٩۰-۹"
 RE_REF_CROCHET = re.compile(rf"\[[^\]]{{0,40}}[{CHIFFRES}][^\]]{{0,40}}\]")   # [الحج: 52], [151]
-RE_REF_PAREN = re.compile(rf"\(\s*[{CHIFFRES}]{{1,4}}\s*\)")                 # (1)
+RE_REF_PAREN = re.compile(rf"\([^()]{{0,40}}[{CHIFFRES}][^()]{{0,40}}\)")      # (1), (ج 3 ص 45), (مسألة 12)
+RE_REF_TOME_PAGE = re.compile(rf"(?:\bج\s*[{CHIFFRES}]+\s*[،,/]?\s*)?\bص\s*[{CHIFFRES}]+")   # ج 3 ص 45, ص 12
+RE_DATE = re.compile(rf"[{CHIFFRES}]+\s*(?:هـ|ه\b|م\b)\.?")                  # 310 هـ, 1990 م
 RE_CHIFFRES = re.compile(rf"[{CHIFFRES}]+")
 RE_LATIN = re.compile(r"[A-Za-z]+")
 RE_CROCHETS = re.compile(r"[\[\]{}«»\"]")
@@ -53,6 +55,8 @@ def nettoyer_ligne(ligne):
     ligne = RE_METRE.sub(" ", ligne)
     ligne = RE_REF_CROCHET.sub(" ", ligne)
     ligne = RE_REF_PAREN.sub(" ", ligne)
+    ligne = RE_REF_TOME_PAGE.sub(" ", ligne)
+    ligne = RE_DATE.sub(" ", ligne)
     ligne = RE_CHIFFRES.sub(" ", ligne)
     ligne = RE_LATIN.sub(" ", ligne)
     ligne = RE_CROCHETS.sub(" ", ligne)
