@@ -34,8 +34,9 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Partitions entraînement / validation / test | fait |
 | Modèles simples (M0, M1, M2) et expérience E1 (biais d'auteur) | fait : F1 macro 0,88 sur des auteurs jamais vus |
 | Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |
+| Expérience E2 (avec et sans ponctuation) pour M1 et M2 | fait : la ponctuation n'apporte presque rien (−0,008) |
 | Modèles CAMeLBERT (M3, M4) | à faire |
-| Autres expériences (E2, E3, E4, E6) | à faire |
+| Autres expériences (E3, E4, E6) | à faire |
 
 Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
 

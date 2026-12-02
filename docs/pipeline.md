@@ -133,7 +133,13 @@ Sorties :
 | `results/predictions/E1B_M1.csv`… | réponse du modèle pour chaque passage du test (sans le texte) |
 | `results/metrics/E1B_M2_traits.csv` | les 30 mots les plus typiques de chaque classe selon M2 |
 
-Option `--texte text_nopunct` : même chose sans ponctuation (expérience E2).
+**Expérience E2 (sans ponctuation)** :
+
+```bash
+.venv/bin/python src/train_classic.py --experience E1B --texte text_nopunct
+```
+
+Même chose sur la colonne `text_nopunct`. Les fichiers produits portent le suffixe `_text_nopunct` (`results/metrics/E1B_text_nopunct.json`…) et n'écrasent pas ceux de E1.
 
 ## 6. Courbe d'apprentissage (E5)
 
@@ -154,7 +160,7 @@ Mesure la part des passages qui contiennent « عليه وآله » ou « وآل
 
 ## 8. À venir
 
-M3 et M4 (CAMeLBERT), expériences E2, E3, E4, E6.
+M3 et M4 (CAMeLBERT), expériences E3, E4, E6.
 
 ## Reproductibilité
 

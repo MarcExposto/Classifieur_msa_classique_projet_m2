@@ -18,6 +18,7 @@ Le corpus est prêt, les modèles simples atteignent un F1 macro de 0,886 sur de
 | Modèles M0, M1, M2 | entraînés et évalués |
 | Expérience E1 (biais d'auteur) | faite |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
+| Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
 | Documentation | `README.md`, `docs/pipeline.md`, `docs/decisions.md`, `docs/glossaire.md` |
 
 ## 2. Ce que les données nous ont appris
@@ -77,6 +78,22 @@ F1 macro sur le test E1-B, selon le nombre de passages d'entraînement par class
 - **M1 est un peu meilleur que M2 à toutes les tailles**, surtout avec peu de données.
 - Ces chiffres serviront de référence pour CAMeLBERT (question Q2 : un modèle pré-entraîné fait-il mieux avec peu de données ?).
 
+### E2 : le modèle dépend-il de la ponctuation ?
+
+La ponctuation d'OpenITI est en grande partie ajoutée par les éditeurs modernes, y compris dans les textes classiques. Si le modèle s'en servait beaucoup, il apprendrait des conventions d'édition plutôt que la langue. On a donc réentraîné les modèles sur les mêmes passages, sans aucune ponctuation (partition E1-B).
+
+| Modèle | Avec ponctuation | Sans ponctuation | Écart |
+|---|---:|---:|---:|
+| M1 : caractères + SVM | 0,886 [0,857 – 0,911] | 0,878 [0,849 – 0,904] | −0,008 |
+| M2 : mots + régression logistique | 0,878 [0,851 – 0,902] | 0,874 [0,847 – 0,901] | −0,004 |
+
+- **La ponctuation n'apporte presque rien** : moins d'un point de perte, bien à l'intérieur des intervalles de confiance. Le modèle s'appuie donc sur les mots et les caractères, pas sur l'édition.
+- **Pourtant, la ponctuation diffère entre les classes.** Dans l'entraînement, un passage MSA de 100 mots contient en moyenne 6,2 virgules et 2,8 points, contre 4,7 et 1,6 pour un passage CA ; les points d'interrogation et d'exclamation sont trois fois plus fréquents en MSA ; les deux-points sont deux fois plus fréquents en CA (« قال : »). Ces différences existent, mais le modèle n'en a pas besoin.
+- **Les mots discriminants restent les mêmes** sans ponctuation (« قال », « ثنا », « حدثنا », « قوله » pour le CA).
+- **Conséquence pour la suite** : garder la version avec ponctuation comme version principale est sans risque. Pour CAMeLBERT, on pourra faire la même comparaison.
+
+Fichiers : `results/metrics/E1B_text_nopunct.json`, `results/metrics/E1B_text_nopunct_M2_traits.csv`.
+
 ### Mots les plus discriminants (M2, E1-B)
 
 - **CA** : « حدثنا », « ثنا », « نا » (formules de transmission des ḥadīth), « قال », « قوله », « فصل », « فأما », « وقيل », « ويقال », « بخلاف », « المصنف ».
@@ -120,6 +137,5 @@ Conclusion : ce n'est pas un raccourci, mais un sous-ensemble difficile où clas
 
 ## 6. Prochaines étapes (partie D)
 
-1. Expérience E2 : avec et sans ponctuation.
-2. Modèles CAMeLBERT (M3, M4) sur Colab, comparés aux modèles simples, y compris avec peu de données (Q2).
-3. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).
+1. Modèles CAMeLBERT (M3, M4) sur Colab, comparés aux modèles simples, y compris avec peu de données (Q2).
+2. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).
