@@ -88,12 +88,18 @@ def sections(texte):
 
 
 def decouper(texte, n_mots):
-    """Passages de n_mots consecutifs a l'interieur de chaque section ; le reste est ignore."""
+    """Passages de n_mots consecutifs a l'interieur de chaque section ; le reste est ignore.
+
+    La position renvoyee est celle du premier mot dans l'oeuvre entiere (texte nettoye),
+    ce qui rend l'identifiant du passage unique.
+    """
     passages = []
+    decalage = 0
     for sec in sections(texte):
         mots = sec.split()
         for i in range(0, len(mots) - n_mots + 1, n_mots):
-            passages.append((i, " ".join(mots[i:i + n_mots])))
+            passages.append((decalage + i, " ".join(mots[i:i + n_mots])))
+        decalage += len(mots)
     return passages
 
 
@@ -150,6 +156,8 @@ def main():
             print(f"{k}/{len(works)} oeuvres, {len(lignes)} passages")
 
     df = pd.DataFrame(lignes)
+    if df["passage_id"].duplicated().any():
+        raise SystemExit("identifiants de passage en double")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(args.out, index=False)
     print(df.groupby("label_auto").agg(passages=("passage_id", "size"),
