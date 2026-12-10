@@ -166,13 +166,15 @@ Mesure la part des passages qui contiennent « عليه وآله » ou « وآل
 .venv/bin/python src/experience_genre.py --modele M1
 ```
 
-Genres : pour le CA, étiquettes de genre d'OpenITI regroupées en 5 grands genres (religion, histoire et biographies, littérature, langue, pensée et sciences) ; les œuvres qui en mélangent plusieurs sont mises de côté. Pour la MSA, annotation manuelle (`annotations/genres_msa.csv`). Sur la partition E1-B :
+Genres : pour le CA, étiquettes de genre d'OpenITI regroupées en grands genres (religion, histoire et biographies, lettres = littérature + langue, pensée et sciences) ; les œuvres qui en mélangent plusieurs sont mises de côté. Pour la MSA, annotation manuelle (`annotations/genres_msa.csv`).
+
+Partitions : mêmes étapes et même graine que `split_dataset.py` (le script vérifie que chaque auteur est dans la même partition qu'en E1-B), mais CA et MSA sont équilibrés à l'intérieur de chaque genre.
 
 1. score du modèle E1-B par genre et par classe ;
-2. un modèle entraîné et testé sur un seul genre (CA et MSA en nombre égal), comparé à un modèle témoin entraîné sur tous les genres avec le même nombre de passages ;
+2. un modèle entraîné et testé sur un seul genre, comparé à un témoin entraîné sur tous les genres avec le même nombre de passages, et au modèle complet E1-B ;
 3. tableau croisé : entraînement sur un genre, test sur chacun des autres.
 
-Seuls les genres qui ont au moins 250 passages d'entraînement et 50 passages de test par classe sont gardés. Sortie : `results/metrics/E3_genre_M1.json`.
+Seuls les genres qui ont au moins 250 passages d'entraînement et 50 passages de test par classe sont gardés. Sortie : `results/metrics/E3_genre_M1.json`. Options : `--source E1B` (reprendre les passages de E1-B) et `--sans-lettres` (littérature et langue séparées) ; c'est la première version, gardée dans `results/metrics/E3_genre_M1_E1B_sans_lettres.json`.
 
 ## 9. À venir
 

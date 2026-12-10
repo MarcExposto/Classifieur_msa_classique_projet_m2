@@ -1,0 +1,125 @@
+# Limites et angles morts des résultats
+
+Ce document recense, pour chaque résultat du projet, ce qui peut le fausser ou en limiter la portée : la limite, ce qui la montre, ce qu'elle change dans l'interprétation, et ce qu'on peut faire. Il sert de base à la partie « limites » du rapport.
+
+Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bilan.md`) ; les numéros D01, D02… renvoient à `docs/decisions.md`.
+
+## 1. Limites communes à tous les résultats
+
+### 1.1 L'étiquette dépend de la date de mort de l'auteur
+
+- **Limite :** l'étiquette CA ou MSA n'est pas attribuée en lisant le texte, mais d'après la date de mort de l'auteur. Un texte ancien publié sous le nom d'un éditeur moderne est donc étiqueté MSA ; un auteur moderne qui écrit dans un style classique aussi.
+- **Preuve :** 41 textes de ce type repérés par les métadonnées (D04), puis 26 autres en annotant les genres (D14). Ces derniers n'étaient visibles qu'à la lecture.
+- **Conséquence :** il reste très probablement du bruit dans les étiquettes MSA, qu'on ne sait pas mesurer. Une partie des « erreurs » du modèle sont peut-être de bonnes réponses (c'était le cas pour 61 passages avant D14).
+- **Que faire :** faire relire 100 passages tirés au hasard par un arabophone pour estimer le taux d'erreur d'étiquetage.
+
+### 1.2 Une tâche plus facile que la réalité
+
+- **Limite :** la période de transition (1200 à 1350 H, 761 versions) est exclue (D05). Il reste environ 150 ans (de l’hégire) entre le texte CA le plus récent et le texte MSA le plus ancien.
+- **Conséquence :** les scores valent pour des textes nettement séparés dans le temps. Ils ne disent rien des textes du XIXe siècle (Nahḍa), qui sont justement les plus difficiles à classer. Il ne faut pas présenter le modèle comme capable de dater un texte.
+
+### 1.3 Une seule source, dominée par un éditeur
+
+- **Limite :** tout vient d'OpenITI (D01), et 80 % des œuvres MSA viennent de la fondation Hindawi (livres égyptiens : romans, essais, histoire, traductions).
+- **Conséquence :** le modèle peut avoir appris « la MSA de Hindawi » plutôt que la MSA : graphies propres à ces éditions (« وفى », D11), choix de ponctuation, genres de ce catalogue. Les traductions modernes, gardées en MSA (D06), ont aussi leur propre style.
+- **Que faire :** test externe sur OSIAN (presse) et KSUCCA (expérience E4). Tant qu'il n'est pas fait, aucun score ne vaut en dehors d'OpenITI.
+
+### 1.4 Le genre n'est pas réparti de la même façon dans les deux classes
+
+- **Limite :** le CA d'OpenITI est surtout religieux et savant ; la MSA surtout faite de lettres, d'essais et d'histoire.
+- **Preuve :** expérience E3 (section 2.3).
+- **Conséquence :** une partie du score global vient du genre et non de la langue. Il faut toujours présenter le score à genre égal à côté du score global.
+
+### 1.5 Une seule partition
+
+- **Limite :** les partitions entraînement / validation / test ont été tirées une seule fois (graine 42). Les intervalles de confiance (bootstrap par auteur) tiennent compte de la variété des auteurs du test, mais pas du hasard du découpage lui-même.
+- **Preuve :** après D14, les partitions ont été refaites : le score de M1 est passé de 0,892 (anciens modèles, ancien test corrigé) à 0,884, uniquement parce que les auteurs du test ont changé.
+- **Conséquence :** des écarts de moins d'un point entre deux résultats ne sont pas interprétables.
+- **Que faire :** relancer E1-B avec 3 à 5 graines de partition et donner la moyenne et l'écart.
+
+### 1.6 Format des données
+
+- **Passages de 100 mots :** ils coupent les phrases (D09). Les résultats valent pour des extraits de cette longueur, pas pour une phrase isolée ni pour un texte entier.
+- **Pas de voyelles :** OpenITI est déjà dévocalisé (D07). Le biais de vocalisation prévu au départ ne peut pas être étudié.
+- **Doublons :** seuls les doublons exacts sont retirés (D10). Un même ḥadīth avec de légères variantes peut se trouver chez plusieurs auteurs, donc dans l'entraînement et dans le test.
+- **Nettoyage :** il retire les ajouts éditoriaux connus (D08, D12, D13), mais rien ne garantit qu'il n'en reste pas d'autres. Les 5 % du début et de la fin de chaque œuvre sont retirés, mais une introduction moderne plus longue reste dans un texte CA.
+- **Déséquilibre des auteurs :** 2 240 auteurs CA contre 551 auteurs MSA. Le test compte 328 auteurs CA mais seulement 82 auteurs MSA : le score MSA repose sur beaucoup moins d'auteurs.
+
+### 1.7 Réglages des modèles
+
+- Seul le paramètre C a été réglé (3 valeurs). Les autres réglages (longueur des n-grammes, nombre de traits) sont fixés a priori. Les scores de M1 et M2 sont donc des scores « raisonnables », pas les meilleurs possibles ; cela compte pour la comparaison avec CAMeLBERT.
+
+## 2. Limites propres à chaque résultat
+
+### 2.1 E1 : biais d'auteur (0,884 en E1-B, 0,890 en E1-A pour M1)
+
+| Limite | Conséquence |
+|---|---|
+| Plafond de 100 passages par auteur et plus de 2 000 auteurs : le modèle ne peut presque pas mémoriser les auteurs. | Le faible écart entre E1-A et E1-B montre que **notre protocole** neutralise le biais d'auteur, pas que ce biais n'existe pas. La comparaison avec Alhathloul & Ahmad (2026), qui perdent 16 points, doit le dire. |
+| Les intervalles de confiance se recouvrent (E1-A [0,879 – 0,900], E1-B [0,859 – 0,907]). | On ne peut pas conclure qu'il y a un écart, ni qu'il n'y en a pas : seulement qu'il est petit. |
+| En E1-A, les œuvres sont aussi partagées entre partitions. | L'écart mesure à la fois le biais d'auteur et le biais d'œuvre ; on ne peut pas les séparer. |
+| L'erreur est déséquilibrée : 626 passages MSA classés CA, contre 322 CA classés MSA (M1). Rappel : 92 % en CA, 85 % en MSA. | Le F1 macro cache que le modèle se trompe deux fois plus sur la MSA. E3 explique une partie de cet écart (MSA religieuse). |
+| Le score de validation (0,869) est inférieur au score de test (0,884). | Ce n'est pas une erreur, mais cela montre que le score dépend des auteurs tirés (voir 1.5). |
+
+### 2.2 E2 : ponctuation (0,884 → 0,880 pour M1 ; 0,880 → 0,881 pour M2)
+
+| Limite | Conséquence |
+|---|---|
+| On retire la ponctuation, mais pas les autres conventions d'édition (graphies de Hindawi, D11). | E2 montre que le modèle ne dépend pas de la ponctuation, pas qu'il ne dépend d'aucune convention d'édition. |
+| Les écarts sont bien plus petits que la largeur des intervalles. | Conclusion correcte : « pas d'effet mesurable », et non « aucun effet ». |
+| La variante avec orthographe normalisée (ى → ي, alifs) prévue dans D11 n'a pas été testée. | Le rôle de l'orthographe des sources reste une question ouverte. |
+
+### 2.3 E3 : genre (religion 0,72 à 0,78 ; histoire 0,81 à 0,85 ; lettres 0,95 ; pensée 0,97)
+
+| Limite | Conséquence |
+|---|---|
+| Genres MSA : annotation manuelle rapide, faite à partir du titre et de recherches sur chaque livre, et pas encore relue. | Des erreurs de genre sont possibles. Il faut faire relire un échantillon (100 lignes) avant de citer les chiffres comme définitifs. |
+| Genres CA : tirés des étiquettes d'OpenITI, présentes sur 58 % des œuvres seulement ; les œuvres de genre mixte sont mises de côté. | Les œuvres CA étudiées ne représentent peut-être pas tout le CA. |
+| Les genres sont larges. « Religion » regroupe en CA le ḥadīth, le droit et l'exégèse, et en MSA surtout des essais et des fatwas modernes. | Même à genre égal, les sous-genres diffèrent encore. Le 0,72–0,78 reste un plafond haut de ce que le modèle sait faire sur la langue seule. |
+| Peu d'auteurs dans certains tests : 18 auteurs MSA en religion, **5 auteurs CA** en pensée et sciences. | Le résultat « pensée et sciences » (0,97–0,99) n'est pas fiable et ne doit pas être commenté. Celui de religion a un intervalle large ([0,63 – 0,79]). |
+| Le tableau croisé (entraînement sur un genre, test sur un autre) n'a pas d'intervalles de confiance, et les modèles par genre n'ont pas la même taille (449 à 5 302 passages). | Ne comparer que les grands écarts (par exemple 0,48 contre 0,99), pas les différences de quelques points. |
+| Les partitions E3 sont rééquilibrées par genre : le test n'est pas le même que celui de E1-B. | Les scores par genre ne se comparent pas directement au 0,884 global ; seul le rappel par genre sur le test E1-B (53 % pour la MSA religieuse) s'y rapporte directement. |
+| E3 n'est fait que pour M1. | Il faudra le refaire pour M2 et CAMeLBERT avant de dire que le biais de genre touche tous les modèles. |
+
+### 2.4 E5 : courbe d'apprentissage (M1 : 0,806 avec 100 passages, 0,884 avec tout)
+
+| Limite | Conséquence |
+|---|---|
+| Trois tirages seulement jusqu'à 1 000 passages, un seul au-delà. | La forme générale de la courbe est fiable ; un écart d'un point entre deux tailles voisines ne l'est pas. |
+| Les sous-ensembles gardent le mélange de genres du corpus. | Le score élevé avec 100 passages s'explique en partie par le genre (E3) : avec peu de données, le modèle apprend d'abord « religieux = classique ». |
+| Le test est le même pour toutes les tailles. | Toute la courbe dépend des 410 auteurs de ce test (voir 1.5). |
+
+### 2.5 Mots les plus discriminants (M2)
+
+| Limite | Conséquence |
+|---|---|
+| Ce sont les poids d'un modèle linéaire : ils montrent les mots auxquels le modèle donne du poids, pas la raison de chaque décision. | Ce n'est pas une preuve qu'un mot est un « trait de la MSA » ; seulement qu'il est associé à une classe dans ce corpus. |
+| Seuls les 30 premiers mots de chaque classe sont regardés, et seulement pour M2. | Les traits de M1 (caractères), le modèle principal, n'ont pas été analysés. |
+| Plusieurs mots relèvent du genre ou du contenu (« مصر », « سنة », « تاريخ », « اللي »). | La liste mélange langue et genre : il faut les séparer dans l'analyse (E6). |
+
+### 2.6 Formule de bénédiction chiite
+
+| Limite | Conséquence |
+|---|---|
+| Petits effectifs : 54 passages MSA de test contiennent la formule. | Le 28 % de passages MSA bien classés avec la formule est fragile. |
+| On ne mesure qu'une formule. | D'autres marqueurs religieux ou confessionnels peuvent jouer le même rôle sans avoir été cherchés. |
+| D13 donne d'anciens chiffres (v2) : 3,0 % en MSA, 61 %, 85 erreurs sur 1 002. Le bilan donne ceux de v3 : 3,4 %, 28 %, 81 sur 948. | Dans le rapport, utiliser les chiffres de v3 (`results/metrics/E1B_M1_formule.json`). |
+
+### 2.7 Correction D14 (0,886 → 0,892 à modèles égaux)
+
+| Limite | Conséquence |
+|---|---|
+| Les 26 textes ont été trouvés en lisant les titres pendant l'annotation des genres, pas par une recherche systématique. | La liste n'est sûrement pas complète. Le bruit d'étiquetage restant est inconnu (voir 1.1). |
+| On n'a cherché que dans un sens : des textes anciens rangés en MSA. | L'inverse (introductions ou notes modernes longues dans des éditions de textes CA) n'a pas été vérifié. |
+| Les cas douteux ont été tranchés par une seule personne. | Une partie des décisions (traductions modernes gardées, études avec de longues citations exclues) se discute. |
+
+## 3. Ce qui reste à faire pour lever ces limites
+
+Par ordre d'importance :
+
+1. **Test externe (E4)** sur OSIAN et KSUCCA : seul moyen de savoir si le modèle a appris la MSA ou Hindawi (1.3).
+2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
+3. **Plusieurs graines de partition** pour E1-B (1.5).
+4. **E3 pour M2 et CAMeLBERT** (2.3).
+5. **Variante avec orthographe normalisée** (2.2).
+6. **Repérage des quasi-doublons** entre auteurs (1.6).

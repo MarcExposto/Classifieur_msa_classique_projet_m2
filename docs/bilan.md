@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,76.
+Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,78.
 
 ## 1. Ce qui est fait
 
@@ -67,37 +67,39 @@ F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'interv
 
 ### E3 : le genre
 
-Genres : 5 grands genres. Pour le CA, ils sont tirés des étiquettes de genre d'OpenITI (58 % des œuvres en ont une ; les œuvres qui mélangent deux genres sont mises de côté). Pour la MSA, ils viennent de l'annotation manuelle. Script : `src/experience_genre.py`.
+**Genres.** Pour le CA, ils sont tirés des étiquettes de genre d'OpenITI (58 % des œuvres en ont une ; les œuvres qui mélangent deux genres sont mises de côté). Pour la MSA, ils viennent de l'annotation manuelle. La littérature et la langue sont regroupées en « lettres » : la littérature classique étiquetée est trop rare pour être étudiée seule (62 auteurs), et beaucoup d'œuvres classiques portent les deux étiquettes. Script : `src/experience_genre.py`.
 
-**1. Le modèle M1 (E1-B) selon le genre**, à nombre égal de passages CA et MSA dans chaque genre :
+**Partitions.** Mêmes règles qu'en E1-B (un auteur reste dans la même partition), mais CA et MSA sont équilibrés à l'intérieur de chaque genre au lieu de réduire le classique globalement : on dispose ainsi de 3 à 25 fois plus de passages classiques par genre que dans le test E1-B.
 
-| Genre | F1 macro | CA bien reconnus | MSA bien reconnus |
-|---|---:|---:|---:|
-| Tous genres | 0,884 | 92 % | 85 % |
-| Religion | **0,72** [0,64 – 0,79] | 92 % | **53 %** |
-| Histoire et biographies | 0,82 [0,75 – 0,87] | 83 % | 80 % |
-| Langue | 0,84 [0,61 – 0,97] | 99 % | 69 % |
-| Littérature | 0,93 [0,88 – 0,96] | 91 % | 97 % |
+**1. Score par genre** (F1 macro, CA et MSA en nombre égal dans chaque genre) :
+
+| Genre | Test : passages par classe (auteurs CA / MSA) | Modèle complet (tous genres, ~20 000 passages par classe) | Modèle entraîné sur ce genre seulement | Témoin : tous genres, même taille |
+|---|---:|---:|---:|---:|
+| Religion | 610 (103 / 18) | **0,72** [0,63 – 0,79] | **0,78** [0,71 – 0,84] (4 410) | 0,70 |
+| Histoire et biographies | 801 (33 / 28) | 0,81 [0,74 – 0,86] | 0,85 [0,79 – 0,89] (3 404) | 0,78 |
+| Lettres | 1 376 (41 / 36) | 0,95 [0,92 – 0,97] | 0,96 [0,92 – 0,98] (5 302) | 0,93 |
+| Pensée et sciences | 145 (**5** / 16) | 0,97 | 0,99 (449) | 0,85 |
+
+Sur le test E1-B, le modèle complet reconnaît 92 % des passages CA religieux, mais seulement **53 %** des passages MSA religieux (contre 95 % pour les lettres modernes).
 
 **2. Entraîné sur un genre, testé sur un autre** (lignes : genre d'entraînement ; colonnes : genre de test) :
 
-| | Religion | Histoire | Littérature | Langue |
+| | Religion | Histoire | Pensée | Lettres |
 |---|---:|---:|---:|---:|
-| Religion | **0,76** | 0,71 | 0,57 | 0,87 |
-| Histoire | 0,72 | **0,82** | 0,90 | 0,69 |
-| Littérature | 0,54 | 0,55 | **0,90** | 0,53 |
-| Langue | 0,68 | 0,55 | 0,66 | **0,87** |
-
-**3. À taille égale**, un modèle entraîné sur le même genre que le test fait mieux qu'un modèle entraîné sur tous les genres : 0,76 contre 0,70 (religion), 0,82 contre 0,78 (histoire), 0,90 contre 0,77 (littérature), 0,87 contre 0,83 (langue).
+| Religion | **0,78** | 0,69 | 0,65 | 0,80 |
+| Histoire | 0,73 | **0,85** | 0,57 | 0,88 |
+| Pensée | 0,48 | 0,43 | **0,99** | 0,56 |
+| Lettres | 0,65 | 0,78 | 0,84 | **0,96** |
 
 Ce qu'il faut en retenir :
 
-- **Le biais de genre est réel (question Q3).** Sur les textes religieux, le modèle ne reconnaît qu'un texte moderne sur deux : il associe « religieux » à « classique ». Le score global de 0,88 profite du fait que la MSA est surtout de la littérature et des essais, et le CA surtout de la religion.
-- **À genre égal, la tâche est plus difficile** que ne le dit le score global : 0,72 à 0,76 pour la religion, 0,82 pour l'histoire.
-- **Ce qui est appris sur un genre se transfère mal**, surtout depuis la littérature (0,54 sur la religion).
-- **Limites** : peu de CA étiqueté en littérature et en langue (57 et 114 passages de test), d'où des intervalles larges ; seules la religion et l'histoire sont solides. Les genres MSA viennent d'une annotation rapide, à relire.
+- **Le biais de genre est réel (question Q3).** Sur les textes religieux, le modèle complet ne reconnaît qu'un texte moderne sur deux : il associe « religieux » à « classique ». Le score global de 0,88 profite du fait que la MSA d'OpenITI est surtout faite de lettres et d'essais, et le CA surtout de religion.
+- **Plus de données ne compense pas le déséquilibre des genres.** Sur la religion, un modèle entraîné sur 4 fois moins de passages, mais du bon genre, fait mieux que le modèle complet (0,78 contre 0,72).
+- **À genre égal, la tâche est plus difficile** que ne le dit le score global : 0,72 à 0,78 pour la religion, 0,81 à 0,85 pour l'histoire. Elle reste facile pour les lettres (0,95).
+- **Ce qui est appris sur un genre se transfère mal** : entraîné sur les lettres, le modèle obtient 0,65 sur la religion.
+- **Limites** : seulement 18 auteurs MSA dans le test de religion et 5 auteurs CA dans le test de pensée et sciences (résultat non fiable, à ne pas commenter) ; les genres MSA viennent d'une annotation rapide, à relire ; les genres CA dépendent des étiquettes d'OpenITI.
 
-Fichier : `results/metrics/E3_genre_M1.json`.
+Fichiers : `results/metrics/E3_genre_M1.json` ; première version (partitions E1-B, littérature et langue séparées) : `results/metrics/E3_genre_M1_E1B_sans_lettres.json`.
 
 ### E2 : le modèle dépend-il de la ponctuation ?
 

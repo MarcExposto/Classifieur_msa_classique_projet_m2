@@ -36,7 +36,7 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |
 | Expérience E2 (avec et sans ponctuation) pour M1 et M2 | fait : la ponctuation n'apporte presque rien |
 | Annotation du genre des 1 806 œuvres MSA | fait (`annotations/genres_msa.csv`) |
-| Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 sur les textes religieux) |
+| Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
 | Modèles CAMeLBERT (M3, M4) | à faire |
 | Autres expériences (E4, E6) | à faire |
 
@@ -81,11 +81,12 @@ Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](doc
 | `docs/decisions.md` | les difficultés rencontrées et les choix faits, avec leurs raisons |
 | `docs/glossaire.md` | les termes techniques expliqués simplement |
 | `docs/bilan.md` | où en est le projet : résultats et points à décider |
+| `docs/limites.md` | les limites et angles morts de chaque résultat |
 | `manifests/` | les listes d'identifiants : œuvres retenues (`works.csv`) et passages de chaque partition (`E1A_*.csv`, `E1B_*.csv`) |
 | `results/audit/` | les résultats de l'audit du corpus |
 | `results/metrics/`, `results/figures/` | scores des modèles, mots discriminants et graphiques |
 | `results/predictions/` | réponse des modèles pour chaque passage du test (sans le texte) |
-| `configs/`, `tests/`, `annotations/` | réglages, tests automatiques et annotations manuelles (vides pour l'instant) |
+| `configs/`, `tests/`, `annotations/` | réglages, tests automatiques et annotations manuelles (genre des œuvres MSA) |
 | `data/` | les textes téléchargés et préparés ; **absent du dépôt**, chacun le recrée chez soi |
 | `requirements.txt` | les bibliothèques Python nécessaires |
 | `organisation.docx` | répartition du travail dans l'équipe |
