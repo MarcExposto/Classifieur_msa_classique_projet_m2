@@ -10,7 +10,7 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Date :** 02/12/2026
 - **Difficulté :** la présentation (slide 18) prévoyait OpenITI et KSUCCA pour le classique, la presse et Wikipédia pour la MSA. Deux sources différentes par classe permettent au modèle de reconnaître la source (format, ponctuation, conventions de numérisation) et le thème (religieux contre journalistique) au lieu de la variété de langue.
 - **Décision :** les deux classes viennent d'OpenITI. KSUCCA et OSIAN servent uniquement de tests externes (E4).
-- **Justification :** une seule source limite les biais de provenance et de thème ; l'audit montre assez de textes MSA (566 auteurs après sélection).
+- **Justification :** une seule source limite les biais de provenance et de thème ; l'audit montre assez de textes MSA (551 auteurs après sélection).
 - **Statut :** proposée.
 
 ## D02 — Version d'OpenITI
@@ -103,15 +103,15 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
   - **E1-A** : mêmes passages et mêmes tailles qu'E1-B, mais répartis au hasard ; les auteurs sont alors partagés entre partitions, ce qui est le but de la comparaison.
 - **Justification :** empêcher le modèle de reconnaître les auteurs (cahier des charges, § 9) ; comparer E1-A et E1-B à volume égal.
 - **Limite :** seuls les doublons exacts sont retirés ; les quasi-doublons (même ḥadīth avec de légères variantes) restent possibles entre auteurs.
-- **Résultat (après D12 et D13) :** 200 255 passages construits (146 426 CA, 53 829 MSA), 62 doublons exacts supprimés.
+- **Résultat (après D12 et D13) :** 200 255 passages construits (146 426 CA, 53 829 MSA), 62 doublons exacts supprimés. Après D14 : 780 passages retirés.
 
   | Partition | Passages par classe | Auteurs CA | Auteurs MSA |
   |---|---:|---:|---:|
-  | Entraînement | 20 656 | 1 524 | 396 |
-  | Validation | 4 658 | 326 | 85 |
-  | Test | 4 394 | 329 | 85 |
+  | Entraînement | 20 202 | 1 523 | 386 |
+  | Validation | 4 788 | 326 | 83 |
+  | Test | 4 108 | 328 | 82 |
 
-  Les critères de faisabilité du cahier des charges (§ 5.4) sont largement dépassés : 85 auteurs MSA en test pour un minimum de 5.
+  Les critères de faisabilité du cahier des charges (§ 5.4) sont largement dépassés : 82 auteurs MSA en test pour un minimum de 5.
 - **Statut :** proposée.
 
 ## D11 — Conventions orthographiques des sources
@@ -146,9 +146,25 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Résultat :** « ج » disparaît des traits discriminants. « و و » reste parmi eux, mais ne vient plus de références : ce sont des listes de lettres dans quelques dictionnaires (60 passages au total, dont 12 dans un seul ouvrage). Scores quasi inchangés : M1 en E1-B passe de 0,884 à 0,886.
 - **Statut :** proposée.
 
+## D14 — Textes anciens repérés à l'annotation des genres
+
+- **Date :** 10/12/2026
+- **Difficulté :** en annotant le genre des 1 806 œuvres MSA (fichier d'annotation, préparation de E3), on a trouvé des textes rangés en MSA mais composés surtout de texte ancien, que la règle de D04 n'avait pas repérés (le vrai auteur n'apparaît pas dans les métadonnées) :
+  - abrégés ou extraits d'auteurs anciens (al-Dhahabī, Ibn al-Jawzī, Ibn Kathīr, al-Bayhaqī) ;
+  - éditions de textes anciens (Ibn ʿAbd Rabbih, Abū Zurʿa al-Rāzī, Ibn Zabāla, fragments d'ouvrages perdus, poésie des Kharijites) ;
+  - recueils d'anecdotes recopiées de sources anciennes (série *Nawādir* d'Ibrāhīm Zaydān) ;
+  - études modernes contenant de très longues citations anciennes (commentaire du dīwān d'al-Mutanabbī, anthologies de poésie).
+- **Vérification :** chaque cas douteux a été tranché en lisant des passages. Les **traductions modernes** de textes anciens (Gilgamesh, chronique de Boukhara, *Safarnāma*, adaptation des *Mille et une nuits*) sont **gardées** en MSA : leur langue est de l'arabe moderne.
+- **Décision :** 26 œuvres exclues, listées avec leur motif dans `manifests/exclusions_manuelles.csv`. `src/select_works.py` les marque `texte_ancien_sous_editeur_moderne` ; `src/split_dataset.py` retire leurs passages (780) avant de refaire les partitions. Le fichier des passages n'est pas reconstruit, pour que tous les autres passages restent identiques.
+- **Justification :** même raison que D04 : un passage classique étiqueté MSA apprend une erreur au modèle et fausse la note. Sur l'ancien test, M1 classait « CA » 61 des passages de ces textes : ces « erreurs » étaient en fait de bonnes réponses.
+- **Résultats avant correction :** archivés dans `results/*/v2_avant_D14/` et `manifests/v2_avant_D14/`.
+- **Résultat, comparaison à modèles égaux :** les modèles d'avant D14, évalués sur l'ancien test sans les passages de ces 26 textes : M1 passe de 0,886 à 0,892, M2 de 0,878 à 0,883 ; seul le rappel MSA change (M1 : 85,1 % → 86,2 %).
+- **Intérêt pour le rapport :** exemple concret de bruit d'étiquetage dans un corpus étiqueté par la date de l'auteur, et de l'utilité d'une relecture humaine.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D13.
+- Validation par l'équipe des décisions D01 à D14.
 - Repérage des quasi-doublons entre auteurs.

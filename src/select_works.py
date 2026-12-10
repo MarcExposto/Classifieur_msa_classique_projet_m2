@@ -67,6 +67,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--meta", required=True)
     p.add_argument("--out", default="manifests/works.csv")
+    p.add_argument("--exclusions", default="manifests/exclusions_manuelles.csv",
+                   help="liste d'oeuvres exclues apres lecture (colonne version_uri)")
     args = p.parse_args()
 
     df = pd.read_csv(args.meta, sep="\t", dtype=str, keep_default_na=False)
@@ -77,6 +79,14 @@ def main():
     df["ocr"] = df["uncorrected_OCR"].str.lower() == "true"
 
     df["exclusion_reason"] = df.apply(motif_exclusion, axis=1)
+
+    # Exclusions decidees a la lecture (D14) : textes ranges en MSA mais composes
+    # surtout de texte ancien (extraits, abreges, editions)
+    if args.exclusions and Path(args.exclusions).exists():
+        manuelles = pd.read_csv(args.exclusions)
+        a_exclure = df["version_uri"].isin(manuelles["version_uri"]) & (df["exclusion_reason"] == "")
+        df.loc[a_exclure, "exclusion_reason"] = "texte_ancien_sous_editeur_moderne"
+
     df["label"] = df["date"].apply(lambda d: "CA" if d < SEUIL_CA else "MSA")
     df.loc[df["exclusion_reason"] != "", "label"] = ""
 

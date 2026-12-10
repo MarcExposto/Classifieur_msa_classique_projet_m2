@@ -58,8 +58,9 @@ Donne à chaque œuvre une étiquette (`CA`, `MSA`) ou un motif d'exclusion :
 | `manuscrit` | transcription de manuscrit, sans date d'auteur |
 | `auteur_collectif_ou_institution` | collectif, anonyme, institution ou site web (date conventionnelle 1450 H) |
 | `auteur_classique_dans_metadonnees` | texte classique rangé sous le nom d'un éditeur moderne |
+| `texte_ancien_sous_editeur_moderne` | même problème, repéré à la lecture ; liste dans `manifests/exclusions_manuelles.csv` (D14) |
 
-Résultat : 2 240 auteurs CA et 566 auteurs MSA.
+Résultat : 2 240 auteurs CA et 551 auteurs MSA.
 
 ## 3. Nettoyage et découpage en passages
 
@@ -94,6 +95,7 @@ Test rapide sur quelques œuvres : ajouter `--limite 20`.
 .venv/bin/python src/split_dataset.py --passages data/processed/passages.parquet --out manifests
 ```
 
+0. Retrait des passages des œuvres exclues après coup (celles qui n'ont plus d'étiquette dans `works.csv`, D14).
 1. Suppression des passages au texte identique.
 2. 100 passages au plus par auteur.
 3. **E1-B** : auteurs répartis 70 / 15 / 15 (entraînement / validation / test), aucun auteur ni aucune œuvre partagé.
@@ -102,13 +104,13 @@ Test rapide sur quelques œuvres : ajouter `--limite 20`.
 
 Les fichiers `manifests/E1A_*.csv` et `manifests/E1B_*.csv` ne contiennent que des identifiants : ils peuvent être publiés.
 
-Résultat sur le corpus complet (200 255 passages, 62 doublons supprimés) :
+Résultat sur le corpus complet (200 255 passages construits, 780 retirés par D14, 62 doublons supprimés) :
 
 | Partition | Passages CA | Passages MSA | Auteurs CA | Auteurs MSA |
 |---|---:|---:|---:|---:|
-| Entraînement | 20 656 | 20 656 | 1 524 | 396 |
-| Validation | 4 658 | 4 658 | 326 | 85 |
-| Test | 4 394 | 4 394 | 329 | 85 |
+| Entraînement | 20 202 | 20 202 | 1 523 | 386 |
+| Validation | 4 788 | 4 788 | 326 | 83 |
+| Test | 4 108 | 4 108 | 328 | 82 |
 
 ## 5. Modèles simples et expérience E1
 
@@ -158,9 +160,23 @@ Entraîne M1 et M2 sur 100, 250, 500, 1 000, 3 000, 10 000 passages par classe p
 
 Mesure la part des passages qui contiennent « عليه وآله » ou « وآله وسلم » dans chaque classe, les résultats du modèle avec et sans cette formule, et la part des erreurs qu'elle concerne (décision D13). Sortie : `results/metrics/E1B_M1_formule.json`.
 
-## 8. À venir
+## 8. Effet du genre (E3)
 
-M3 et M4 (CAMeLBERT), expériences E3, E4, E6.
+```bash
+.venv/bin/python src/experience_genre.py --modele M1
+```
+
+Genres : pour le CA, étiquettes de genre d'OpenITI regroupées en 5 grands genres (religion, histoire et biographies, littérature, langue, pensée et sciences) ; les œuvres qui en mélangent plusieurs sont mises de côté. Pour la MSA, annotation manuelle (`annotations/genres_msa.csv`). Sur la partition E1-B :
+
+1. score du modèle E1-B par genre et par classe ;
+2. un modèle entraîné et testé sur un seul genre (CA et MSA en nombre égal), comparé à un modèle témoin entraîné sur tous les genres avec le même nombre de passages ;
+3. tableau croisé : entraînement sur un genre, test sur chacun des autres.
+
+Seuls les genres qui ont au moins 250 passages d'entraînement et 50 passages de test par classe sont gardés. Sortie : `results/metrics/E3_genre_M1.json`.
+
+## 9. À venir
+
+M3 et M4 (CAMeLBERT), expériences E4, E6.
 
 ## Reproductibilité
 

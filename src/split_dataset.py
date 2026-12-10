@@ -91,6 +91,7 @@ def resume(df, nom):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--passages", default="data/processed/passages.parquet")
+    p.add_argument("--works", default="manifests/works.csv")
     p.add_argument("--out", default="manifests")
     p.add_argument("--par-auteur", type=int, default=100)
     p.add_argument("--parts", type=float, nargs=3, default=(0.70, 0.15, 0.15))
@@ -101,6 +102,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_parquet(args.passages)
+    # ne garder que les oeuvres encore retenues dans works.csv (exclusions ajoutees apres coup, D14)
+    retenues = pd.read_csv(args.works)
+    retenues = set(retenues.loc[retenues["label"].isin(["CA", "MSA"]), "version_uri"])
+    avant = len(df)
+    df = df[df["version_id"].isin(retenues)]
+    print(f"Oeuvres exclues apres construction : {avant - len(df)} passages retires")
     df = dedoublonner(df)
     df = plafonner(df, args.par_auteur, args.seed)
 

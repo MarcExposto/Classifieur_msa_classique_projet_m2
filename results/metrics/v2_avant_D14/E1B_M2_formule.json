@@ -1,0 +1,44 @@
+{
+  "experience": "E1B",
+  "modele": "M2",
+  "part_passages_avec_formule": {
+    "train": {
+      "CA": 0.0307,
+      "MSA": 0.03
+    },
+    "test": {
+      "CA": 0.0407,
+      "MSA": 0.0282
+    }
+  },
+  "resultats_avec_sans_formule": [
+    {
+      "label": "CA",
+      "formule": false,
+      "passages": 4215,
+      "taux_correct": 0.9039
+    },
+    {
+      "label": "CA",
+      "formule": true,
+      "passages": 179,
+      "taux_correct": 0.7542
+    },
+    {
+      "label": "MSA",
+      "formule": false,
+      "passages": 4270,
+      "taux_correct": 0.8623
+    },
+    {
+      "label": "MSA",
+      "formule": true,
+      "passages": 124,
+      "taux_correct": 0.7016
+    }
+  ],
+  "erreurs_total": 1074,
+  "erreurs_avec_formule": 81,
+  "erreurs_CA_predit_MSA_avec_formule": 44,
+  "erreurs_CA_predit_MSA": 449
+}

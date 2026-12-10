@@ -1,141 +1,172 @@
 # Bilan d'étape — partie D (code)
 
-**Date :** 2 décembre 2026
+**Date :** 10 décembre 2026
 **Branche :** `anes`
 
 ## En une phrase
 
-Le corpus est prêt, les modèles simples atteignent un F1 macro de 0,886 sur des auteurs jamais vus (0,78 avec seulement 100 exemples par classe), sans biais d'auteur mesurable ; l'analyse des mots discriminants a permis de repérer et retirer des raccourcis liés à l'édition des textes.
+Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,76.
 
 ## 1. Ce qui est fait
 
 | Étape | Résultat |
 |---|---|
 | Audit d'OpenITI | assez de textes MSA dans OpenITI : on peut se passer de la presse et de Wikipédia |
-| Sélection des œuvres | 2 240 auteurs CA, 566 auteurs MSA, 7 426 œuvres |
-| Nettoyage et découpage | 200 255 passages de 100 mots |
-| Partitions | entraînement 41 312 passages, validation 9 316, test 8 788 ; autant de CA que de MSA ; un auteur n'est jamais dans deux partitions |
+| Sélection des œuvres | 2 240 auteurs CA, 551 auteurs MSA, 7 400 œuvres |
+| Nettoyage et découpage | 200 255 passages de 100 mots, dont 780 retirés ensuite (D14) |
+| Partitions | entraînement 40 404 passages, validation 9 576, test 8 216 ; autant de CA que de MSA ; un auteur n'est jamais dans deux partitions |
 | Modèles M0, M1, M2 | entraînés et évalués |
 | Expérience E1 (biais d'auteur) | faite |
-| Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
+| Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
+| Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
+| Annotation des genres MSA | 1 806 œuvres (`annotations/genres_msa.csv`) |
 | Documentation | `README.md`, `docs/pipeline.md`, `docs/decisions.md`, `docs/glossaire.md` |
 
 ## 2. Ce que les données nous ont appris
 
 Ces points sont détaillés dans `docs/decisions.md` (numéros entre parenthèses). Ils sont directement utilisables dans la partie 5 du rapport et dans les limites.
 
-1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source ou le thème (classique religieux contre presse moderne) au lieu de la langue. KSUCCA et OSIAN restent prévus comme tests externes (E4).
+1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source au lieu de la langue. KSUCCA et OSIAN restent prévus comme tests externes (E4).
 2. **La date 1450 H est une date conventionnelle (D03).** OpenITI l'attribue aux auteurs vivants ou non datés, y compris des collectifs, des institutions et des sites web, qu'on a exclus.
-3. **Des textes classiques sont rangés sous le nom de leur éditeur moderne (D04).** Par exemple, un commentaire d'Ibn Ḥajar (mort en 852 H) classé sous un éditeur daté 1450 H. Sans correction, il serait compté MSA. 41 textes exclus.
-4. **Les textes d'OpenITI n'ont pas de voyelles (D07).** Le biais de vocalisation prévu dans la présentation ne se pose pas. L'expérience E2 portera plutôt sur la ponctuation.
+3. **Des textes classiques sont rangés sous le nom de leur éditeur moderne (D04, D14).** 41 textes repérés par les métadonnées, puis 26 autres repérés en annotant les genres (abrégés d'al-Dhahabī ou d'Ibn Kathīr, recueils d'anecdotes anciennes…). Tous exclus. L'étiquetage par la date de l'auteur laisse donc du bruit, que seule une relecture humaine fait apparaître.
+4. **Les textes d'OpenITI n'ont pas de voyelles (D07).** Le biais de vocalisation prévu dans la présentation ne se pose pas. L'expérience E2 porte donc sur la ponctuation.
 5. **Les conventions d'édition trahissent la classe (D08, D12, D13).** La MSA contient deux fois plus de chiffres, quatre fois plus d'appels de note, des références comme « (ج 3 ص 45) » ; le classique contient plus de références coraniques ajoutées par les éditeurs. Tout cela est retiré des textes.
+6. **Même dans une seule source, les genres ne sont pas répartis pareil (E3).** Le CA d'OpenITI est surtout religieux et savant ; la MSA vient à 80 % de l'éditeur Hindawi (romans, essais, histoire, traductions). Le modèle en profite : voir la section 4, E3.
 
-## 3. Premiers résultats (version 1, avant D12)
+## 3. Historique des résultats
 
-Conservés dans `results/metrics/v1_avant_D12/` pour la comparaison. Les résultats à retenir sont ceux de la section 4.
+Les résultats de chaque version sont conservés pour la comparaison :
 
-F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'intervalle de confiance à 95 %.
+| Version | Dossier | Ce qui a changé ensuite |
+|---|---|---|
+| v1 | `results/*/v1_avant_D12/` | restes de références bibliographiques retirés (D12, D13) |
+| v2 | `results/*/v2_avant_D14/`, `manifests/v2_avant_D14/` | 26 textes anciens rangés en MSA exclus (D14) |
+| v3 (actuelle) | `results/metrics/`, `results/predictions/` | — |
 
-| Modèle | E1-A : partition au hasard | E1-B : partition par auteur |
-|---|---:|---:|
-| M0 : au hasard | 0,51 | 0,51 |
-| M1 : caractères + SVM | 0,882 [0,870 – 0,893] | 0,886 [0,860 – 0,911] |
-| M2 : mots + régression logistique | 0,887 [0,876 – 0,897] | 0,879 [0,854 – 0,903] |
+F1 macro de M1 sur le test E1-B : 0,886 (v1), 0,886 (v2), 0,884 (v3).
 
-Les mots les plus typiques de la MSA selon M2 étaient alors « (مسألة », « ص », « (ج ص » : des restes de références bibliographiques. C'est ce qui a conduit aux corrections D12 et D13. Cet exemple montre pourquoi l'analyse des traits (E6) est indispensable : sans elle, le score aurait été accepté tel quel.
+- **D12 et D13** n'ont presque pas changé le score, mais ont nettoyé la liste des mots discriminants : en v1, les mots les plus typiques de la MSA étaient « (مسألة », « ص », « (ج ص », des restes de références. Sans l'analyse des traits, ce score aurait été accepté tel quel.
+- **D14** : à modèles égaux, en retirant seulement les passages des 26 textes de l'ancien test, M1 passe de 0,886 à 0,892 (rappel MSA : 85,1 % → 86,2 %) ; ces passages étaient de « fausses erreurs ». Après redécoupage des partitions, le score est de 0,884 : le changement des auteurs du test pèse autant que la correction.
 
-## 4. Résultats actuels (après D12 et D13)
+## 4. Résultats actuels (v3)
 
-Après le retrait des références bibliographiques (D12), puis des tomes cités seuls et des intervalles de numéros (D13), les passages, les partitions et les modèles ont été recalculés (200 255 passages, 62 doublons supprimés).
+F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'intervalle de confiance à 95 % (bootstrap par auteur).
 
 ### E1 : biais d'auteur
 
 | Modèle | E1-A : partition au hasard | E1-B : partition par auteur |
 |---|---:|---:|
-| M0 : au hasard | 0,506 | 0,510 |
-| M1 : caractères + SVM | 0,877 [0,865 – 0,888] | **0,886** [0,857 – 0,911] |
-| M2 : mots + régression logistique | 0,880 [0,868 – 0,890] | 0,878 [0,851 – 0,902] |
+| M0 : au hasard | 0,506 | 0,508 |
+| M1 : caractères + SVM | 0,890 [0,879 – 0,900] | **0,884** [0,859 – 0,907] |
+| M2 : mots + régression logistique | 0,892 [0,882 – 0,903] | 0,880 [0,856 – 0,900] |
 
-- **Les modèles simples marchent bien** : 0,886 sur des auteurs qu'ils n'ont jamais vus (question Q1).
-- **Les corrections n'ont presque pas changé le score** (écarts inférieurs à 0,01). Les références ne faisaient donc pas le score, mais elles faussaient la liste des traits discriminants.
-- **Pas de biais d'auteur mesurable (hypothèse H3 non confirmée).** Le score est le même que les auteurs du test soient connus ou non. Explication probable : avec plus de 2 000 auteurs et au plus 100 passages chacun, le modèle ne peut pas mémoriser les auteurs. C'est l'inverse d'Alhathloul & Ahmad (2026), qui perdaient 16 points sur des auteurs inédits.
-- **Le modèle reconnaît mieux le classique que la MSA** : en E1-B, M1 retrouve 92 % des passages CA et 85 % des passages MSA. Une partie des textes MSA d'OpenITI est écrite dans un registre proche du classique (savants religieux modernes), ce qui était attendu.
+- **Les modèles simples marchent bien** sur des auteurs qu'ils n'ont jamais vus (question Q1).
+- **Biais d'auteur faible (hypothèse H3 peu confirmée).** Le score baisse de moins d'un point (M1) à un point (M2) quand les auteurs du test sont inconnus, et les intervalles se recouvrent. Explication probable : avec plus de 2 000 auteurs et au plus 100 passages chacun, le modèle ne peut pas mémoriser les auteurs. C'est très différent d'Alhathloul & Ahmad (2026), qui perdaient 16 points sur des auteurs inédits.
+- **Le classique est mieux reconnu que la MSA** : en E1-B, M1 retrouve 92 % des passages CA et 85 % des passages MSA. E3 explique pourquoi.
+
+### E3 : le genre
+
+Genres : 5 grands genres. Pour le CA, ils sont tirés des étiquettes de genre d'OpenITI (58 % des œuvres en ont une ; les œuvres qui mélangent deux genres sont mises de côté). Pour la MSA, ils viennent de l'annotation manuelle. Script : `src/experience_genre.py`.
+
+**1. Le modèle M1 (E1-B) selon le genre**, à nombre égal de passages CA et MSA dans chaque genre :
+
+| Genre | F1 macro | CA bien reconnus | MSA bien reconnus |
+|---|---:|---:|---:|
+| Tous genres | 0,884 | 92 % | 85 % |
+| Religion | **0,72** [0,64 – 0,79] | 92 % | **53 %** |
+| Histoire et biographies | 0,82 [0,75 – 0,87] | 83 % | 80 % |
+| Langue | 0,84 [0,61 – 0,97] | 99 % | 69 % |
+| Littérature | 0,93 [0,88 – 0,96] | 91 % | 97 % |
+
+**2. Entraîné sur un genre, testé sur un autre** (lignes : genre d'entraînement ; colonnes : genre de test) :
+
+| | Religion | Histoire | Littérature | Langue |
+|---|---:|---:|---:|---:|
+| Religion | **0,76** | 0,71 | 0,57 | 0,87 |
+| Histoire | 0,72 | **0,82** | 0,90 | 0,69 |
+| Littérature | 0,54 | 0,55 | **0,90** | 0,53 |
+| Langue | 0,68 | 0,55 | 0,66 | **0,87** |
+
+**3. À taille égale**, un modèle entraîné sur le même genre que le test fait mieux qu'un modèle entraîné sur tous les genres : 0,76 contre 0,70 (religion), 0,82 contre 0,78 (histoire), 0,90 contre 0,77 (littérature), 0,87 contre 0,83 (langue).
+
+Ce qu'il faut en retenir :
+
+- **Le biais de genre est réel (question Q3).** Sur les textes religieux, le modèle ne reconnaît qu'un texte moderne sur deux : il associe « religieux » à « classique ». Le score global de 0,88 profite du fait que la MSA est surtout de la littérature et des essais, et le CA surtout de la religion.
+- **À genre égal, la tâche est plus difficile** que ne le dit le score global : 0,72 à 0,76 pour la religion, 0,82 pour l'histoire.
+- **Ce qui est appris sur un genre se transfère mal**, surtout depuis la littérature (0,54 sur la religion).
+- **Limites** : peu de CA étiqueté en littérature et en langue (57 et 114 passages de test), d'où des intervalles larges ; seules la religion et l'histoire sont solides. Les genres MSA viennent d'une annotation rapide, à relire.
+
+Fichier : `results/metrics/E3_genre_M1.json`.
+
+### E2 : le modèle dépend-il de la ponctuation ?
+
+La ponctuation d'OpenITI est en grande partie ajoutée par les éditeurs modernes, y compris dans les textes classiques. On a réentraîné les modèles sur les mêmes passages sans aucune ponctuation (E1-B).
+
+| Modèle | Avec ponctuation | Sans ponctuation | Écart |
+|---|---:|---:|---:|
+| M1 : caractères + SVM | 0,884 [0,859 – 0,907] | 0,880 [0,855 – 0,902] | −0,004 |
+| M2 : mots + régression logistique | 0,880 [0,856 – 0,900] | 0,881 [0,858 – 0,902] | +0,001 |
+
+- **La ponctuation n'apporte presque rien**, alors qu'elle diffère entre les classes (un passage MSA de 100 mots a en moyenne 6,2 virgules et 2,8 points, contre 4,7 et 1,6 en CA ; les « ? » et « ! » sont trois fois plus fréquents en MSA ; les deux-points deux fois plus fréquents en CA, après « قال »).
+- **Conséquence** : garder la version avec ponctuation comme version principale est sans risque.
+
+Fichiers : `results/metrics/E1B_text_nopunct.json`, `results/metrics/E1B_text_nopunct_M2_traits.csv`.
 
 ### E5 : combien de données faut-il ?
 
 F1 macro sur le test E1-B, selon le nombre de passages d'entraînement par classe (moyenne sur trois tirages jusqu'à 1 000).
 
-| Passages par classe | 100 | 250 | 500 | 1 000 | 3 000 | 10 000 | 20 656 (tout) |
+| Passages par classe | 100 | 250 | 500 | 1 000 | 3 000 | 10 000 | 20 202 (tout) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| M1 | 0,778 | 0,808 | 0,831 | 0,845 | 0,858 | 0,877 | 0,886 |
-| M2 | 0,753 | 0,787 | 0,812 | 0,828 | 0,852 | 0,870 | 0,878 |
+| M1 | 0,806 | 0,833 | 0,843 | 0,851 | 0,863 | 0,873 | 0,884 |
+| M2 | 0,775 | 0,807 | 0,817 | 0,836 | 0,853 | 0,872 | 0,880 |
 
 ![Courbe d'apprentissage](../results/figures/E5_courbe.png)
 
-- **Avec seulement 100 passages par classe, M1 atteint déjà 0,78** : la différence entre les deux variétés est en grande partie visible au niveau des caractères.
-- **Le score monte vite jusqu'à 1 000 passages, puis progresse lentement** jusqu'à 0,886 : passer de 10 000 à 20 000 passages n'apporte qu'un point.
-- **M1 est un peu meilleur que M2 à toutes les tailles**, surtout avec peu de données.
+- **Avec seulement 100 passages par classe, M1 atteint déjà 0,81** : la différence entre les deux variétés (et entre les genres, voir E3) est en grande partie visible au niveau des caractères.
+- **Le score monte vite jusqu'à 1 000 passages, puis progresse lentement** : passer de 10 000 à 20 000 passages n'apporte qu'un point.
+- **M1 est meilleur que M2 avec peu de données** (3 points à 100 passages) ; l'écart disparaît au-delà de 10 000.
 - Ces chiffres serviront de référence pour CAMeLBERT (question Q2 : un modèle pré-entraîné fait-il mieux avec peu de données ?).
 
-### E2 : le modèle dépend-il de la ponctuation ?
-
-La ponctuation d'OpenITI est en grande partie ajoutée par les éditeurs modernes, y compris dans les textes classiques. Si le modèle s'en servait beaucoup, il apprendrait des conventions d'édition plutôt que la langue. On a donc réentraîné les modèles sur les mêmes passages, sans aucune ponctuation (partition E1-B).
-
-| Modèle | Avec ponctuation | Sans ponctuation | Écart |
-|---|---:|---:|---:|
-| M1 : caractères + SVM | 0,886 [0,857 – 0,911] | 0,878 [0,849 – 0,904] | −0,008 |
-| M2 : mots + régression logistique | 0,878 [0,851 – 0,902] | 0,874 [0,847 – 0,901] | −0,004 |
-
-- **La ponctuation n'apporte presque rien** : moins d'un point de perte, bien à l'intérieur des intervalles de confiance. Le modèle s'appuie donc sur les mots et les caractères, pas sur l'édition.
-- **Pourtant, la ponctuation diffère entre les classes.** Dans l'entraînement, un passage MSA de 100 mots contient en moyenne 6,2 virgules et 2,8 points, contre 4,7 et 1,6 pour un passage CA ; les points d'interrogation et d'exclamation sont trois fois plus fréquents en MSA ; les deux-points sont deux fois plus fréquents en CA (« قال : »). Ces différences existent, mais le modèle n'en a pas besoin.
-- **Les mots discriminants restent les mêmes** sans ponctuation (« قال », « ثنا », « حدثنا », « قوله » pour le CA).
-- **Conséquence pour la suite** : garder la version avec ponctuation comme version principale est sans risque. Pour CAMeLBERT, on pourra faire la même comparaison.
-
-Fichiers : `results/metrics/E1B_text_nopunct.json`, `results/metrics/E1B_text_nopunct_M2_traits.csv`.
+Fichier : `results/metrics/E5_classic.json` (la version précédente est dans `v2_avant_D14/`).
 
 ### Mots les plus discriminants (M2, E1-B)
 
-- **CA** : « حدثنا », « ثنا », « نا » (formules de transmission des ḥadīth), « قال », « قوله », « فصل », « فأما », « وقيل », « ويقال », « بخلاف », « المصنف ».
-- **MSA** : « عندما », « منذ », « بينما », « ولكن », « ولكنه », « أمام », « قائلا », « الحياة », « القرن », « الحكومة », « عهد ».
+- **CA** : « ثنا », « نا », « حدثنا » (formules de transmission des ḥadīth), « قال », « قوله », « ويقال », « واعلم ».
+- **MSA** : « عندما », « بينما », « ولكن », « ولكنه », « أمام », « قائلا », « الحياة », « القرن », « الحكومة », « عهد ».
 
-Ce sont pour l'essentiel de vrais traits de la langue : connecteurs et tournures modernes d'un côté, formules de transmission et de commentaire de l'autre. Quelques traits relèvent plutôt du genre ou du contenu, à discuter dans l'analyse (E6) :
+Ce sont pour l'essentiel de vrais traits de la langue : connecteurs et tournures modernes d'un côté, formules de transmission et de commentaire de l'autre. D'autres relèvent du genre ou du contenu, ce que confirme E3 : « مصر », « سنة », « تاريخ » (histoire moderne), « وآله وسلم » et « والأحوط » (textes religieux chiites modernes), « اللي » (dialogues de romans), « و و » (listes de lettres dans quelques dictionnaires). À discuter dans l'analyse des traits (E6).
 
-- « ترجمه » (traductions modernes), « سنة » et « تاريخ » (ouvrages d'histoire modernes) ;
-- « الطبري », « الحاكم رحمه » : ouvrages modernes consacrés à des savants anciens ;
-- « و و » : listes de lettres dans quelques dictionnaires (60 passages en tout).
-
-Fichiers complets : `results/metrics/E1B_M2_traits.csv` (30 traits par classe).
+Fichier complet : `results/metrics/E1B_M2_traits.csv` (30 traits par classe).
 
 ### La formule de bénédiction chiite
 
-« صلى الله عليه وآله وسلم » figurait parmi les traits MSA de M2. On a vérifié si le modèle s'en servait comme raccourci (`src/analyse_formule.py`).
+« صلى الله عليه وآله وسلم » est en tête des traits MSA de M2. Mesure (`src/analyse_formule.py`) :
 
 | | CA | MSA |
 |---|---:|---:|
-| Passages d'entraînement contenant la formule | 3,1 % | 3,0 % |
-| M1 : passages bien classés, avec la formule | 79 % | 61 % |
+| Passages d'entraînement contenant la formule | 3,1 % | 3,4 % |
+| M1 : passages bien classés, avec la formule | 75 % | 28 % |
 | M1 : passages bien classés, sans la formule | 93 % | 86 % |
 
-- **La formule est aussi fréquente dans les deux classes** (il y a beaucoup de textes chiites anciens aussi) : elle ne peut pas servir de raccourci à elle seule.
-- **Les passages qui la contiennent sont plus difficiles** dans les deux classes : ce sont des textes religieux chiites des deux époques, au style proche.
-- **Ils expliquent peu d'erreurs** : 85 erreurs sur 1 002 pour M1 (8,5 %).
-
-Conclusion : ce n'est pas un raccourci, mais un sous-ensemble difficile où classique et moderne se ressemblent. À mentionner dans l'analyse des erreurs.
+- **La formule est aussi fréquente dans les deux classes** : elle ne peut pas servir de raccourci à elle seule.
+- **Les passages qui la contiennent sont difficiles**, surtout en MSA (54 passages de test, 28 % bien classés) : ce sont des textes religieux modernes, que le modèle prend pour du classique, comme le montre E3.
+- **Ils expliquent peu d'erreurs** : 81 sur 948 pour M1.
 
 ## 5. Ce dont on a besoin de l'équipe
 
 | Qui | Quoi | Pourquoi |
 |---|---|---|
-| Toute l'équipe | Relire et valider les décisions D01 à D13 (`docs/decisions.md`) | Elles engagent le rapport |
+| Toute l'équipe | Relire et valider les décisions D01 à D14 (`docs/decisions.md`) | Elles engagent le rapport |
 | Marc | Relire la branche `anes` et décider quand la fusionner dans `main` | Le README a été réécrit |
-| B | Interpréter les 30 mots les plus typiques de chaque classe (`results/metrics/E1B_M2_traits.csv`) | Partie E6 du rapport |
-| B et C | Annoter les genres des œuvres ; OpenITI fournit déjà des catégories (étiquettes de la Shamela) à vérifier | Expérience E3 |
-| C | Trouver l'arabophone pour relire 100 passages | Mesurer les erreurs d'étiquetage |
-| C | Classer 50 erreurs du meilleur modèle (M1) ; les prédictions sont dans `results/predictions/E1B_M1.csv` | Partie E6 du rapport |
-| A | Brouillon de la partie 1 pour le 4 décembre | Calendrier |
+| B ou C | Relire un échantillon de 100 lignes de l'annotation des genres MSA (`annotations/genres_msa.csv`) | Fiabilité de E3 |
+| B | Interpréter les mots les plus typiques de chaque classe (`results/metrics/E1B_M2_traits.csv`) à la lumière de E3 | Partie E6 du rapport |
+| C | Trouver l'arabophone pour relire 100 passages | Mesurer les erreurs d'étiquetage restantes (D14 montre qu'il y en a) |
+| C | Classer 50 erreurs de M1 (`results/predictions/E1B_M1.csv`) | Partie E6 du rapport |
 
 ## 6. Prochaines étapes (partie D)
 
-1. Modèles CAMeLBERT (M3, M4) sur Colab, comparés aux modèles simples, y compris avec peu de données (Q2).
-2. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).
+1. Modèles CAMeLBERT (M3, M4) sur Colab, comparés aux modèles simples, y compris avec peu de données (Q2) et à genre égal (E3).
+2. Pour le rapport : présenter en score principal le score global **et** le score à genre égal (religion, histoire).
+3. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).

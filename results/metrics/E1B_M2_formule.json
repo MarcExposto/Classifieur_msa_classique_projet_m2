@@ -3,42 +3,42 @@
   "modele": "M2",
   "part_passages_avec_formule": {
     "train": {
-      "CA": 0.0307,
-      "MSA": 0.03
+      "CA": 0.0306,
+      "MSA": 0.0339
     },
     "test": {
-      "CA": 0.0407,
-      "MSA": 0.0282
+      "CA": 0.0402,
+      "MSA": 0.0131
     }
   },
   "resultats_avec_sans_formule": [
     {
       "label": "CA",
       "formule": false,
-      "passages": 4215,
-      "taux_correct": 0.9039
+      "passages": 3943,
+      "taux_correct": 0.9107
     },
     {
       "label": "CA",
       "formule": true,
-      "passages": 179,
-      "taux_correct": 0.7542
+      "passages": 165,
+      "taux_correct": 0.6848
     },
     {
       "label": "MSA",
       "formule": false,
-      "passages": 4270,
-      "taux_correct": 0.8623
+      "passages": 4054,
+      "taux_correct": 0.8646
     },
     {
       "label": "MSA",
       "formule": true,
-      "passages": 124,
-      "taux_correct": 0.7016
+      "passages": 54,
+      "taux_correct": 0.3333
     }
   ],
-  "erreurs_total": 1074,
-  "erreurs_avec_formule": 81,
-  "erreurs_CA_predit_MSA_avec_formule": 44,
-  "erreurs_CA_predit_MSA": 449
+  "erreurs_total": 989,
+  "erreurs_avec_formule": 88,
+  "erreurs_CA_predit_MSA_avec_formule": 52,
+  "erreurs_CA_predit_MSA": 404
 }
