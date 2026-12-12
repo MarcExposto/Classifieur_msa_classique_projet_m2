@@ -60,6 +60,7 @@ F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'interv
 | M0 : au hasard | 0,506 | 0,508 |
 | M1 : caractères + SVM | 0,890 [0,879 – 0,900] | **0,884** [0,859 – 0,907] |
 | M2 : mots + régression logistique | 0,892 [0,882 – 0,903] | 0,880 [0,856 – 0,900] |
+| M5 : sous-mots WordPiece + régression logistique | — | 0,885 [0,861 – 0,907] |
 
 - **Les modèles simples marchent bien** sur des auteurs qu'ils n'ont jamais vus (question Q1).
 - **Biais d'auteur faible (hypothèse H3 peu confirmée).** Le score baisse de moins d'un point (M1) à un point (M2) quand les auteurs du test sont inconnus, et les intervalles se recouvrent. Explication probable : avec plus de 2 000 auteurs et au plus 100 passages chacun, le modèle ne peut pas mémoriser les auteurs. C'est très différent d'Alhathloul & Ahmad (2026), qui perdaient 16 points sur des auteurs inédits.
@@ -109,6 +110,7 @@ La ponctuation d'OpenITI est en grande partie ajoutée par les éditeurs moderne
 |---|---:|---:|---:|
 | M1 : caractères + SVM | 0,884 [0,859 – 0,907] | 0,880 [0,855 – 0,902] | −0,004 |
 | M2 : mots + régression logistique | 0,880 [0,856 – 0,900] | 0,881 [0,858 – 0,902] | +0,001 |
+| M5 : sous-mots + régression logistique | 0,885 [0,861 – 0,907] | 0,877 [0,853 – 0,899] | −0,008 |
 
 - **La ponctuation n'apporte presque rien**, alors qu'elle diffère entre les classes (un passage MSA de 100 mots a en moyenne 6,2 virgules et 2,8 points, contre 4,7 et 1,6 en CA ; les « ? » et « ! » sont trois fois plus fréquents en MSA ; les deux-points deux fois plus fréquents en CA, après « قال »).
 - **Conséquence** : garder la version avec ponctuation comme version principale est sans risque.
@@ -141,6 +143,17 @@ Fichier : `results/metrics/E5_classic.json` (la version précédente est dans `v
 Ce sont pour l'essentiel de vrais traits de la langue : connecteurs et tournures modernes d'un côté, formules de transmission et de commentaire de l'autre. D'autres relèvent du genre ou du contenu, ce que confirme E3 : « مصر », « سنة », « تاريخ » (histoire moderne), « وآله وسلم » et « والأحوط » (textes religieux chiites modernes), « اللي » (dialogues de romans), « و و » (listes de lettres dans quelques dictionnaires). À discuter dans l'analyse des traits (E6).
 
 Fichier complet : `results/metrics/E1B_M2_traits.csv` (30 traits par classe).
+
+### Sous-mots (M5)
+
+M5 reprend M2, mais découpe le texte avec le vocabulaire WordPiece de CAMeLBERT : les clitiques collés au mot deviennent des unités à part (« وبالكتاب » → « وبال » + « ##كتاب »). Script : `src/train_classic.py --modeles M5`.
+
+- **Même score que M1 et M2** (0,885 contre 0,884 et 0,880) : découper en sous-mots n'apporte pas d'information nouvelle par rapport aux n-grammes de caractères. M5 donne la même réponse que M1 pour 94 % des passages.
+- **M5 s'appuie davantage sur la ponctuation** : ce découpage sépare les signes des mots, et « ، », « . », « ! », « ؟ » sont ses six premiers traits MSA. Sans ponctuation, il perd 0,8 point (contre 0,4 pour M1), un écart qui reste dans l'intervalle de confiance.
+- **Nouveaux indices d'orthographe et de style** : « ##ىء » (graphie ancienne de « شيء ») et « فى » du côté CA ; « المصنف » (CA) contre « المؤلف » (MSA) pour « l'auteur ».
+- **« أبو عيسى » est un trait MSA** : ce nom d'al-Tirmidhī vient surtout de deux spécialistes modernes du ḥadīth, al-Albānī (mort en 1420 H) et al-Mubārakfūrī (mort en 1353 H), qui écrivent dans le style classique et sont étiquetés MSA d'après leur date. Exemple des limites de l'étiquetage par la date (voir `docs/limites.md`).
+
+Fichiers : `results/metrics/E1B.json`, `results/metrics/E1B_M5_traits.csv`, `results/predictions/E1B_M5.csv`, et les mêmes avec `_text_nopunct`.
 
 ### La formule de bénédiction chiite
 

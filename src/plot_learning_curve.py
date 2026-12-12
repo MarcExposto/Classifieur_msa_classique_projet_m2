@@ -2,6 +2,8 @@
 
 Usage :
     python src/plot_learning_curve.py --entree results/metrics/E5_classic.json --sortie results/figures/E5_courbe.png
+    python src/plot_learning_curve.py --entree results/metrics/E5_classic.json results/metrics/E5_bert_M3.json \
+        results/metrics/E5_bert_M4.json --sortie results/figures/E5_courbe_bert.png
 """
 
 import argparse
@@ -13,16 +15,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-NOMS = {"M1": "M1 : caractères + SVM", "M2": "M2 : mots + régression logistique"}
+NOMS = {"M1": "M1 : caractères + SVM", "M2": "M2 : mots + régression logistique",
+        "M3": "M3 : CAMeLBERT-MSA", "M4": "M4 : CAMeLBERT-CA"}
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--entree", default="results/metrics/E5_classic.json")
+    p.add_argument("--entree", nargs="+", default=["results/metrics/E5_classic.json"])
     p.add_argument("--sortie", default="results/figures/E5_courbe.png")
     args = p.parse_args()
 
-    df = pd.DataFrame(json.load(open(args.entree, encoding="utf-8")))
+    df = pd.concat([pd.DataFrame(json.load(open(e, encoding="utf-8"))) for e in args.entree])
     fig, ax = plt.subplots(figsize=(7, 4.2))
     for modele, g in df.groupby("modele"):
         s = g.groupby("par_classe")["f1_macro"].agg(["mean", "min", "max"])

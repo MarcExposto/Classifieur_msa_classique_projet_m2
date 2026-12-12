@@ -19,6 +19,7 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 4. Partitions | `src/split_dataset.py` | `passages.parquet` | `manifests/E1A_*.csv`, `manifests/E1B_*.csv` | D10 |
 | 5. Modèles simples, E1 | `src/train_classic.py`, `src/evaluate.py` | passages + manifestes | `results/metrics/`, `results/predictions/` | D12, D13 |
 | 6. Courbe d'apprentissage, E5 | `src/learning_curve.py`, `src/plot_learning_curve.py` | passages + manifestes E1-B | `results/metrics/E5_classic.json`, `results/figures/` | — |
+| 9. CAMeLBERT (M3, M4) | `src/export_bert.py`, `src/train_bert.py`, `notebooks/camelbert_colab.ipynb` | passages + manifestes | `results/metrics/*_M3*`, `*_M4*` | — |
 
 ## 0. Installation et données
 
@@ -119,11 +120,12 @@ Résultat sur le corpus complet (200 255 passages construits, 780 retirés par D
 .venv/bin/python src/train_classic.py --experience E1A
 ```
 
-Entraîne et évalue trois modèles :
+Entraîne et évalue les modèles simples (par défaut M0, M1 et M2) :
 
 - **M0** : baseline naïve (toujours la même classe, ou au hasard) ;
 - **M1** : n-grammes de 2 à 5 caractères, pondération TF-IDF, SVM linéaire ;
-- **M2** : mots et paires de mots, pondération TF-IDF, régression logistique.
+- **M2** : mots et paires de mots, pondération TF-IDF, régression logistique ;
+- **M5** (à lancer avec `--modeles M5`) : comme M2, mais sur les sous-mots WordPiece du vocabulaire de CAMeLBERT (bibliothèque `transformers`, sans GPU).
 
 Le paramètre de régularisation C (0,1 ; 1 ; 10) est choisi sur la validation ; le test ne sert qu'à la note finale. Les mesures sont calculées par `src/evaluate.py` : F1 macro, exactitude, précision et rappel par classe, matrice de confusion, et intervalle de confiance à 95 % par bootstrap groupé par auteur (on tire des auteurs avec remise, avec tous leurs passages).
 
@@ -133,7 +135,9 @@ Sorties :
 |---|---|
 | `results/metrics/E1A.json`, `E1B.json` | scores de chaque modèle |
 | `results/predictions/E1B_M1.csv`… | réponse du modèle pour chaque passage du test (sans le texte) |
-| `results/metrics/E1B_M2_traits.csv` | les 30 mots les plus typiques de chaque classe selon M2 |
+| `results/metrics/E1B_M2_traits.csv`, `E1B_M5_traits.csv` | les 30 mots (M2) ou sous-mots (M5) les plus typiques de chaque classe |
+
+Relancer un seul modèle (par exemple `--modeles M5`) ajoute ses résultats au fichier JSON sans effacer ceux des autres.
 
 **Expérience E2 (sans ponctuation)** :
 
@@ -176,9 +180,38 @@ Partitions : mêmes étapes et même graine que `split_dataset.py` (le script v�
 
 Seuls les genres qui ont au moins 250 passages d'entraînement et 50 passages de test par classe sont gardés. Sortie : `results/metrics/E3_genre_M1.json`. Options : `--source E1B` (reprendre les passages de E1-B) et `--sans-lettres` (littérature et langue séparées) ; c'est la première version, gardée dans `results/metrics/E3_genre_M1_E1B_sans_lettres.json`.
 
-## 9. À venir
+## 9. Modèles CAMeLBERT (M3, M4)
 
-M3 et M4 (CAMeLBERT), expériences E4, E6.
+Ces modèles demandent un GPU : ils sont entraînés sur Google Colab.
+
+```bash
+# sur son ordinateur : extraire les passages utiles (52 Mo), à déposer sur son Google Drive
+.venv/bin/python src/export_bert.py
+```
+
+Puis ouvrir `notebooks/camelbert_colab.ipynb` dans Colab et lancer les cellules dans l'ordre. Le fichier `data/processed/donnees_bert.parquet` contient les passages E1-B et ceux de E3, avec leur genre ; il contient des textes OpenITI et ne doit pas être publié.
+
+- **M3** : CAMeLBERT-MSA (`CAMeL-Lab/bert-base-arabic-camelbert-msa`), pré-entraîné sur de l'arabe moderne ;
+- **M4** : CAMeLBERT-CA (`CAMeL-Lab/bert-base-arabic-camelbert-ca`), pré-entraîné sur de l'arabe classique.
+
+Réglages : 256 sous-mots au plus par passage (le script affiche la part des passages coupés), taux d'apprentissage 2e-5, lots de 32 ; 3 époques (5 jusqu'à 3 000 passages par classe, 10 jusqu'à 1 000), en gardant l'époque qui a le meilleur F1 macro sur la validation.
+
+| Commande (`src/train_bert.py`) | Ce qu'elle fait | Sorties |
+|---|---|---|
+| `--modele M3 --tache E1B` | entraînement complet E1-B ; test E1-B, puis test sur chaque genre de E3 | `results/metrics/E1B_M3.json`, `results/predictions/E1B_M3.csv` |
+| `--modele M3 --tache E5` | courbe d'apprentissage, mêmes tailles et mêmes graines que pour M1 et M2 (validation réduite à 1 000 passages par classe) | `results/metrics/E5_bert_M3.json` |
+| `--modele M3 --tache E3` | un modèle par genre, testé sur chaque genre | `results/metrics/E3_genre_M3.json` |
+
+Même chose avec `--modele M4`. Figure commune aux quatre modèles :
+
+```bash
+.venv/bin/python src/plot_learning_curve.py --entree results/metrics/E5_classic.json \
+  results/metrics/E5_bert_M3.json results/metrics/E5_bert_M4.json --sortie results/figures/E5_courbe_bert.png
+```
+
+## 10. À venir
+
+Expériences E4 (tests externes KSUCCA et OSIAN) et E6 (analyse des erreurs et des traits).
 
 ## Reproductibilité
 

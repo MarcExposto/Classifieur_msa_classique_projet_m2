@@ -35,9 +35,10 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Modèles simples (M0, M1, M2) et expérience E1 (biais d'auteur) | fait : F1 macro 0,88 sur des auteurs jamais vus |
 | Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |
 | Expérience E2 (avec et sans ponctuation) pour M1 et M2 | fait : la ponctuation n'apporte presque rien |
+| Modèle M5 (sous-mots WordPiece + régression logistique) | fait : 0,885, comme M1 |
 | Annotation du genre des 1 806 œuvres MSA | fait (`annotations/genres_msa.csv`) |
 | Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
-| Modèles CAMeLBERT (M3, M4) | à faire |
+| Modèles CAMeLBERT (M3, M4) | scripts prêts, entraînement à lancer sur Colab |
 | Autres expériences (E4, E6) | à faire |
 
 Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
@@ -77,6 +78,7 @@ Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](doc
 | Dossier ou fichier | Contenu |
 |---|---|
 | `src/` | les scripts Python, un par étape |
+| `notebooks/` | le notebook Colab des modèles CAMeLBERT |
 | `docs/pipeline.md` | les étapes du système et les commandes pour les relancer |
 | `docs/decisions.md` | les difficultés rencontrées et les choix faits, avec leurs raisons |
 | `docs/glossaire.md` | les termes techniques expliqués simplement |
@@ -114,6 +116,7 @@ curl -L -o data/raw/OpenITI-pri-data_v9.zip \
 .venv/bin/python src/split_dataset.py
 .venv/bin/python src/train_classic.py --experience E1B
 .venv/bin/python src/train_classic.py --experience E1A
+.venv/bin/python src/train_classic.py --experience E1B --modeles M5
 .venv/bin/python src/learning_curve.py
 .venv/bin/python src/plot_learning_curve.py
 .venv/bin/python src/experience_genre.py --modele M1

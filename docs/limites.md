@@ -9,7 +9,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 ### 1.1 L'étiquette dépend de la date de mort de l'auteur
 
 - **Limite :** l'étiquette CA ou MSA n'est pas attribuée en lisant le texte, mais d'après la date de mort de l'auteur. Un texte ancien publié sous le nom d'un éditeur moderne est donc étiqueté MSA ; un auteur moderne qui écrit dans un style classique aussi.
-- **Preuve :** 41 textes de ce type repérés par les métadonnées (D04), puis 26 autres en annotant les genres (D14). Ces derniers n'étaient visibles qu'à la lecture.
+- **Preuve :** 41 textes de ce type repérés par les métadonnées (D04), puis 26 autres en annotant les genres (D14). Ces derniers n'étaient visibles qu'à la lecture. Autre cas : des spécialistes modernes du ḥadīth qui écrivent dans le style classique, comme al-Albānī (mort en 1420 H) ou al-Mubārakfūrī (mort en 1353 H, juste après la limite), sont étiquetés MSA ; le nom « أبو عيسى » (al-Tirmidhī), qu'ils citent souvent, devient un trait MSA du modèle M5.
 - **Conséquence :** il reste très probablement du bruit dans les étiquettes MSA, qu'on ne sait pas mesurer. Une partie des « erreurs » du modèle sont peut-être de bonnes réponses (c'était le cas pour 61 passages avant D14).
 - **Que faire :** faire relire 100 passages tirés au hasard par un arabophone pour estimer le taux d'erreur d'étiquetage.
 
@@ -67,7 +67,8 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 |---|---|
 | On retire la ponctuation, mais pas les autres conventions d'édition (graphies de Hindawi, D11). | E2 montre que le modèle ne dépend pas de la ponctuation, pas qu'il ne dépend d'aucune convention d'édition. |
 | Les écarts sont bien plus petits que la largeur des intervalles. | Conclusion correcte : « pas d'effet mesurable », et non « aucun effet ». |
-| La variante avec orthographe normalisée (ى → ي, alifs) prévue dans D11 n'a pas été testée. | Le rôle de l'orthographe des sources reste une question ouverte. |
+| La variante avec orthographe normalisée (ى → ي, alifs) prévue dans D11 n'a pas été testée. | Le rôle de l'orthographe des sources reste une question ouverte ; M5 montre des graphies parmi ses traits (« ##ىء », « فى »). |
+| M5 (sous-mots) dépend un peu plus de la ponctuation (−0,8 point sans elle), car son découpage sépare les signes des mots. | La conclusion « la ponctuation n'apporte presque rien » dépend de la façon de découper le texte. |
 
 ### 2.3 E3 : genre (religion 0,72 à 0,78 ; histoire 0,81 à 0,85 ; lettres 0,95 ; pensée 0,97)
 
@@ -94,7 +95,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | Limite | Conséquence |
 |---|---|
 | Ce sont les poids d'un modèle linéaire : ils montrent les mots auxquels le modèle donne du poids, pas la raison de chaque décision. | Ce n'est pas une preuve qu'un mot est un « trait de la MSA » ; seulement qu'il est associé à une classe dans ce corpus. |
-| Seuls les 30 premiers mots de chaque classe sont regardés, et seulement pour M2. | Les traits de M1 (caractères), le modèle principal, n'ont pas été analysés. |
+| Seuls les 30 premiers traits de chaque classe sont regardés, pour M2 (mots) et M5 (sous-mots). | Les traits de M1 (caractères), le modèle principal, n'ont pas été analysés. |
 | Plusieurs mots relèvent du genre ou du contenu (« مصر », « سنة », « تاريخ », « اللي »). | La liste mélange langue et genre : il faut les séparer dans l'analyse (E6). |
 
 ### 2.6 Formule de bénédiction chiite

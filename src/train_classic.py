@@ -3,6 +3,8 @@
 M0 : baseline naive (classe la plus frequente, et tirage au hasard stratifie)
 M1 : n-grammes de caracteres (2 a 5) + TF-IDF + SVM lineaire
 M2 : n-grammes de mots (1 et 2) + TF-IDF + regression logistique
+M5 : comme M2, mais sur les sous-mots WordPiece du vocabulaire de CAMeLBERT
+     (les clitiques colles au mot, comme « و » ou « بال », deviennent des unites a part)
 
 Le parametre C est choisi sur la validation ; le test ne sert qu'a la note finale.
 
@@ -27,6 +29,7 @@ from sklearn.svm import LinearSVC
 from evaluate import bootstrap_auteurs, f1_score, mesures
 
 VALEURS_C = [0.1, 1, 10]
+TOKENIZER_M5 = "CAMeL-Lab/bert-base-arabic-camelbert-msa"   # meme vocabulaire que M3 et M4
 
 
 def construire(modele, c):
@@ -43,6 +46,15 @@ def construire(modele, c):
                                       token_pattern=r"\S+")),
             ("clf", LogisticRegression(C=c, max_iter=2000)),
         ])
+    if modele == "M5":
+        from transformers import AutoTokenizer
+        decoupe = AutoTokenizer.from_pretrained(TOKENIZER_M5).tokenize
+        return Pipeline([
+            ("tfidf", TfidfVectorizer(tokenizer=decoupe, token_pattern=None, lowercase=False,
+                                      ngram_range=(1, 2), min_df=2, max_features=100_000,
+                                      sublinear_tf=True)),
+            ("clf", LogisticRegression(C=c, max_iter=2000)),
+        ])
     raise ValueError(modele)
 
 
@@ -57,7 +69,7 @@ def charger(passages, manifests, experience, colonne):
 
 
 def traits_m2(pipeline, n=30):
-    """Mots et paires de mots les plus discriminants de M2, pour chaque classe."""
+    """Traits (mots ou sous-mots) les plus discriminants de M2 ou M5, pour chaque classe."""
     noms = pipeline.named_steps["tfidf"].get_feature_names_out()
     coefs = pipeline.named_steps["clf"].coef_[0]          # positif = MSA (2e classe)
     ordre = np.argsort(coefs)
@@ -123,10 +135,14 @@ def main():
         pd.DataFrame({"passage_id": te["passage_id"], "author_id": te["author_id"],
                       "label": te["label_auto"], "pred": pred}
                      ).to_csv(out_p / f"{nom}_{modele}.csv", index=False)
-        if modele == "M2":
-            traits_m2(pipe).to_csv(out_m / f"{nom}_M2_traits.csv", index=False)
+        if modele in ("M2", "M5"):
+            traits_m2(pipe).to_csv(out_m / f"{nom}_{modele}_traits.csv", index=False)
 
-    with open(out_m / f"{nom}.json", "w", encoding="utf-8") as f:
+    # on garde les resultats des modeles qui n'ont pas ete relances
+    chemin = out_m / f"{nom}.json"
+    if chemin.exists():
+        resultats = {**json.load(open(chemin, encoding="utf-8")), **resultats}
+    with open(chemin, "w", encoding="utf-8") as f:
         json.dump(resultats, f, ensure_ascii=False, indent=2, default=float)
 
 
