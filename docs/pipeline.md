@@ -182,19 +182,19 @@ Seuls les genres qui ont au moins 250 passages d'entraînement et 50 passages de
 
 ## 9. Modèles CAMeLBERT (M3, M4)
 
-Ces modèles demandent un GPU : ils sont entraînés sur Google Colab.
+Ces modèles demandent un GPU. Ils ont été entraînés sur le GPU d'un Mac (Apple, 16 Go, lots de 16) ; sans GPU, on peut utiliser Google Colab.
 
 ```bash
 # sur son ordinateur : extraire les passages utiles (52 Mo), à déposer sur son Google Drive
 .venv/bin/python src/export_bert.py
 ```
 
-Puis ouvrir `notebooks/camelbert_colab.ipynb` dans Colab et lancer les cellules dans l'ordre. Le fichier `data/processed/donnees_bert.parquet` contient les passages E1-B et ceux de E3, avec leur genre ; il contient des textes OpenITI et ne doit pas être publié.
+Sur son ordinateur : `.venv/bin/python src/train_bert.py --modele M3 --tache E1B --batch 16` (voir le tableau ci-dessous). Sur Colab : ouvrir `notebooks/camelbert_colab.ipynb` et lancer les cellules dans l'ordre. Le fichier `data/processed/donnees_bert.parquet` contient les passages E1-B et ceux de E3, avec leur genre ; il contient des textes OpenITI et ne doit pas être publié.
 
 - **M3** : CAMeLBERT-MSA (`CAMeL-Lab/bert-base-arabic-camelbert-msa`), pré-entraîné sur de l'arabe moderne ;
 - **M4** : CAMeLBERT-CA (`CAMeL-Lab/bert-base-arabic-camelbert-ca`), pré-entraîné sur de l'arabe classique.
 
-Réglages : 256 sous-mots au plus par passage (le script affiche la part des passages coupés), taux d'apprentissage 2e-5, lots de 32 ; 3 époques (5 jusqu'à 3 000 passages par classe, 10 jusqu'à 1 000), en gardant l'époque qui a le meilleur F1 macro sur la validation.
+Réglages : 256 sous-mots au plus par passage (le script affiche la part des passages coupés), taux d'apprentissage 2e-5, lots de 32 par défaut (16 sur un GPU de 16 Go, comme prévu par le cahier des charges) ; 3 époques (5 jusqu'à 3 000 passages par classe, 10 jusqu'à 1 000), en gardant l'époque qui a le meilleur F1 macro sur la validation.
 
 | Commande (`src/train_bert.py`) | Ce qu'elle fait | Sorties |
 |---|---|---|

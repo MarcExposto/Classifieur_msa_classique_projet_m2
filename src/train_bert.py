@@ -79,11 +79,12 @@ def affiner(nom, tokenizer, tr, dev, args, seed):
         per_device_train_batch_size=args.batch, per_device_eval_batch_size=args.batch * 2,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="f1",
-        fp16=torch.cuda.is_available(), report_to="none", logging_strategy="epoch")
+        fp16=torch.cuda.is_available(), report_to="none", logging_strategy="epoch",
+        torch_empty_cache_steps=50)   # evite que la memoire du GPU se remplisse peu a peu
     trainer = Trainer(model=modele, args=reglages,
                       train_dataset=Passages(tr, tokenizer, args.longueur),
                       eval_dataset=Passages(dev, tokenizer, args.longueur),
-                      data_collator=DataCollatorWithPadding(tokenizer),
+                      data_collator=DataCollatorWithPadding(tokenizer, pad_to_multiple_of=16),
                       compute_metrics=f1_validation)
     trainer.train()
     journal = [l for l in trainer.state.log_history if "eval_f1" in l]

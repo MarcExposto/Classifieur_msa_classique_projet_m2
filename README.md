@@ -38,7 +38,8 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Modèle M5 (sous-mots WordPiece + régression logistique) | fait : 0,885, comme M1 |
 | Annotation du genre des 1 806 œuvres MSA | fait (`annotations/genres_msa.csv`) |
 | Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
-| Modèles CAMeLBERT (M3, M4) | scripts prêts, entraînement à lancer sur Colab |
+| Modèles CAMeLBERT (M3, M4) sur E1-B | fait : 0,92 (M3) et 0,93 (M4), environ 4 points de plus que M1 |
+| CAMeLBERT : E3 (genre) et E5 (courbe d'apprentissage) | en cours |
 | Autres expériences (E4, E6) | à faire |
 
 Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
@@ -78,7 +79,7 @@ Le détail de chaque étape, avec les commandes, est dans [docs/pipeline.md](doc
 | Dossier ou fichier | Contenu |
 |---|---|
 | `src/` | les scripts Python, un par étape |
-| `notebooks/` | le notebook Colab des modèles CAMeLBERT |
+| `notebooks/` | le notebook Colab des modèles CAMeLBERT (si l'on n'a pas de GPU) |
 | `docs/pipeline.md` | les étapes du système et les commandes pour les relancer |
 | `docs/decisions.md` | les difficultés rencontrées et les choix faits, avec leurs raisons |
 | `docs/glossaire.md` | les termes techniques expliqués simplement |

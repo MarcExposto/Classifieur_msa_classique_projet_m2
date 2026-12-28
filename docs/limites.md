@@ -80,7 +80,17 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | Peu d'auteurs dans certains tests : 18 auteurs MSA en religion, **5 auteurs CA** en pensée et sciences. | Le résultat « pensée et sciences » (0,97–0,99) n'est pas fiable et ne doit pas être commenté. Celui de religion a un intervalle large ([0,63 – 0,79]). |
 | Le tableau croisé (entraînement sur un genre, test sur un autre) n'a pas d'intervalles de confiance, et les modèles par genre n'ont pas la même taille (449 à 5 302 passages). | Ne comparer que les grands écarts (par exemple 0,48 contre 0,99), pas les différences de quelques points. |
 | Les partitions E3 sont rééquilibrées par genre : le test n'est pas le même que celui de E1-B. | Les scores par genre ne se comparent pas directement au 0,884 global ; seul le rappel par genre sur le test E1-B (53 % pour la MSA religieuse) s'y rapporte directement. |
-| E3 n'est fait que pour M1. | Il faudra le refaire pour M2 et CAMeLBERT avant de dire que le biais de genre touche tous les modèles. |
+| E3 complet n'est fait que pour M1 ; pour M3 et M4, on n'a pour l'instant que le modèle complet testé par genre. | Le biais de genre touche aussi CAMeLBERT (religion 0,83–0,85 contre 0,97 pour les lettres), mais moins fortement. Il reste à vérifier pour M2. |
+
+### 2.3 bis CAMeLBERT sur E1-B (M3 : 0,921 ; M4 : 0,926)
+
+| Limite | Conséquence |
+|---|---|
+| CAMeLBERT-CA (M4) a été pré-entraîné sur OpenITI (Inoue et al., 2021), dans une version plus ancienne que la nôtre. | M4 a pu voir pendant son pré-entraînement des textes CA de notre test : son score peut être un peu surestimé. Ce n'est pas le cas de M3, pré-entraîné sur de l'arabe moderne, qui fait presque aussi bien. |
+| Un seul entraînement par modèle (une graine), réglages fixés a priori (taux d'apprentissage 2e-5, 3 époques, lots de 16). | L'écart entre M3 et M4 (0,005) n'est pas interprétable. L'écart avec M1 (environ 4 points) est plus grand que la variation attendue d'un entraînement à l'autre, mais il n'a pas été mesuré. |
+| Les modèles simples n'ont que le paramètre C réglé (voir 1.7). | Une partie de l'écart avec CAMeLBERT pourrait venir de réglages moins poussés pour M1 et M2. |
+| L'erreur reste déséquilibrée : 465 MSA classés CA contre 182 CA classés MSA (M3). | Même avec CAMeLBERT, le modèle se trompe surtout sur la MSA. |
+| Les modèles de type BERT ne donnent pas de liste de traits simple à lire. | On ne sait pas sur quoi CAMeLBERT s'appuie ; l'analyse des traits (E6) porte sur M2 et M5. |
 
 ### 2.4 E5 : courbe d'apprentissage (M1 : 0,806 avec 100 passages, 0,884 avec tout)
 
@@ -121,6 +131,7 @@ Par ordre d'importance :
 1. **Test externe (E4)** sur OSIAN et KSUCCA : seul moyen de savoir si le modèle a appris la MSA ou Hindawi (1.3).
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
 3. **Plusieurs graines de partition** pour E1-B (1.5).
-4. **E3 pour M2 et CAMeLBERT** (2.3).
-5. **Variante avec orthographe normalisée** (2.2).
+4. **E3 pour M2**, et fin de E3 pour CAMeLBERT (2.3).
+5. **Plusieurs graines d'entraînement pour CAMeLBERT** (2.3 bis).
+6. **Variante avec orthographe normalisée** (2.2).
 6. **Repérage des quasi-doublons** entre auteurs (1.6).
