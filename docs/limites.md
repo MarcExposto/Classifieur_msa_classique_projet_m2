@@ -66,7 +66,8 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 |---|---|
 | On retire la ponctuation, mais pas les autres conventions d'édition (graphies de Hindawi, D11). | E2 montre que le modèle ne dépend pas de la ponctuation, pas qu'il ne dépend d'aucune convention d'édition. |
 | Les écarts sont bien plus petits que la largeur des intervalles. | Conclusion correcte : « pas d'effet mesurable », et non « aucun effet ». |
-| La variante avec orthographe normalisée (ى → ي, alifs) prévue dans D11 n'a pas été testée. | Le rôle de l'orthographe des sources reste une question ouverte ; M5 montre des graphies parmi ses traits (« ##ىء », « فى »). |
+| La variante avec orthographe normalisée (ى → ي, alifs, D11) ne fait pas baisser les scores (M1 : 0,884 → 0,889). | L'orthographe n'est pas un raccourci, mais seules ces deux conventions ont été testées (pas la hamza sur le waw ou le yāʾ, ni le tāʾ marbūṭa). |
+| Des étiquettes de mètre poétique sans deux-points (« البحر بسيط تام ») ont échappé au nettoyage (D08) : 129 passages CA d'entraînement (0,6 %), 14 de test ; « تام » est un trait CA de M2. | Effet négligeable sur le score (M1 classe ces passages comme les autres), mais c'est un indice d'édition resté dans les données. À corriger si les passages sont reconstruits. |
 | M5 (sous-mots) dépend un peu plus de la ponctuation (−0,8 point sans elle), car son découpage sépare les signes des mots. | La conclusion « la ponctuation n'apporte presque rien » dépend de la façon de découper le texte. |
 
 ### 2.3 E3 : genre (religion 0,72 à 0,78 ; histoire 0,81 à 0,85 ; lettres 0,95 ; pensée 0,97)
@@ -144,5 +145,5 @@ Par ordre d'importance :
 1. **Test externe sur de la MSA religieuse ou savante hors d'OpenITI** : E4 (2.8) montre que la presse est bien reconnue, mais c'est le cas facile ; la MSA difficile (religieuse) n'a été testée que dans OpenITI.
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
 3. **Plusieurs graines pour CAMeLBERT** (partition et entraînement) (1.5, 2.3 bis).
-4. **Variante avec orthographe normalisée** (2.2).
-5. **Repérage des quasi-doublons** entre auteurs (1.6).
+4. **Repérage des quasi-doublons** entre auteurs (1.6).
+5. **Retirer les étiquettes de mètre sans deux-points** si les passages sont reconstruits (2.2).

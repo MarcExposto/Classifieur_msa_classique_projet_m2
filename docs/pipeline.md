@@ -149,6 +149,14 @@ Relancer un seul modèle (par exemple `--modeles M5`) ajoute ses résultats au f
 
 Même chose sur la colonne `text_nopunct`. Les fichiers produits portent le suffixe `_text_nopunct` (`results/metrics/E1B_text_nopunct.json`…) et n'écrasent pas ceux de E1.
 
+**Variante avec orthographe normalisée (D11)** :
+
+```bash
+.venv/bin/python src/train_classic.py --experience E1B --texte text_norm --modeles M1 M2 M5
+```
+
+`text_norm` n'est pas une colonne du fichier des passages : le script la calcule à partir de `text_clean` (« ى » → « ي », « أ إ آ » → « ا »). Fichiers produits avec le suffixe `_text_norm`.
+
 ## 6. Courbe d'apprentissage (E5)
 
 ```bash

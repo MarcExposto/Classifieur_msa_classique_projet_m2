@@ -18,7 +18,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Modèles M0, M1, M2, M5 | entraînés et évalués |
 | Modèles CAMeLBERT M3, M4 | entraînés et évalués : E1-B, E3, E5 |
 | Expérience E1 (biais d'auteur) | faite |
-| Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
+| Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 ; variante avec orthographe normalisée (D11) pour M1, M2, M5 |
 | Expérience E3 (genre) | faite pour M1 et M2 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
 | Variation selon la partition | 5 graines pour E1-B et E1-A (M1, M2) |
@@ -183,6 +183,21 @@ La ponctuation d'OpenITI est en grande partie ajoutée par les éditeurs moderne
 - **Conséquence** : garder la version avec ponctuation comme version principale est sans risque.
 
 Fichiers : `results/metrics/E1B_text_nopunct.json`, `results/metrics/E1B_text_nopunct_M2_traits.csv`.
+
+**Et l'orthographe ?** Variante prévue par D11 : orthographe normalisée (« ى » final → « ي », alifs avec hamza « أ إ آ » → « ا »), calculée à partir du texte nettoyé (`--texte text_norm`).
+
+| Modèle | Texte d'origine | Orthographe normalisée | Écart |
+|---|---:|---:|---:|
+| M1 | 0,884 [0,859 – 0,907] | 0,889 [0,865 – 0,910] | +0,005 |
+| M2 | 0,880 [0,856 – 0,900] | 0,883 [0,860 – 0,903] | +0,003 |
+| M5 | 0,885 [0,861 – 0,907] | 0,888 [0,864 – 0,909] | +0,003 |
+
+- **L'orthographe des éditeurs n'est pas un raccourci** : sans elle, les scores ne baissent pas (ils montent même un peu, bien moins que la variation due à la partition).
+- **La graphie « فى » est plus fréquente en CA qu'en MSA** dans l'entraînement (5,3 % des « في / فى » en CA, 1,3 % en MSA ; « شىء » : 9,5 % contre 1,2 %) : l'inquiétude de D11, qui portait sur les livres de Hindawi, ne se vérifie pas sur l'ensemble de la classe MSA.
+- **Les mots typiques restent les mêmes** (formules de transmission, connecteurs modernes). La normalisation confond aussi « على » (*ʿalā*, « sur ») et « علي » (le nom *ʿAlī*), comme dans tout traitement de ce type.
+- **Un reste d'annotation d'éditeur repéré** : « تام » (« complet ») est un trait CA de M2. Il vient d'étiquettes de mètre poétique (« البحر بسيط تام ») que le nettoyage (D08) ne retire que suivies de deux-points. 129 passages CA d'entraînement (0,6 %) et 14 de test en contiennent, et M1 les classe comme les autres (93 % contre 92 %) : effet négligeable, mais à corriger si les passages sont reconstruits.
+
+Fichiers : `results/metrics/E1B_text_norm.json`, `results/metrics/E1B_text_norm_M2_traits.csv`, `results/metrics/E1B_text_norm_M5_traits.csv`.
 
 ### E5 : combien de données faut-il ?
 

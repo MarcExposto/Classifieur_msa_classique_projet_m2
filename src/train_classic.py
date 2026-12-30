@@ -8,13 +8,19 @@ M5 : comme M2, mais sur les sous-mots WordPiece du vocabulaire de CAMeLBERT
 
 Le parametre C est choisi sur la validation ; le test ne sert qu'a la note finale.
 
+Variante text_norm (D11) : orthographe normalisee, calculee a partir de text_clean
+(alif maqsura « ى » -> « ي », alifs avec hamza « أ إ آ » -> « ا »), pour verifier que
+les graphies propres a certains editeurs ne servent pas d'indice.
+
 Usage :
     python src/train_classic.py --experience E1B
     python src/train_classic.py --experience E1A --texte text_nopunct
+    python src/train_classic.py --experience E1B --texte text_norm
 """
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -30,6 +36,12 @@ from evaluate import bootstrap_auteurs, f1_score, mesures
 
 VALEURS_C = [0.1, 1, 10]
 TOKENIZER_M5 = "CAMeL-Lab/bert-base-arabic-camelbert-msa"   # meme vocabulaire que M3 et M4
+RE_ALIFS = re.compile("[أإآ]")
+
+
+def normaliser(texte):
+    """Orthographe normalisee (D11) : « ى » -> « ي », « أ إ آ » -> « ا »."""
+    return RE_ALIFS.sub("ا", texte).replace("ى", "ي")
 
 
 def construire(modele, c):
@@ -86,7 +98,8 @@ def main():
     p.add_argument("--passages", default="data/processed/passages.parquet")
     p.add_argument("--manifests", default="manifests")
     p.add_argument("--experience", default="E1B", help="prefixe des manifestes (E1A, E1B)")
-    p.add_argument("--texte", default="text_clean", help="colonne de texte (text_clean, text_nopunct)")
+    p.add_argument("--texte", default="text_clean",
+                   help="colonne de texte (text_clean, text_nopunct) ou text_norm (orthographe normalisee)")
     p.add_argument("--modeles", nargs="+", default=["M0", "M1", "M2"])
     p.add_argument("--out", default="results")
     args = p.parse_args()
@@ -97,7 +110,11 @@ def main():
     out_m.mkdir(parents=True, exist_ok=True)
     out_p.mkdir(parents=True, exist_ok=True)
 
-    passages = pd.read_parquet(args.passages, columns=["passage_id", args.texte])
+    if args.texte == "text_norm":
+        passages = pd.read_parquet(args.passages, columns=["passage_id", "text_clean"])
+        passages["text_norm"] = passages["text_clean"].map(normaliser)
+    else:
+        passages = pd.read_parquet(args.passages, columns=["passage_id", args.texte])
     parts = charger(passages, Path(args.manifests), args.experience, args.texte)
     tr, dev, te = parts["train"], parts["dev"], parts["test"]
     print(f"{nom} : {len(tr)} entrainement, {len(dev)} validation, {len(te)} test")

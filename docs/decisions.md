@@ -120,6 +120,7 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Difficulté :** en relisant des passages, on trouve des graphies propres à certaines éditions, par exemple « وفى » (alif maqṣūra à la place du yāʾ final), courante dans les livres égyptiens de la fondation Hindawi (classe MSA).
 - **Décision :** pas de normalisation dans la version principale ; ces graphies sont à surveiller dans l'analyse des erreurs et des traits (E6). Si elles ressortent parmi les traits discriminants, une variante normalisée (ى → ي, alif hamzés → ا) sera testée dans E2.
 - **Justification :** ne pas effacer de vraies caractéristiques sans preuve qu'elles faussent le modèle (cahier des charges, § 6.5).
+- **Résultat (30/12/2026) :** la variante normalisée a été testée (`src/train_classic.py --texte text_norm`). Les scores ne baissent pas (M1 : 0,884 → 0,889 ; M2 : 0,880 → 0,883 ; M5 : 0,885 → 0,888) : l'orthographe n'est pas un raccourci. Dans l'entraînement, « فى » est d'ailleurs plus fréquent en CA (5,3 % des « في / فى ») qu'en MSA (1,3 %). La version principale reste non normalisée.
 - **Statut :** proposée.
 
 ## D12 — Références bibliographiques restées dans les textes

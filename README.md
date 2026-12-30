@@ -34,7 +34,7 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Partitions entraînement / validation / test | fait |
 | Modèles simples (M0, M1, M2) et expérience E1 (biais d'auteur) | fait : F1 macro 0,88 sur des auteurs jamais vus |
 | Expérience E5 (courbe d'apprentissage) pour M1 et M2 | fait |
-| Expérience E2 (avec et sans ponctuation) pour M1 et M2 | fait : la ponctuation n'apporte presque rien |
+| Expérience E2 (avec et sans ponctuation, et avec orthographe normalisée) | fait : ni la ponctuation ni l'orthographe des éditeurs ne servent de raccourci |
 | Modèle M5 (sous-mots WordPiece + régression logistique) | fait : 0,885, comme M1 |
 | Annotation du genre des 1 806 œuvres MSA | fait (`annotations/genres_msa.csv`) |
 | Expérience E3 (genre) pour M1 et M2 | fait : à genre égal, le score baisse nettement (0,72 à 0,79 sur les textes religieux) |
