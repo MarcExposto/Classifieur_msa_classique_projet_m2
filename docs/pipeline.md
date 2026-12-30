@@ -22,6 +22,7 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 9. CAMeLBERT (M3, M4) | `src/export_bert.py`, `src/train_bert.py`, `notebooks/camelbert_colab.ipynb` | passages + manifestes | `results/metrics/*_M3*`, `*_M4*` | — |
 | 10. Test externe, E4 | `src/telecharger_presse.py`, `src/external_test.py` | KSUCCA, presse Abu El-Khair, passages + manifestes E1-B | `results/metrics/E4_ksucca_presse.json`, `results/predictions/E4_ksucca_presse.csv` | D15, D16 |
 | 11. Variation selon la partition | `src/graines_partition.py` | passages + `split_dataset.py`, `train_classic.py` | `results/metrics/E1_graines.json` | — |
+| 12. Quasi-doublons | `src/quasi_doublons.py` | passages + manifestes E1-B + prédictions | `results/metrics/E1B_quasi_doublons.json` | D10 |
 
 ## 0. Installation et données
 
@@ -248,7 +249,17 @@ Refait les partitions E1-B et E1-A avec les graines 1 à 4 (`src/split_dataset.p
 
 Sortie : `results/metrics/E1_graines.json` (scores par graine, moyenne, écart-type, écart E1-A − E1-B).
 
-## 12. À venir
+## 12. Quasi-doublons entre entraînement et test
+
+```bash
+.venv/bin/python src/quasi_doublons.py --modeles M1 M2 M3 M4
+```
+
+Pour chaque passage de test E1-B, part de ses 8-grammes de mots déjà présents dans l'entraînement (même mesure que pour KSUCCA, D15) ; F1 macro recalculé sans les passages au-dessus de 20, 50 et 80 %, à partir des prédictions déjà enregistrées (`results/predictions/E1B_*.csv`). Environ 4 minutes.
+
+Sortie : `results/metrics/E1B_quasi_doublons.json`.
+
+## 13. À venir
 
 E6 (analyse des erreurs et des traits), par les rôles B et C.
 

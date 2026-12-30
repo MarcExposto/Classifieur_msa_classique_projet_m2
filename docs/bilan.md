@@ -93,6 +93,8 @@ F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'interv
 
 Fichier : `results/metrics/E1_graines.json`.
 
+**Quasi-doublons entre entraînement et test.** Seuls les doublons exacts sont retirés (D10). Pour chaque passage de test, on mesure la part de ses 8-grammes de mots déjà présents dans l'entraînement (`src/quasi_doublons.py`) : 54 passages sur 8 216 (0,7 % ; 41 CA, 13 MSA) dépassent 20 %, 7 dépassent 50 %. Sans eux, les scores ne bougent pas (M1 : 0,884 → 0,885 ; M2, M3, M4 : inchangés à 0,001 près), et M1 ne les classe pas mieux que les autres (85 % contre 88 %). Les quasi-doublons ne faussent pas les résultats. Fichier : `results/metrics/E1B_quasi_doublons.json`.
+
 Fichiers : `results/metrics/E1B_M3.json`, `results/metrics/E1B_M4.json`, `results/predictions/E1B_M3.csv`, `results/predictions/E1B_M4.csv`. Entraînement : 3 époques, lots de 16, sur le GPU d'un Mac (environ 2 h 45 de calcul par modèle).
 
 ### E3 : le genre

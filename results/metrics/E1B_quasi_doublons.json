@@ -1,0 +1,164 @@
+{
+  "repartition": {
+    "CA": {
+      "moyenne": 0.01537869358219993,
+      "part_au_dessus_de_0.2": 0.009980525803310613,
+      "part_au_dessus_de_0.5": 0.0009737098344693282,
+      "part_au_dessus_de_0.8": 0.0007302823758519961,
+      "n_au_dessus_de_0.2": 41,
+      "n_au_dessus_de_0.5": 4,
+      "n_au_dessus_de_0.8": 3
+    },
+    "MSA": {
+      "moyenne": 0.00280484905800896,
+      "part_au_dessus_de_0.2": 0.0031645569620253164,
+      "part_au_dessus_de_0.5": 0.0007302823758519961,
+      "part_au_dessus_de_0.8": 0.00024342745861733204,
+      "n_au_dessus_de_0.2": 13,
+      "n_au_dessus_de_0.5": 3,
+      "n_au_dessus_de_0.8": 1
+    }
+  },
+  "modeles": {
+    "M1": {
+      "tous": {
+        "f1_macro": 0.884457198194221
+      },
+      "sans_proches_0.2": {
+        "n_par_classe": 4067,
+        "f1_macro": 0.8849030926290469,
+        "ic95": [
+          0.8602279093053101,
+          0.9073003300995125
+        ],
+        "exactitude_proches": 0.8518518518518519,
+        "exactitude_autres": 0.8848321489830924
+      },
+      "sans_proches_0.5": {
+        "n_par_classe": 4104,
+        "f1_macro": 0.8845903526245369,
+        "ic95": [
+          0.859676248379404,
+          0.9071305320688666
+        ],
+        "exactitude_proches": 0.7142857142857143,
+        "exactitude_autres": 0.8847606285783896
+      },
+      "sans_proches_0.8": {
+        "n_par_classe": 4105,
+        "f1_macro": 0.8844955373751875,
+        "ic95": [
+          0.8595335525783396,
+          0.9070249648551476
+        ],
+        "exactitude_proches": 0.75,
+        "exactitude_autres": 0.8846809547004384
+      }
+    },
+    "M2": {
+      "tous": {
+        "f1_macro": 0.8795666719208619
+      },
+      "sans_proches_0.2": {
+        "n_par_classe": 4067,
+        "f1_macro": 0.8800772662506974,
+        "ic95": [
+          0.8571131946795931,
+          0.9006262070176222
+        ],
+        "exactitude_proches": 0.8148148148148148,
+        "exactitude_autres": 0.8800539083557951
+      },
+      "sans_proches_0.5": {
+        "n_par_classe": 4104,
+        "f1_macro": 0.8794491763501188,
+        "ic95": [
+          0.8560130295353455,
+          0.9000197435123612
+        ],
+        "exactitude_proches": 1.0,
+        "exactitude_autres": 0.8795224753319527
+      },
+      "sans_proches_0.8": {
+        "n_par_classe": 4105,
+        "f1_macro": 0.8794785717410187,
+        "ic95": [
+          0.8560800505862233,
+          0.9000050425185783
+        ],
+        "exactitude_proches": 1.0,
+        "exactitude_autres": 0.8795664880662445
+      }
+    },
+    "M3": {
+      "tous": {
+        "f1_macro": 0.9211576741063567
+      },
+      "sans_proches_0.2": {
+        "n_par_classe": 4067,
+        "f1_macro": 0.9212272292163306,
+        "ic95": [
+          0.9015858972893246,
+          0.9399021482696188
+        ],
+        "exactitude_proches": 0.9444444444444444,
+        "exactitude_autres": 0.9210977701543739
+      },
+      "sans_proches_0.5": {
+        "n_par_classe": 4104,
+        "f1_macro": 0.9210806469050362,
+        "ic95": [
+          0.901429072910116,
+          0.9399551633660274
+        ],
+        "exactitude_proches": 1.0,
+        "exactitude_autres": 0.9211840662687294
+      },
+      "sans_proches_0.8": {
+        "n_par_classe": 4105,
+        "f1_macro": 0.9210999178287224,
+        "ic95": [
+          0.9014520380447911,
+          0.9399429661181901
+        ],
+        "exactitude_proches": 1.0,
+        "exactitude_autres": 0.9212128592303945
+      }
+    },
+    "M4": {
+      "tous": {
+        "f1_macro": 0.9256193349758894
+      },
+      "sans_proches_0.2": {
+        "n_par_classe": 4067,
+        "f1_macro": 0.9259766230510366,
+        "ic95": [
+          0.9087825860325446,
+          0.9426360658313693
+        ],
+        "exactitude_proches": 0.9074074074074074,
+        "exactitude_autres": 0.9257534917912277
+      },
+      "sans_proches_0.5": {
+        "n_par_classe": 4104,
+        "f1_macro": 0.9256684212526604,
+        "ic95": [
+          0.9083166800428966,
+          0.9426392371219342
+        ],
+        "exactitude_proches": 0.8571428571428571,
+        "exactitude_autres": 0.9256913144110123
+      },
+      "sans_proches_0.8": {
+        "n_par_classe": 4105,
+        "f1_macro": 0.9256865355653756,
+        "ic95": [
+          0.9083567590110265,
+          0.9426152623359197
+        ],
+        "exactitude_proches": 0.75,
+        "exactitude_autres": 0.9257184607890891
+      }
+    }
+  }
+}

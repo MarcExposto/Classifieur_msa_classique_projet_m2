@@ -40,7 +40,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 
 - **Passages de 100 mots :** ils coupent les phrases (D09). Les résultats valent pour des extraits de cette longueur, pas pour une phrase isolée ni pour un texte entier.
 - **Pas de voyelles :** OpenITI est déjà dévocalisé (D07). Le biais de vocalisation prévu au départ ne peut pas être étudié.
-- **Doublons :** seuls les doublons exacts sont retirés (D10). Un même ḥadīth avec de légères variantes peut se trouver chez plusieurs auteurs, donc dans l'entraînement et dans le test.
+- **Doublons :** seuls les doublons exacts sont retirés (D10). Un même ḥadīth avec de légères variantes peut se trouver chez plusieurs auteurs, donc dans l'entraînement et dans le test. Mesure (`results/metrics/E1B_quasi_doublons.json`) : 54 passages de test sur 8 216 (0,7 %) ont plus de 20 % de leurs 8-grammes de mots déjà dans l'entraînement, 7 plus de 50 %. Sans eux, les scores ne changent pas (M1 : 0,884 → 0,885 ; M3, M4 : inchangés), et ils ne sont pas mieux classés que les autres. Les quasi-doublons ne faussent donc pas les résultats. Limite de la mesure : elle ne repère que les reprises presque mot pour mot, pas les paraphrases.
 - **Nettoyage :** il retire les ajouts éditoriaux connus (D08, D12, D13), mais rien ne garantit qu'il n'en reste pas d'autres. Les 5 % du début et de la fin de chaque œuvre sont retirés, mais une introduction moderne plus longue reste dans un texte CA.
 - **Déséquilibre des auteurs :** 2 240 auteurs CA contre 551 auteurs MSA. Le test compte 328 auteurs CA mais seulement 82 auteurs MSA : le score MSA repose sur beaucoup moins d'auteurs.
 
@@ -145,5 +145,4 @@ Par ordre d'importance :
 1. **Test externe sur de la MSA religieuse ou savante hors d'OpenITI** : E4 (2.8) montre que la presse est bien reconnue, mais c'est le cas facile ; la MSA difficile (religieuse) n'a été testée que dans OpenITI.
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
 3. **Plusieurs graines pour CAMeLBERT** (partition et entraînement) (1.5, 2.3 bis).
-4. **Repérage des quasi-doublons** entre auteurs (1.6).
-5. **Retirer les étiquettes de mètre sans deux-points** si les passages sont reconstruits (2.2).
+4. **Retirer les étiquettes de mètre sans deux-points** si les passages sont reconstruits (2.2).

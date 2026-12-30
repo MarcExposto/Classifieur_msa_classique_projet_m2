@@ -41,6 +41,7 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Modèles CAMeLBERT (M3, M4) sur E1-B | fait : 0,92 (M3) et 0,93 (M4), environ 4 points de plus que M1 |
 | CAMeLBERT : E3 (genre) et E5 (courbe d'apprentissage) | fait : avec 100 passages par classe, CAMeLBERT fait déjà aussi bien que M1 avec tout ; le biais de genre reste (0,87 sur la religion) |
 | Variation selon la partition (5 graines, M1 et M2) | fait : le score E1-B varie de 0,86 à 0,89 selon le tirage (moyenne 0,875) ; biais d'auteur faible mais systématique (1 à 2 points) |
+| Quasi-doublons entre entraînement et test | fait : 0,7 % des passages de test, sans effet sur les scores |
 | Expérience E4 (test externe : KSUCCA, presse) | fait : hors d'OpenITI, M1 reconnaît 94 % des passages classiques et 99,5 % des passages de presse ; le modèle n'a pas seulement appris le style de l'éditeur Hindawi |
 | Expérience E6 (analyse des erreurs et des traits) | à faire (rôles B et C) |
 
