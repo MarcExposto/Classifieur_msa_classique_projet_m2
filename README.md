@@ -1,7 +1,7 @@
 # Classifieur arabe classique / arabe standard moderne
 
 Projet de Master 2 TAL (cours « TAL pour les langues peu dotées »).
-Équipe : Mehimda Anès, Exposto Marc, Yaya Sara.
+Équipe : Mehimda Anès, Exposto Marc, Yaya Sarah, Omar Zeinab.
 
 ## Le projet en bref
 
