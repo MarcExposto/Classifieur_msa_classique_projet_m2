@@ -40,7 +40,8 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
 | Modèles CAMeLBERT (M3, M4) sur E1-B | fait : 0,92 (M3) et 0,93 (M4), environ 4 points de plus que M1 |
 | CAMeLBERT : E3 (genre) et E5 (courbe d'apprentissage) | fait : avec 100 passages par classe, CAMeLBERT fait déjà aussi bien que M1 avec tout ; le biais de genre reste (0,87 sur la religion) |
-| Autres expériences (E4, E6) | à faire |
+| Expérience E4 (test externe) sur KSUCCA (classique) | fait : 94 % des passages classiques reconnus (M1), autant que dans OpenITI |
+| E4 sur OSIAN (moderne), E6 | à faire |
 
 Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
 
@@ -61,7 +62,7 @@ Cette règle a des pièges (dates conventionnelles, textes anciens publiés sous
 | Source | Rôle | Lien |
 |---|---|---|
 | OpenITI 2025.1.9 | Entraînement et test (CA et MSA) | https://doi.org/10.5281/zenodo.7764025 |
-| KSUCCA | Test externe, arabe classique (prévu) | https://sourceforge.net/projects/ksucca-corpus |
+| KSUCCA | Test externe, arabe classique (E4) | https://sourceforge.net/projects/ksucca-corpus |
 | OSIAN | Test externe, arabe moderne de presse (prévu) | https://aclanthology.org/W19-4619/ |
 
 ## Comment fonctionne le système

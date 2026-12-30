@@ -20,6 +20,7 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 5. Modèles simples, E1 | `src/train_classic.py`, `src/evaluate.py` | passages + manifestes | `results/metrics/`, `results/predictions/` | D12, D13 |
 | 6. Courbe d'apprentissage, E5 | `src/learning_curve.py`, `src/plot_learning_curve.py` | passages + manifestes E1-B | `results/metrics/E5_classic.json`, `results/figures/` | — |
 | 9. CAMeLBERT (M3, M4) | `src/export_bert.py`, `src/train_bert.py`, `notebooks/camelbert_colab.ipynb` | passages + manifestes | `results/metrics/*_M3*`, `*_M4*` | — |
+| 10. Test externe, E4 | `src/external_test.py` | KSUCCA + passages + manifestes E1-B | `results/metrics/E4_ksucca.json`, `results/predictions/E4_ksucca.csv` | D15 |
 
 ## 0. Installation et données
 
@@ -211,9 +212,23 @@ Figure commune aux quatre modèles :
   results/metrics/E5_bert_M3.json results/metrics/E5_bert_M4.json --sortie results/figures/E5_courbe_bert.png
 ```
 
-## 10. À venir
+## 10. Test externe sur KSUCCA (E4)
 
-Expériences E4 (tests externes KSUCCA et OSIAN) et E6 (analyse des erreurs et des traits).
+KSUCCA se télécharge à la main sur https://sourceforge.net/projects/ksucca-corpus/files/ (le site refuse les téléchargements automatiques) : `Corpus.zip` (108 Mo, licence CC BY-NC 2.0) et `KSUCCA Metadata.xls`. On décompresse les textes dans `data/raw/ksucca/textes/` (dossiers `A` à `F`) et on met le tableau dans `data/raw/ksucca/metadata.xls`, puis on le convertit une fois en CSV (il faut le paquet `xlrd`) :
+
+```bash
+.venv/bin/pip install xlrd
+.venv/bin/python -c "import pandas as pd; pd.read_excel('data/raw/ksucca/metadata.xls').to_csv('data/raw/ksucca/metadata.csv', index=False)"
+.venv/bin/python src/external_test.py --corpus ksucca
+```
+
+Le script prépare les passages comme ceux d'OpenITI (nettoyage de `src/build_passages.py`, 100 mots, au plus 30 par œuvre et 100 par auteur), retire ceux dont le texte est déjà dans l'entraînement E1-B (D15), entraîne M1 et M2 sur E1-B avec le C de `E1B.json`, et mesure la part des passages classés CA. Environ une minute.
+
+Sorties : `results/metrics/E4_ksucca.json` (rappel, intervalle, détail par genre et par siècle), `results/predictions/E4_ksucca.csv`.
+
+## 11. À venir
+
+Partie moderne de E4 (OSIAN, presse) et E6 (analyse des erreurs et des traits).
 
 ## Reproductibilité
 

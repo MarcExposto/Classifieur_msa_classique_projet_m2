@@ -162,9 +162,18 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Intérêt pour le rapport :** exemple concret de bruit d'étiquetage dans un corpus étiqueté par la date de l'auteur, et de l'utilité d'une relecture humaine.
 - **Statut :** proposée.
 
+## D15 — Test externe sur KSUCCA : contamination
+
+- **Date :** 30/12/2026
+- **Difficulté :** KSUCCA (arabe classique jusqu'au IVe siècle H) vient presque entièrement de shamela.ws, comme une grande partie d'OpenITI. Beaucoup de ses livres et de ses auteurs sont donc déjà dans nos données : en reliant les titres et les noms d'auteurs (`metadata.xls` de KSUCCA), environ 60 % des livres (246 sur 410) correspondent à un auteur de l'entraînement E1-B. Cette correspondance est approximative : les noms sont écrits différemment dans les deux corpus, 78 livres ne trouvent aucune correspondance et certains en trouvent plusieurs.
+- **Décision :** on ne trie pas par auteur, mais sur le texte lui-même : un passage de KSUCCA est retiré si plus de 20 % de ses 8-grammes de mots apparaissent dans les passages d'entraînement E1-B (344 passages sur 10 479). Les passages sont préparés comme ceux d'OpenITI (même nettoyage, 100 mots, au plus 30 par œuvre et 100 par auteur). KSUCCA ne contient qu'une classe : la mesure est le rappel CA, avec un intervalle à 95 % par bootstrap sur les auteurs. M1 et M2 sont réentraînés sur E1-B avec le C de `results/metrics/E1B.json` (les modèles n'avaient pas été sauvegardés).
+- **Justification :** retirer le texte déjà vu évite de mesurer de la mémorisation. Garder les auteurs déjà vus est acceptable, car E1 montre que l'effet de l'auteur est faible (environ un point entre E1-A et E1-B).
+- **Conséquence :** KSUCCA n'est pas un test indépendant d'OpenITI. Il montre que le modèle reconnaît le classique dans une autre préparation des textes, pas qu'il le reconnaît dans des textes nouveaux.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D14.
+- Validation par l'équipe des décisions D01 à D15.
 - Repérage des quasi-doublons entre auteurs.

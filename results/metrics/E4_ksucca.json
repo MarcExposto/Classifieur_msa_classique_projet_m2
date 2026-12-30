@@ -1,0 +1,431 @@
+{
+  "corpus": "ksucca",
+  "classe": "CA",
+  "n_passages": 10135,
+  "n_auteurs": 245,
+  "n_oeuvres": 410,
+  "n_retires_deja_vus": 344,
+  "seuil_deja_vu": 0.2,
+  "modeles": {
+    "M1": {
+      "C": 0.1,
+      "rappel": 0.9365564874198322,
+      "ic95": [
+        0.9233610587688305,
+        0.9473493281371581
+      ],
+      "rappel_test_E1B": 0.921616358325219,
+      "par_genre": [
+        {
+          "genre": "Literature and eloquence",
+          "passages": 1411,
+          "auteurs": 40,
+          "rappel": 0.9270021261516654
+        },
+        {
+          "genre": "Hadith",
+          "passages": 1172,
+          "auteurs": 34,
+          "rappel": 0.9786689419795221
+        },
+        {
+          "genre": "Poetry",
+          "passages": 849,
+          "auteurs": 38,
+          "rappel": 0.9422850412249706
+        },
+        {
+          "genre": "Quranic Studies",
+          "passages": 724,
+          "auteurs": 25,
+          "rappel": 0.8895027624309392
+        },
+        {
+          "genre": "Lexicons",
+          "passages": 661,
+          "auteurs": 22,
+          "rappel": 0.9591527987897126
+        },
+        {
+          "genre": "Jurisprudence",
+          "passages": 613,
+          "auteurs": 16,
+          "rappel": 0.9706362153344209
+        },
+        {
+          "genre": "Ethics and Morals",
+          "passages": 591,
+          "auteurs": 19,
+          "rappel": 0.9712351945854484
+        },
+        {
+          "genre": "Belief",
+          "passages": 541,
+          "auteurs": 20,
+          "rappel": 0.9205175600739371
+        },
+        {
+          "genre": "History",
+          "passages": 520,
+          "auteurs": 17,
+          "rappel": 0.9057692307692308
+        },
+        {
+          "genre": "Other biographies",
+          "passages": 464,
+          "auteurs": 14,
+          "rappel": 0.9331896551724138
+        },
+        {
+          "genre": "Geography and Travel",
+          "passages": 386,
+          "auteurs": 14,
+          "rappel": 0.8082901554404145
+        },
+        {
+          "genre": "Grammar and Morphology",
+          "passages": 379,
+          "auteurs": 9,
+          "rappel": 0.9868073878627969
+        },
+        {
+          "genre": "Exegesis of The Quran",
+          "passages": 349,
+          "auteurs": 13,
+          "rappel": 0.9770773638968482
+        },
+        {
+          "genre": "Genealogy",
+          "passages": 253,
+          "auteurs": 8,
+          "rappel": 0.924901185770751
+        },
+        {
+          "genre": "Prophet Muhammad Peace be upon him biography",
+          "passages": 234,
+          "auteurs": 7,
+          "rappel": 0.9102564102564102
+        },
+        {
+          "genre": "Hadith Studies",
+          "passages": 221,
+          "auteurs": 10,
+          "rappel": 0.9773755656108597
+        },
+        {
+          "genre": "Proverbs",
+          "passages": 187,
+          "auteurs": 7,
+          "rappel": 0.839572192513369
+        },
+        {
+          "genre": "Language",
+          "passages": 143,
+          "auteurs": 5,
+          "rappel": 0.986013986013986
+        },
+        {
+          "genre": "Principles of Jurisprudence",
+          "passages": 111,
+          "auteurs": 3,
+          "rappel": 0.954954954954955
+        },
+        {
+          "genre": "Medicine",
+          "passages": 89,
+          "auteurs": 3,
+          "rappel": 1.0
+        },
+        {
+          "genre": "Novels",
+          "passages": 60,
+          "auteurs": 2,
+          "rappel": 0.85
+        },
+        {
+          "genre": "Astronomy",
+          "passages": 37,
+          "auteurs": 2,
+          "rappel": 0.972972972972973
+        },
+        {
+          "genre": "Politics",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.9666666666666667
+        },
+        {
+          "genre": "Philosophy",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.9333333333333333
+        },
+        {
+          "genre": "Miscellaneous",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.6333333333333333
+        },
+        {
+          "genre": "Physics",
+          "passages": 28,
+          "auteurs": 1,
+          "rappel": 0.8928571428571429
+        },
+        {
+          "genre": "Quran",
+          "passages": 22,
+          "auteurs": 1,
+          "rappel": 0.7727272727272727
+        }
+      ],
+      "par_siecle": [
+        {
+          "siecle": -3.0,
+          "passages": 3,
+          "rappel": 1.0
+        },
+        {
+          "siecle": -2.0,
+          "passages": 4,
+          "rappel": 1.0
+        },
+        {
+          "siecle": -1.0,
+          "passages": 74,
+          "rappel": 0.9324324324324325
+        },
+        {
+          "siecle": 1.0,
+          "passages": 88,
+          "rappel": 0.8181818181818182
+        },
+        {
+          "siecle": 2.0,
+          "passages": 2047,
+          "rappel": 0.9291646311675623
+        },
+        {
+          "siecle": 3.0,
+          "passages": 4364,
+          "rappel": 0.9379010082493126
+        },
+        {
+          "siecle": 4.0,
+          "passages": 3555,
+          "rappel": 0.9420534458509142
+        }
+      ]
+    },
+    "M2": {
+      "C": 10,
+      "rappel": 0.9240256536753824,
+      "ic95": [
+        0.9113661463823843,
+        0.9352276291370103
+      ],
+      "rappel_test_E1B": 0.9016553067185978,
+      "par_genre": [
+        {
+          "genre": "Literature and eloquence",
+          "passages": 1411,
+          "auteurs": 40,
+          "rappel": 0.9114103472714387
+        },
+        {
+          "genre": "Hadith",
+          "passages": 1172,
+          "auteurs": 34,
+          "rappel": 0.9752559726962458
+        },
+        {
+          "genre": "Poetry",
+          "passages": 849,
+          "auteurs": 38,
+          "rappel": 0.9151943462897526
+        },
+        {
+          "genre": "Quranic Studies",
+          "passages": 724,
+          "auteurs": 25,
+          "rappel": 0.8908839779005525
+        },
+        {
+          "genre": "Lexicons",
+          "passages": 661,
+          "auteurs": 22,
+          "rappel": 0.962178517397882
+        },
+        {
+          "genre": "Jurisprudence",
+          "passages": 613,
+          "auteurs": 16,
+          "rappel": 0.9494290375203915
+        },
+        {
+          "genre": "Ethics and Morals",
+          "passages": 591,
+          "auteurs": 19,
+          "rappel": 0.9678510998307953
+        },
+        {
+          "genre": "Belief",
+          "passages": 541,
+          "auteurs": 20,
+          "rappel": 0.8964879852125693
+        },
+        {
+          "genre": "History",
+          "passages": 520,
+          "auteurs": 17,
+          "rappel": 0.8826923076923077
+        },
+        {
+          "genre": "Other biographies",
+          "passages": 464,
+          "auteurs": 14,
+          "rappel": 0.9331896551724138
+        },
+        {
+          "genre": "Geography and Travel",
+          "passages": 386,
+          "auteurs": 14,
+          "rappel": 0.8134715025906736
+        },
+        {
+          "genre": "Grammar and Morphology",
+          "passages": 379,
+          "auteurs": 9,
+          "rappel": 0.9815303430079155
+        },
+        {
+          "genre": "Exegesis of The Quran",
+          "passages": 349,
+          "auteurs": 13,
+          "rappel": 0.9570200573065902
+        },
+        {
+          "genre": "Genealogy",
+          "passages": 253,
+          "auteurs": 8,
+          "rappel": 0.9051383399209486
+        },
+        {
+          "genre": "Prophet Muhammad Peace be upon him biography",
+          "passages": 234,
+          "auteurs": 7,
+          "rappel": 0.9145299145299145
+        },
+        {
+          "genre": "Hadith Studies",
+          "passages": 221,
+          "auteurs": 10,
+          "rappel": 0.9547511312217195
+        },
+        {
+          "genre": "Proverbs",
+          "passages": 187,
+          "auteurs": 7,
+          "rappel": 0.839572192513369
+        },
+        {
+          "genre": "Language",
+          "passages": 143,
+          "auteurs": 5,
+          "rappel": 0.9790209790209791
+        },
+        {
+          "genre": "Principles of Jurisprudence",
+          "passages": 111,
+          "auteurs": 3,
+          "rappel": 0.9369369369369369
+        },
+        {
+          "genre": "Medicine",
+          "passages": 89,
+          "auteurs": 3,
+          "rappel": 1.0
+        },
+        {
+          "genre": "Novels",
+          "passages": 60,
+          "auteurs": 2,
+          "rappel": 0.6666666666666666
+        },
+        {
+          "genre": "Astronomy",
+          "passages": 37,
+          "auteurs": 2,
+          "rappel": 0.972972972972973
+        },
+        {
+          "genre": "Politics",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.8
+        },
+        {
+          "genre": "Philosophy",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.8
+        },
+        {
+          "genre": "Miscellaneous",
+          "passages": 30,
+          "auteurs": 1,
+          "rappel": 0.6666666666666666
+        },
+        {
+          "genre": "Physics",
+          "passages": 28,
+          "auteurs": 1,
+          "rappel": 0.8214285714285714
+        },
+        {
+          "genre": "Quran",
+          "passages": 22,
+          "auteurs": 1,
+          "rappel": 0.7272727272727273
+        }
+      ],
+      "par_siecle": [
+        {
+          "siecle": -3.0,
+          "passages": 3,
+          "rappel": 1.0
+        },
+        {
+          "siecle": -2.0,
+          "passages": 4,
+          "rappel": 1.0
+        },
+        {
+          "siecle": -1.0,
+          "passages": 74,
+          "rappel": 0.9054054054054054
+        },
+        {
+          "siecle": 1.0,
+          "passages": 88,
+          "rappel": 0.7613636363636364
+        },
+        {
+          "siecle": 2.0,
+          "passages": 2047,
+          "rappel": 0.9125549584758182
+        },
+        {
+          "siecle": 3.0,
+          "passages": 4364,
+          "rappel": 0.9294225481209899
+        },
+        {
+          "siecle": 4.0,
+          "passages": 3555,
+          "rappel": 0.9282700421940928
+        }
+      ]
+    }
+  }
+}

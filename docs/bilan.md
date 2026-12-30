@@ -1,6 +1,6 @@
 # Bilan d'étape — partie D (code)
 
-**Date :** 29 décembre 2026
+**Date :** 30 décembre 2026
 **Branche :** `anes`
 
 ## En une phrase
@@ -21,6 +21,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
 | Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
+| Expérience E4 (test externe) | faite sur KSUCCA (classique) pour M1 et M2 ; partie moderne (OSIAN) pas encore faite |
 | Annotation des genres MSA | 1 806 œuvres (`annotations/genres_msa.csv`) |
 | Documentation | `README.md`, `docs/pipeline.md`, `docs/decisions.md`, `docs/glossaire.md` |
 
@@ -28,7 +29,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 
 Ces points sont détaillés dans `docs/decisions.md` (numéros entre parenthèses). Ils sont directement utilisables dans la partie 5 du rapport et dans les limites.
 
-1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source au lieu de la langue. KSUCCA et OSIAN restent prévus comme tests externes (E4).
+1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source au lieu de la langue. KSUCCA et OSIAN servent seulement de tests externes (E4 : KSUCCA fait, OSIAN à faire).
 2. **La date 1450 H est une date conventionnelle (D03).** OpenITI l'attribue aux auteurs vivants ou non datés, y compris des collectifs, des institutions et des sites web, qu'on a exclus.
 3. **Des textes classiques sont rangés sous le nom de leur éditeur moderne (D04, D14).** 41 textes repérés par les métadonnées, puis 26 autres repérés en annotant les genres (abrégés d'al-Dhahabī ou d'Ibn Kathīr, recueils d'anecdotes anciennes…). Tous exclus. L'étiquetage par la date de l'auteur laisse donc du bruit, que seule une relecture humaine fait apparaître.
 4. **Les textes d'OpenITI n'ont pas de voyelles (D07).** Le biais de vocalisation prévu dans la présentation ne se pose pas. L'expérience E2 porte donc sur la ponctuation.
@@ -176,6 +177,35 @@ Fichiers : `results/metrics/E5_bert_M3.json`, `results/metrics/E5_bert_M4.json`.
 
 Fichier : `results/metrics/E5_classic.json` (la version précédente est dans `v2_avant_D14/`).
 
+### E4 : test externe sur KSUCCA (arabe classique)
+
+Passages de KSUCCA préparés comme ceux d'OpenITI, sans les passages dont le texte est déjà dans l'entraînement (D15). M1 et M2 sont entraînés sur E1-B. KSUCCA ne contient que du classique : la mesure est la part des passages classés CA.
+
+| Modèle | KSUCCA : passages classés CA | Intervalle à 95 % | Test E1-B : rappel CA |
+|---|---:|---:|---:|
+| M1 | 93,7 % | [92,3 – 94,7] | 92,2 % |
+| M2 | 92,4 % | [91,1 – 93,5] | 90,2 % |
+
+10 135 passages, 245 auteurs, 410 œuvres (344 passages retirés car déjà vus).
+
+| Genre KSUCCA (M1) | Passages | Auteurs | Classés CA |
+|---|---:|---:|---:|
+| Ḥadīth | 1 172 | 34 | 97,9 % |
+| Exégèse du Coran | 349 | 13 | 97,7 % |
+| Droit (fiqh) | 613 | 16 | 97,1 % |
+| Littérature et éloquence | 1 411 | 40 | 92,7 % |
+| Histoire | 520 | 17 | 90,6 % |
+| Études coraniques | 724 | 25 | 89,0 % |
+| Proverbes | 187 | 7 | 84,0 % |
+| Géographie et voyages | 386 | 14 | 80,8 % |
+
+- **Le classique est aussi bien reconnu hors d'OpenITI** (93,7 % contre 92,2 %) : le modèle ne s'appuie pas sur le balisage ou la préparation propres à OpenITI.
+- **Ce n'est pas un test indépendant** : KSUCCA vient surtout de shamela.ws, comme OpenITI, et environ 60 % de ses livres sont d'auteurs vus à l'entraînement (D15).
+- **Le biais de genre se retrouve** : les genres religieux sont presque toujours reconnus (ḥadīth, exégèse, droit : 97 à 98 %), les genres profanes moins bien (géographie et voyages : 81 %, proverbes : 84 %). C'est le biais de E3 vu du côté classique : en MSA, le religieux était mal reconnu ; ici, c'est le profane. Le modèle associe le religieux au classique et le profane au moderne.
+- **Reste à faire : la partie moderne** (presse, OSIAN). C'est elle qui dira si le modèle a appris la MSA ou le style de Hindawi (`docs/limites.md`, 1.3). Le site qui distribue OSIAN (Leipzig) était injoignable le 30/12.
+
+Fichiers : `results/metrics/E4_ksucca.json`, `results/predictions/E4_ksucca.csv` (identifiants et prédictions, sans texte).
+
 ### Mots les plus discriminants (M2, E1-B)
 
 - **CA** : « ثنا », « نا », « حدثنا » (formules de transmission des ḥadīth), « قال », « قوله », « ويقال », « واعلم ».
@@ -224,5 +254,5 @@ Fichiers : `results/metrics/E1B.json`, `results/metrics/E1B_M5_traits.csv`, `res
 ## 6. Prochaines étapes (partie D)
 
 1. Intégrer CAMeLBERT dans la partie 5 du rapport (fait dans le brouillon de la partie 5).
-2. Pour le rapport : présenter en score principal le score global **et** le score à genre égal (religion, histoire).
-3. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).
+2. Pour le rapport : présenter en score principal le score global **et** le score à genre égal (religion, histoire) (fait dans le brouillon de la partie 5).
+3. Test externe (E4) : fait sur KSUCCA ; reste OSIAN (partie moderne), dès que le corpus est téléchargeable.
