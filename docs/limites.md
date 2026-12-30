@@ -30,12 +30,11 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 - **Preuve :** expérience E3 (section 2.3).
 - **Conséquence :** une partie du score global vient du genre et non de la langue. Il faut toujours présenter le score à genre égal à côté du score global.
 
-### 1.5 Une seule partition
+### 1.5 Le score dépend de la partition
 
-- **Limite :** les partitions entraînement / validation / test ont été tirées une seule fois (graine 42). Les intervalles de confiance (bootstrap par auteur) tiennent compte de la variété des auteurs du test, mais pas du hasard du découpage lui-même.
-- **Preuve :** après D14, les partitions ont été refaites : le score de M1 est passé de 0,892 (anciens modèles, ancien test corrigé) à 0,884, uniquement parce que les auteurs du test ont changé.
-- **Conséquence :** des écarts de moins d'un point entre deux résultats ne sont pas interprétables.
-- **Que faire :** relancer E1-B avec 3 à 5 graines de partition et donner la moyenne et l'écart.
+- **Limite :** les résultats principaux reposent sur une seule partition (graine 42). Les intervalles de confiance (bootstrap par auteur) tiennent compte de la variété des auteurs du test, mais pas du hasard du découpage lui-même.
+- **Mesure :** avec cinq graines (`results/metrics/E1_graines.json`), M1 obtient de 0,862 à 0,885 en E1-B (moyenne 0,875, écart-type 0,010). La graine 42 (0,884) est parmi les meilleures. La variation vient du rappel MSA (79 à 85 %), qui dépend des auteurs modernes du test.
+- **Conséquence :** le score réaliste de M1 sur des auteurs inconnus est plutôt 0,87–0,88 ; des écarts de moins de 2 points entre deux résultats obtenus avec une seule partition ne sont pas interprétables. E3, E4, E5 et CAMeLBERT n'ont été faits qu'avec la graine 42.
 
 ### 1.6 Format des données
 
@@ -56,7 +55,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | Limite | Conséquence |
 |---|---|
 | Plafond de 100 passages par auteur et plus de 2 000 auteurs : le modèle ne peut presque pas mémoriser les auteurs. | Le faible écart entre E1-A et E1-B montre que **notre protocole** neutralise le biais d'auteur, pas que ce biais n'existe pas. La comparaison avec Alhathloul & Ahmad (2026), qui perdent 16 points, doit le dire. |
-| Les intervalles de confiance se recouvrent (E1-A [0,879 – 0,900], E1-B [0,859 – 0,907]). | On ne peut pas conclure qu'il y a un écart, ni qu'il n'y en a pas : seulement qu'il est petit. |
+| Les intervalles de confiance se recouvrent (E1-A [0,879 – 0,900], E1-B [0,859 – 0,907]). | Avec une seule partition, on ne pouvait pas conclure. Avec cinq graines, E1-A est toujours devant, de 0,1 à 3 points (1,2 en moyenne pour M1) : le biais d'auteur existe, mais il est petit. |
 | En E1-A, les œuvres sont aussi partagées entre partitions. | L'écart mesure à la fois le biais d'auteur et le biais d'œuvre ; on ne peut pas les séparer. |
 | L'erreur est déséquilibrée : 626 passages MSA classés CA, contre 322 CA classés MSA (M1). Rappel : 92 % en CA, 85 % en MSA. | Le F1 macro cache que le modèle se trompe deux fois plus sur la MSA. E3 explique une partie de cet écart (MSA religieuse). |
 | Le score de validation (0,869) est inférieur au score de test (0,884). | Ce n'est pas une erreur, mais cela montre que le score dépend des auteurs tirés (voir 1.5). |
@@ -144,8 +143,7 @@ Par ordre d'importance :
 
 1. **Test externe sur de la MSA religieuse ou savante hors d'OpenITI** : E4 (2.8) montre que la presse est bien reconnue, mais c'est le cas facile ; la MSA difficile (religieuse) n'a été testée que dans OpenITI.
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
-3. **Plusieurs graines de partition** pour E1-B (1.5).
-4. **E3 pour M2** (2.3).
-5. **Plusieurs graines d'entraînement pour CAMeLBERT** (2.3 bis).
-6. **Variante avec orthographe normalisée** (2.2).
+3. **E3 pour M2** (2.3).
+4. **Plusieurs graines pour CAMeLBERT** (partition et entraînement) (1.5, 2.3 bis).
+5. **Variante avec orthographe normalisée** (2.2).
 6. **Repérage des quasi-doublons** entre auteurs (1.6).

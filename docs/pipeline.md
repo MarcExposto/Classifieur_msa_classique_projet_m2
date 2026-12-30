@@ -21,6 +21,7 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 6. Courbe d'apprentissage, E5 | `src/learning_curve.py`, `src/plot_learning_curve.py` | passages + manifestes E1-B | `results/metrics/E5_classic.json`, `results/figures/` | — |
 | 9. CAMeLBERT (M3, M4) | `src/export_bert.py`, `src/train_bert.py`, `notebooks/camelbert_colab.ipynb` | passages + manifestes | `results/metrics/*_M3*`, `*_M4*` | — |
 | 10. Test externe, E4 | `src/telecharger_presse.py`, `src/external_test.py` | KSUCCA, presse Abu El-Khair, passages + manifestes E1-B | `results/metrics/E4_ksucca_presse.json`, `results/predictions/E4_ksucca_presse.csv` | D15, D16 |
+| 11. Variation selon la partition | `src/graines_partition.py` | passages + `split_dataset.py`, `train_classic.py` | `results/metrics/E1_graines.json` | — |
 
 ## 0. Installation et données
 
@@ -229,7 +230,17 @@ Figure commune aux quatre modèles :
 
 Sorties : `results/metrics/E4_ksucca_presse.json` (rappels, intervalles, détail par genre pour KSUCCA et par journal pour la presse, F1 macro de l'ensemble), `results/predictions/E4_ksucca_presse.csv`.
 
-## 11. À venir
+## 11. Variation selon la partition
+
+```bash
+.venv/bin/python src/graines_partition.py --graines 1 2 3 4
+```
+
+Refait les partitions E1-B et E1-A avec les graines 1 à 4 (`src/split_dataset.py --seed`), réentraîne M1 et M2 (`src/train_classic.py`) et résume les scores avec ceux de la graine 42. Les partitions et résultats de chaque graine vont dans `data/interim/graines/` (non suivi par Git). Environ 20 minutes.
+
+Sortie : `results/metrics/E1_graines.json` (scores par graine, moyenne, écart-type, écart E1-A − E1-B).
+
+## 12. À venir
 
 E6 (analyse des erreurs et des traits), par les rôles B et C.
 

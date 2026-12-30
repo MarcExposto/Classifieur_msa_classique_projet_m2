@@ -5,7 +5,7 @@
 
 ## En une phrase
 
-Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,78. CAMeLBERT (M3, M4) fait mieux (0,92–0,93), surtout avec peu de données, mais le biais de genre demeure.
+Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, avec un biais d'auteur faible (1 à 2 points) et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,78. CAMeLBERT (M3, M4) fait mieux (0,92–0,93), surtout avec peu de données, mais le biais de genre demeure.
 
 ## 1. Ce qui est fait
 
@@ -21,6 +21,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
 | Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
+| Variation selon la partition | 5 graines pour E1-B et E1-A (M1, M2) |
 | Expérience E4 (test externe) | faite pour M1 et M2 : KSUCCA (classique) et presse Abu El-Khair (MSA, à la place d'OSIAN, D16) |
 | Annotation des genres MSA | 1 806 œuvres (`annotations/genres_msa.csv`) |
 | Documentation | `README.md`, `docs/pipeline.md`, `docs/decisions.md`, `docs/glossaire.md` |
@@ -67,11 +68,30 @@ F1 macro sur le test (de 0 à 1 ; le hasard donne 0,5). Entre crochets, l'interv
 | M4 : CAMeLBERT-CA | — | **0,926** [0,908 – 0,943] |
 
 - **Les modèles simples marchent bien** sur des auteurs qu'ils n'ont jamais vus (question Q1).
-- **Biais d'auteur faible (hypothèse H3 peu confirmée).** Le score baisse de moins d'un point (M1) à un point (M2) quand les auteurs du test sont inconnus, et les intervalles se recouvrent. Explication probable : avec plus de 2 000 auteurs et au plus 100 passages chacun, le modèle ne peut pas mémoriser les auteurs. C'est très différent d'Alhathloul & Ahmad (2026), qui perdaient 16 points sur des auteurs inédits.
+- **Biais d'auteur faible (hypothèse H3 faiblement confirmée).** Le score baisse de moins d'un point (M1) à un point (M2) quand les auteurs du test sont inconnus, et les intervalles se recouvrent ; avec cinq partitions, la baisse est systématique, de 1 à 2 points en moyenne (voir ci-dessous). Explication probable : avec plus de 2 000 auteurs et au plus 100 passages chacun, le modèle ne peut pas mémoriser les auteurs. C'est très différent d'Alhathloul & Ahmad (2026), qui perdaient 16 points sur des auteurs inédits.
 - **Le classique est mieux reconnu que la MSA** : en E1-B, M1 retrouve 92 % des passages CA et 85 % des passages MSA. E3 explique pourquoi.
 - **CAMeLBERT fait mieux que les modèles simples (question Q2)** : environ 4 points de plus que M1. L'intervalle de M4 ne recouvre plus celui de M1, celui de M3 à peine. Le gain vient surtout de la MSA : 465 passages MSA classés CA pour M3 et 361 pour M4, contre 626 pour M1 (rappel MSA : 89 % et 91 %, contre 85 %).
 - **M3 et M4 sont à égalité** (0,005 d'écart). Attention : CAMeLBERT-CA a été pré-entraîné sur OpenITI et a pu voir nos textes de test (voir `docs/limites.md`).
 - M3 et M4 donnent la même réponse que M1 pour 92 % et 91 % des passages, et la même réponse entre eux pour 94 %.
+
+**Et avec d'autres partitions ?** Les partitions ont été refaites avec quatre autres graines (1 à 4), et M1 et M2 réentraînés à chaque fois (`src/graines_partition.py`) :
+
+| Graine | E1-B M1 | E1-B M2 | E1-A M1 | E1-A M2 | M1 E1-B : rappel CA / MSA |
+|---|---:|---:|---:|---:|---:|
+| 42 (résultats principaux) | 0,884 | 0,880 | 0,890 | 0,892 | 92,2 % / 84,8 % |
+| 1 | 0,885 | 0,884 | 0,886 | 0,889 | 92,9 % / 84,2 % |
+| 2 | 0,875 | 0,870 | 0,882 | 0,887 | 93,1 % / 81,9 % |
+| 3 | 0,867 | 0,864 | 0,884 | 0,887 | 92,4 % / 81,1 % |
+| 4 | 0,862 | 0,861 | 0,891 | 0,895 | 93,6 % / 78,9 % |
+| **Moyenne (écart-type)** | **0,875 (0,010)** | **0,872 (0,010)** | 0,887 (0,004) | 0,890 (0,004) | |
+
+- **Le score E1-B dépend du tirage d'environ 2 points** (0,862 à 0,885 pour M1). La graine 42 tombe parmi les meilleures : le score réaliste de M1 sur des auteurs inconnus est plutôt **0,87–0,88**.
+- **Cette variation vient de la MSA** : le rappel CA est stable (92 à 94 %), le rappel MSA varie de 79 à 85 % selon la quarantaine d'auteurs modernes qui tombent dans le test.
+- **Le biais d'auteur est faible mais systématique** : E1-A est meilleur que E1-B avec les cinq graines, de 0,1 à 3 points (en moyenne 1,2 point pour M1, 1,8 pour M2). L'hypothèse H3 est donc confirmée, mais l'effet reste très loin des 16 points d'Alhathloul & Ahmad (2026).
+- **M1 et M2 sont équivalents** : M1 est devant à chaque graine, mais de moins d'un point.
+- **Le gain de CAMeLBERT (4 points avec la graine 42) dépasse la variation due au tirage** (2 points), mais CAMeLBERT n'a pas été réentraîné avec les autres graines.
+
+Fichier : `results/metrics/E1_graines.json`.
 
 Fichiers : `results/metrics/E1B_M3.json`, `results/metrics/E1B_M4.json`, `results/predictions/E1B_M3.csv`, `results/predictions/E1B_M4.csv`. Entraînement : 3 époques, lots de 16, sur le GPU d'un Mac (environ 2 h 45 de calcul par modèle).
 
