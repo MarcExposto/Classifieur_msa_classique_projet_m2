@@ -79,7 +79,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | Peu d'auteurs dans certains tests : 18 auteurs MSA en religion, **5 auteurs CA** en pensée et sciences. | Le résultat « pensée et sciences » (0,97–0,99) n'est pas fiable et ne doit pas être commenté. Celui de religion a un intervalle large ([0,63 – 0,79]). |
 | Le tableau croisé (entraînement sur un genre, test sur un autre) n'a pas d'intervalles de confiance, et les modèles par genre n'ont pas la même taille (449 à 5 302 passages). | Ne comparer que les grands écarts (par exemple 0,48 contre 0,99), pas les différences de quelques points. |
 | Les partitions E3 sont rééquilibrées par genre : le test n'est pas le même que celui de E1-B. | Les scores par genre ne se comparent pas directement au 0,884 global ; seul le rappel par genre sur le test E1-B (53 % pour la MSA religieuse) s'y rapporte directement. |
-| E3 est fait pour M1, M3 et M4, mais pas pour M2 ; le témoin « tous genres, même taille » n'est fait que pour M1. | Le biais de genre touche aussi CAMeLBERT (religion 0,83–0,85 contre 0,97 pour les lettres), mais moins fortement. Pour CAMeLBERT, on ne peut pas séparer l'effet du genre de celui de la taille de l'entraînement. |
+| E3 est fait pour M1, M2, M3 et M4 ; le témoin « tous genres, même taille » n'est fait que pour M1 et M2. | Le biais de genre touche aussi CAMeLBERT (religion 0,83–0,85 contre 0,97 pour les lettres), mais moins fortement. Pour CAMeLBERT, on ne peut pas séparer l'effet du genre de celui de la taille de l'entraînement. |
 
 ### 2.3 bis CAMeLBERT sur E1-B (M3 : 0,921 ; M4 : 0,926)
 
@@ -143,7 +143,6 @@ Par ordre d'importance :
 
 1. **Test externe sur de la MSA religieuse ou savante hors d'OpenITI** : E4 (2.8) montre que la presse est bien reconnue, mais c'est le cas facile ; la MSA difficile (religieuse) n'a été testée que dans OpenITI.
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
-3. **E3 pour M2** (2.3).
-4. **Plusieurs graines pour CAMeLBERT** (partition et entraînement) (1.5, 2.3 bis).
-5. **Variante avec orthographe normalisée** (2.2).
-6. **Repérage des quasi-doublons** entre auteurs (1.6).
+3. **Plusieurs graines pour CAMeLBERT** (partition et entraînement) (1.5, 2.3 bis).
+4. **Variante avec orthographe normalisée** (2.2).
+5. **Repérage des quasi-doublons** entre auteurs (1.6).

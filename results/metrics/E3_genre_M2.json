@@ -1,0 +1,584 @@
+{
+  "modele": "M2",
+  "source": "complet",
+  "lettres": true,
+  "repartition": {
+    "train": [
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "CA",
+        "passages": 3404,
+        "auteurs": 125
+      },
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "MSA",
+        "passages": 3404,
+        "auteurs": 144
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "CA",
+        "passages": 5302,
+        "auteurs": 172
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "MSA",
+        "passages": 5302,
+        "auteurs": 148
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "CA",
+        "passages": 449,
+        "auteurs": 16
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "MSA",
+        "passages": 449,
+        "auteurs": 83
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "CA",
+        "passages": 4410,
+        "auteurs": 530
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "MSA",
+        "passages": 4410,
+        "auteurs": 97
+      }
+    ],
+    "dev": [
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "CA",
+        "passages": 466,
+        "auteurs": 18
+      },
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "MSA",
+        "passages": 466,
+        "auteurs": 38
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "CA",
+        "passages": 1202,
+        "auteurs": 37
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "MSA",
+        "passages": 1202,
+        "auteurs": 29
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "CA",
+        "passages": 195,
+        "auteurs": 5
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "MSA",
+        "passages": 195,
+        "auteurs": 19
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "CA",
+        "passages": 1006,
+        "auteurs": 117
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "MSA",
+        "passages": 1006,
+        "auteurs": 21
+      }
+    ],
+    "test": [
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "CA",
+        "passages": 801,
+        "auteurs": 33
+      },
+      {
+        "genre": "HISTOIRE_BIO",
+        "label_auto": "MSA",
+        "passages": 801,
+        "auteurs": 28
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "CA",
+        "passages": 1376,
+        "auteurs": 41
+      },
+      {
+        "genre": "LETTRES",
+        "label_auto": "MSA",
+        "passages": 1376,
+        "auteurs": 36
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "CA",
+        "passages": 145,
+        "auteurs": 5
+      },
+      {
+        "genre": "PENSEE_SCIENCES",
+        "label_auto": "MSA",
+        "passages": 145,
+        "auteurs": 16
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "CA",
+        "passages": 610,
+        "auteurs": 103
+      },
+      {
+        "genre": "RELIGION",
+        "label_auto": "MSA",
+        "passages": 610,
+        "auteurs": 18
+      }
+    ]
+  },
+  "rappel_par_genre_E1B": [
+    {
+      "genre": "(sans genre)",
+      "label": "CA",
+      "passages": 1806,
+      "rappel": 0.8959
+    },
+    {
+      "genre": "AUTRE",
+      "label": "MSA",
+      "passages": 173,
+      "rappel": 0.6936
+    },
+    {
+      "genre": "HISTOIRE_BIO",
+      "label": "CA",
+      "passages": 246,
+      "rappel": 0.7967
+    },
+    {
+      "genre": "HISTOIRE_BIO",
+      "label": "MSA",
+      "passages": 801,
+      "rappel": 0.8265
+    },
+    {
+      "genre": "LETTRES",
+      "label": "CA",
+      "passages": 388,
+      "rappel": 0.9072
+    },
+    {
+      "genre": "LETTRES",
+      "label": "MSA",
+      "passages": 1769,
+      "rappel": 0.9491
+    },
+    {
+      "genre": "MIXTE",
+      "label": "CA",
+      "passages": 643,
+      "rappel": 0.9425
+    },
+    {
+      "genre": "PENSEE_SCIENCES",
+      "label": "CA",
+      "passages": 47,
+      "rappel": 0.9787
+    },
+    {
+      "genre": "PENSEE_SCIENCES",
+      "label": "MSA",
+      "passages": 755,
+      "rappel": 0.9483
+    },
+    {
+      "genre": "RELIGION",
+      "label": "CA",
+      "passages": 978,
+      "rappel": 0.9059
+    },
+    {
+      "genre": "RELIGION",
+      "label": "MSA",
+      "passages": 610,
+      "rappel": 0.5672
+    }
+  ],
+  "genres_retenus": [
+    "RELIGION",
+    "HISTOIRE_BIO",
+    "PENSEE_SCIENCES",
+    "LETTRES"
+  ],
+  "entraine_sur_un_genre": {
+    "RELIGION": {
+      "C": 10,
+      "n_train_par_classe": 4410,
+      "auteurs_train": {
+        "CA": 530,
+        "MSA": 97
+      },
+      "test": {
+        "RELIGION": {
+          "f1_macro": 0.785,
+          "ic95": [
+            0.7153,
+            0.834
+          ],
+          "n_par_classe": 610,
+          "auteurs": {
+            "CA": 103,
+            "MSA": 18
+          }
+        },
+        "HISTOIRE_BIO": {
+          "f1_macro": 0.6791,
+          "ic95": [
+            0.6043,
+            0.7445
+          ],
+          "n_par_classe": 801,
+          "auteurs": {
+            "CA": 33,
+            "MSA": 28
+          }
+        },
+        "PENSEE_SCIENCES": {
+          "f1_macro": 0.7102,
+          "ic95": [
+            0.6128,
+            0.7892
+          ],
+          "n_par_classe": 145,
+          "auteurs": {
+            "CA": 5,
+            "MSA": 16
+          }
+        },
+        "LETTRES": {
+          "f1_macro": 0.7769,
+          "ic95": [
+            0.7178,
+            0.8254
+          ],
+          "n_par_classe": 1376,
+          "auteurs": {
+            "CA": 41,
+            "MSA": 36
+          }
+        }
+      }
+    },
+    "HISTOIRE_BIO": {
+      "C": 10,
+      "n_train_par_classe": 3404,
+      "auteurs_train": {
+        "CA": 125,
+        "MSA": 144
+      },
+      "test": {
+        "RELIGION": {
+          "f1_macro": 0.7214,
+          "ic95": [
+            0.6332,
+            0.7836
+          ],
+          "n_par_classe": 610,
+          "auteurs": {
+            "CA": 103,
+            "MSA": 18
+          }
+        },
+        "HISTOIRE_BIO": {
+          "f1_macro": 0.8214,
+          "ic95": [
+            0.756,
+            0.8733
+          ],
+          "n_par_classe": 801,
+          "auteurs": {
+            "CA": 33,
+            "MSA": 28
+          }
+        },
+        "PENSEE_SCIENCES": {
+          "f1_macro": 0.3939,
+          "ic95": [
+            0.2846,
+            0.5106
+          ],
+          "n_par_classe": 145,
+          "auteurs": {
+            "CA": 5,
+            "MSA": 16
+          }
+        },
+        "LETTRES": {
+          "f1_macro": 0.8103,
+          "ic95": [
+            0.7556,
+            0.8574
+          ],
+          "n_par_classe": 1376,
+          "auteurs": {
+            "CA": 41,
+            "MSA": 36
+          }
+        }
+      }
+    },
+    "PENSEE_SCIENCES": {
+      "C": 10,
+      "n_train_par_classe": 449,
+      "auteurs_train": {
+        "CA": 16,
+        "MSA": 83
+      },
+      "test": {
+        "RELIGION": {
+          "f1_macro": 0.4676,
+          "ic95": [
+            0.3979,
+            0.5301
+          ],
+          "n_par_classe": 610,
+          "auteurs": {
+            "CA": 103,
+            "MSA": 18
+          }
+        },
+        "HISTOIRE_BIO": {
+          "f1_macro": 0.411,
+          "ic95": [
+            0.3331,
+            0.475
+          ],
+          "n_par_classe": 801,
+          "auteurs": {
+            "CA": 33,
+            "MSA": 28
+          }
+        },
+        "PENSEE_SCIENCES": {
+          "f1_macro": 0.9931,
+          "ic95": [
+            0.9752,
+            1.0
+          ],
+          "n_par_classe": 145,
+          "auteurs": {
+            "CA": 5,
+            "MSA": 16
+          }
+        },
+        "LETTRES": {
+          "f1_macro": 0.5549,
+          "ic95": [
+            0.4783,
+            0.6191
+          ],
+          "n_par_classe": 1376,
+          "auteurs": {
+            "CA": 41,
+            "MSA": 36
+          }
+        }
+      }
+    },
+    "LETTRES": {
+      "C": 10,
+      "n_train_par_classe": 5302,
+      "auteurs_train": {
+        "CA": 172,
+        "MSA": 148
+      },
+      "test": {
+        "RELIGION": {
+          "f1_macro": 0.6536,
+          "ic95": [
+            0.5597,
+            0.7361
+          ],
+          "n_par_classe": 610,
+          "auteurs": {
+            "CA": 103,
+            "MSA": 18
+          }
+        },
+        "HISTOIRE_BIO": {
+          "f1_macro": 0.7524,
+          "ic95": [
+            0.6757,
+            0.8174
+          ],
+          "n_par_classe": 801,
+          "auteurs": {
+            "CA": 33,
+            "MSA": 28
+          }
+        },
+        "PENSEE_SCIENCES": {
+          "f1_macro": 0.8252,
+          "ic95": [
+            0.7312,
+            0.8883
+          ],
+          "n_par_classe": 145,
+          "auteurs": {
+            "CA": 5,
+            "MSA": 16
+          }
+        },
+        "LETTRES": {
+          "f1_macro": 0.9455,
+          "ic95": [
+            0.9175,
+            0.966
+          ],
+          "n_par_classe": 1376,
+          "auteurs": {
+            "CA": 41,
+            "MSA": 36
+          }
+        }
+      }
+    }
+  },
+  "temoin_tous_genres_meme_taille": {
+    "RELIGION": {
+      "C": 10,
+      "n_train_par_classe": 4410,
+      "test": {
+        "f1_macro": 0.6995,
+        "ic95": [
+          0.6157,
+          0.7737
+        ],
+        "n_par_classe": 610,
+        "auteurs": {
+          "CA": 103,
+          "MSA": 18
+        }
+      }
+    },
+    "HISTOIRE_BIO": {
+      "C": 10,
+      "n_train_par_classe": 3404,
+      "test": {
+        "f1_macro": 0.7583,
+        "ic95": [
+          0.6895,
+          0.8156
+        ],
+        "n_par_classe": 801,
+        "auteurs": {
+          "CA": 33,
+          "MSA": 28
+        }
+      }
+    },
+    "PENSEE_SCIENCES": {
+      "C": 10,
+      "n_train_par_classe": 449,
+      "test": {
+        "f1_macro": 0.7318,
+        "ic95": [
+          0.6303,
+          0.8141
+        ],
+        "n_par_classe": 145,
+        "auteurs": {
+          "CA": 5,
+          "MSA": 16
+        }
+      }
+    },
+    "LETTRES": {
+      "C": 10,
+      "n_train_par_classe": 5302,
+      "test": {
+        "f1_macro": 0.9174,
+        "ic95": [
+          0.8838,
+          0.9405
+        ],
+        "n_par_classe": 1376,
+        "auteurs": {
+          "CA": 41,
+          "MSA": 36
+        }
+      }
+    }
+  },
+  "modele_complet_E1B": {
+    "C": 10,
+    "test": {
+      "RELIGION": {
+        "f1_macro": 0.7421,
+        "ic95": [
+          0.6536,
+          0.8139
+        ],
+        "n_par_classe": 610,
+        "auteurs": {
+          "CA": 103,
+          "MSA": 18
+        }
+      },
+      "HISTOIRE_BIO": {
+        "f1_macro": 0.8171,
+        "ic95": [
+          0.7607,
+          0.8619
+        ],
+        "n_par_classe": 801,
+        "auteurs": {
+          "CA": 33,
+          "MSA": 28
+        }
+      },
+      "PENSEE_SCIENCES": {
+        "f1_macro": 0.9621,
+        "ic95": [
+          0.9137,
+          0.988
+        ],
+        "n_par_classe": 145,
+        "auteurs": {
+          "CA": 5,
+          "MSA": 16
+        }
+      },
+      "LETTRES": {
+        "f1_macro": 0.9306,
+        "ic95": [
+          0.9038,
+          0.9504
+        ],
+        "n_par_classe": 1376,
+        "auteurs": {
+          "CA": 41,
+          "MSA": 36
+        }
+      }
+    }
+  }
+}

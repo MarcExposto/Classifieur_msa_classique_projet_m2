@@ -19,7 +19,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Modèles CAMeLBERT M3, M4 | entraînés et évalués : E1-B, E3, E5 |
 | Expérience E1 (biais d'auteur) | faite |
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
-| Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
+| Expérience E3 (genre) | faite pour M1 et M2 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
 | Variation selon la partition | 5 graines pour E1-B et E1-A (M1, M2) |
 | Expérience E4 (test externe) | faite pour M1 et M2 : KSUCCA (classique) et presse Abu El-Khair (MSA, à la place d'OSIAN, D16) |
@@ -154,7 +154,20 @@ Ce qu'il faut en retenir :
 - **Ce qui est appris sur un genre se transfère mal** : entraîné sur les lettres, le modèle obtient 0,65 sur la religion.
 - **Limites** : seulement 18 auteurs MSA dans le test de religion et 5 auteurs CA dans le test de pensée et sciences (résultat non fiable, à ne pas commenter) ; les genres MSA viennent d'une annotation rapide, à relire ; les genres CA dépendent des étiquettes d'OpenITI.
 
-Fichiers : `results/metrics/E3_genre_M1.json` ; première version (partitions E1-B, littérature et langue séparées) : `results/metrics/E3_genre_M1_E1B_sans_lettres.json`.
+**Et M2 ?** Même expérience avec M2 (mots + régression logistique) :
+
+| Genre | Modèle complet | Entraîné sur ce genre seulement | Témoin : tous genres, même taille | Rappel MSA (test E1-B) |
+|---|---:|---:|---:|---:|
+| Religion | 0,74 [0,65 – 0,81] | 0,79 [0,72 – 0,83] | 0,70 | 57 % |
+| Histoire et biographies | 0,82 [0,76 – 0,86] | 0,82 [0,76 – 0,87] | 0,76 | 83 % |
+| Lettres | 0,93 [0,90 – 0,95] | 0,95 [0,92 – 0,97] | 0,92 | 95 % |
+| Pensée et sciences | 0,96 | 0,99 | 0,73 | 95 % |
+
+- **Même biais que M1** : sur la religion, M2 ne reconnaît que 57 % des passages modernes (M1 : 53 %), et un modèle entraîné sur la seule religion fait mieux que le modèle complet (0,79 contre 0,74).
+- **Même mauvais transfert** : entraîné sur les lettres, M2 obtient 0,65 sur la religion (M1 : 0,65).
+- Seule différence : pour l'histoire, le modèle entraîné sur ce seul genre ne fait pas mieux que le modèle complet (0,82 contre 0,82 ; M1 : 0,85 contre 0,81).
+
+Fichiers : `results/metrics/E3_genre_M1.json`, `results/metrics/E3_genre_M2.json` ; première version (partitions E1-B, littérature et langue séparées) : `results/metrics/E3_genre_M1_E1B_sans_lettres.json`.
 
 ### E2 : le modèle dépend-il de la ponctuation ?
 

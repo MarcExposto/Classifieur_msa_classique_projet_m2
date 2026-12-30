@@ -37,7 +37,7 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Expérience E2 (avec et sans ponctuation) pour M1 et M2 | fait : la ponctuation n'apporte presque rien |
 | Modèle M5 (sous-mots WordPiece + régression logistique) | fait : 0,885, comme M1 |
 | Annotation du genre des 1 806 œuvres MSA | fait (`annotations/genres_msa.csv`) |
-| Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
+| Expérience E3 (genre) pour M1 et M2 | fait : à genre égal, le score baisse nettement (0,72 à 0,79 sur les textes religieux) |
 | Modèles CAMeLBERT (M3, M4) sur E1-B | fait : 0,92 (M3) et 0,93 (M4), environ 4 points de plus que M1 |
 | CAMeLBERT : E3 (genre) et E5 (courbe d'apprentissage) | fait : avec 100 passages par classe, CAMeLBERT fait déjà aussi bien que M1 avec tout ; le biais de genre reste (0,87 sur la religion) |
 | Variation selon la partition (5 graines, M1 et M2) | fait : le score E1-B varie de 0,86 à 0,89 selon le tirage (moyenne 0,875) ; biais d'auteur faible mais systématique (1 à 2 points) |
