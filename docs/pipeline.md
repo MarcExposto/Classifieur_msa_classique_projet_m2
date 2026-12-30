@@ -20,7 +20,7 @@ Métadonnées OpenITI ──► 1. Audit ──► 2. Sélection des œuvres ─
 | 5. Modèles simples, E1 | `src/train_classic.py`, `src/evaluate.py` | passages + manifestes | `results/metrics/`, `results/predictions/` | D12, D13 |
 | 6. Courbe d'apprentissage, E5 | `src/learning_curve.py`, `src/plot_learning_curve.py` | passages + manifestes E1-B | `results/metrics/E5_classic.json`, `results/figures/` | — |
 | 9. CAMeLBERT (M3, M4) | `src/export_bert.py`, `src/train_bert.py`, `notebooks/camelbert_colab.ipynb` | passages + manifestes | `results/metrics/*_M3*`, `*_M4*` | — |
-| 10. Test externe, E4 | `src/external_test.py` | KSUCCA + passages + manifestes E1-B | `results/metrics/E4_ksucca.json`, `results/predictions/E4_ksucca.csv` | D15 |
+| 10. Test externe, E4 | `src/telecharger_presse.py`, `src/external_test.py` | KSUCCA, presse Abu El-Khair, passages + manifestes E1-B | `results/metrics/E4_ksucca_presse.json`, `results/predictions/E4_ksucca_presse.csv` | D15, D16 |
 
 ## 0. Installation et données
 
@@ -212,23 +212,26 @@ Figure commune aux quatre modèles :
   results/metrics/E5_bert_M3.json results/metrics/E5_bert_M4.json --sortie results/figures/E5_courbe_bert.png
 ```
 
-## 10. Test externe sur KSUCCA (E4)
+## 10. Test externe (E4) : KSUCCA et presse
 
-KSUCCA se télécharge à la main sur https://sourceforge.net/projects/ksucca-corpus/files/ (le site refuse les téléchargements automatiques) : `Corpus.zip` (108 Mo, licence CC BY-NC 2.0) et `KSUCCA Metadata.xls`. On décompresse les textes dans `data/raw/ksucca/textes/` (dossiers `A` à `F`) et on met le tableau dans `data/raw/ksucca/metadata.xls`, puis on le convertit une fois en CSV (il faut le paquet `xlrd`) :
+**KSUCCA** (classique) se télécharge à la main sur https://sourceforge.net/projects/ksucca-corpus/files/ (le site refuse les téléchargements automatiques) : `Corpus.zip` (108 Mo, licence CC BY-NC 2.0) et `KSUCCA Metadata.xls`. On décompresse les textes dans `data/raw/ksucca/textes/` (dossiers `A` à `F`), on met le tableau dans `data/raw/ksucca/metadata.xls`, puis on le convertit une fois en CSV (il faut le paquet `xlrd`).
+
+**Presse** (MSA) : échantillon de 5 000 articles du corpus Abu El-Khair, lu sur Hugging Face par `src/telecharger_presse.py` (D16). Le service limite le nombre de requêtes : le script attend et réessaie, compter environ 15 minutes.
 
 ```bash
 .venv/bin/pip install xlrd
 .venv/bin/python -c "import pandas as pd; pd.read_excel('data/raw/ksucca/metadata.xls').to_csv('data/raw/ksucca/metadata.csv', index=False)"
-.venv/bin/python src/external_test.py --corpus ksucca
+.venv/bin/python src/telecharger_presse.py
+.venv/bin/python src/external_test.py
 ```
 
-Le script prépare les passages comme ceux d'OpenITI (nettoyage de `src/build_passages.py`, 100 mots, au plus 30 par œuvre et 100 par auteur), retire ceux dont le texte est déjà dans l'entraînement E1-B (D15), entraîne M1 et M2 sur E1-B avec le C de `E1B.json`, et mesure la part des passages classés CA. Environ une minute.
+`src/external_test.py` prépare les passages comme ceux d'OpenITI (nettoyage de `src/build_passages.py`, 100 mots ; KSUCCA : au plus 30 par œuvre et 100 par auteur ; presse : un passage par article, au plus 500 par journal), retire ceux dont le texte est déjà dans l'entraînement E1-B (D15), entraîne M1 et M2 sur E1-B avec le C de `E1B.json`, mesure la part des passages bien classés dans chaque corpus, puis le F1 macro sur un ensemble équilibré des deux. Environ une minute et demie.
 
-Sorties : `results/metrics/E4_ksucca.json` (rappel, intervalle, détail par genre et par siècle), `results/predictions/E4_ksucca.csv`.
+Sorties : `results/metrics/E4_ksucca_presse.json` (rappels, intervalles, détail par genre pour KSUCCA et par journal pour la presse, F1 macro de l'ensemble), `results/predictions/E4_ksucca_presse.csv`.
 
 ## 11. À venir
 
-Partie moderne de E4 (OSIAN, presse) et E6 (analyse des erreurs et des traits).
+E6 (analyse des erreurs et des traits), par les rôles B et C.
 
 ## Reproductibilité
 

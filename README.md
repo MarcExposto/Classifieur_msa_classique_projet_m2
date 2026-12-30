@@ -40,8 +40,8 @@ Les termes techniques sont expliqués dans le [glossaire](docs/glossaire.md).
 | Expérience E3 (genre) pour M1 | fait : à genre égal, le score baisse nettement (0,72 à 0,78 sur les textes religieux) |
 | Modèles CAMeLBERT (M3, M4) sur E1-B | fait : 0,92 (M3) et 0,93 (M4), environ 4 points de plus que M1 |
 | CAMeLBERT : E3 (genre) et E5 (courbe d'apprentissage) | fait : avec 100 passages par classe, CAMeLBERT fait déjà aussi bien que M1 avec tout ; le biais de genre reste (0,87 sur la religion) |
-| Expérience E4 (test externe) sur KSUCCA (classique) | fait : 94 % des passages classiques reconnus (M1), autant que dans OpenITI |
-| E4 sur OSIAN (moderne), E6 | à faire |
+| Expérience E4 (test externe : KSUCCA, presse) | fait : hors d'OpenITI, M1 reconnaît 94 % des passages classiques et 99,5 % des passages de presse ; le modèle n'a pas seulement appris le style de l'éditeur Hindawi |
+| Expérience E6 (analyse des erreurs et des traits) | à faire (rôles B et C) |
 
 Résultats détaillés et points ouverts : [bilan d'étape](docs/bilan.md).
 
@@ -63,7 +63,7 @@ Cette règle a des pièges (dates conventionnelles, textes anciens publiés sous
 |---|---|---|
 | OpenITI 2025.1.9 | Entraînement et test (CA et MSA) | https://doi.org/10.5281/zenodo.7764025 |
 | KSUCCA | Test externe, arabe classique (E4) | https://sourceforge.net/projects/ksucca-corpus |
-| OSIAN | Test externe, arabe moderne de presse (prévu) | https://aclanthology.org/W19-4619/ |
+| Abu El-Khair (échantillon de 5 000 articles) | Test externe, arabe moderne de presse (E4, à la place d'OSIAN, introuvable : D16) | https://arxiv.org/abs/1611.04033 |
 
 ## Comment fonctionne le système
 
@@ -139,5 +139,5 @@ La préparation des passages prend une dizaine de minutes. Relancer ces commande
 - **Données** : non incluses, chaque source garde sa licence.
   - OpenITI : CC BY-NC-SA 4.0
   - KSUCCA : CC BY-NC 2.0
-  - OSIAN : CC BY-NC 4.0
+  - Abu El-Khair : licence non précisée (utilisé seulement pour l'évaluation, non redistribué)
 - **Fichiers dérivés** (identifiants des passages, annotations) : CC BY-NC-SA 4.0, comme OpenITI.

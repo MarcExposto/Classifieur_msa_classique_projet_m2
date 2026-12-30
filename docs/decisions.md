@@ -171,9 +171,18 @@ Statuts : **proposée** (à valider par l'équipe), **validée**, **abandonnée*
 - **Conséquence :** KSUCCA n'est pas un test indépendant d'OpenITI. Il montre que le modèle reconnaît le classique dans une autre préparation des textes, pas qu'il le reconnaît dans des textes nouveaux.
 - **Statut :** proposée.
 
+## D16 — Test externe MSA : presse Abu El-Khair au lieu d'OSIAN
+
+- **Date :** 30/12/2026
+- **Difficulté :** OSIAN, prévu comme test externe MSA, n'est distribué que par le site de Leipzig (Wortschatz), injoignable le 30/12 (le nom `corpora.wortschatz-leipzig.de` n'existe plus, les autres adresses ne répondent pas, depuis le terminal comme depuis un navigateur).
+- **Décision :** on le remplace par le corpus de presse **Abu El-Khair** (Abu El-Khair, 2016, arXiv:1611.04033) : 5,2 millions d'articles de 10 journaux de 8 pays (Égypte, Arabie saoudite, Émirats, Liban, Koweït, Algérie, Yémen, Syrie), copie sur Hugging Face (`MohamedRashad/arabic-billion-words`). On n'en lit qu'un échantillon : 200 paquets de 25 articles tirés à des positions au hasard (graine 42), soit 5 000 articles (`src/telecharger_presse.py`). Chaque article donne au plus un passage de 100 mots, préparé comme ceux d'OpenITI, en sautant les 10 premiers mots (lieu, agence, nom du journal) ; au plus 500 passages par journal. L'intervalle à 95 % est calculé en tirant les journaux avec remise. Avec KSUCCA, on calcule aussi le F1 macro sur un ensemble équilibré (autant de passages CA que MSA).
+- **Justification :** comme OSIAN, c'est de la presse de plusieurs pays, très différente du catalogue de Hindawi : c'est ce qu'il faut pour savoir si le modèle a appris la MSA ou le style d'un éditeur.
+- **Limites :** la licence n'est pas précisée par la copie Hugging Face ; le corpus sert seulement à l'évaluation et n'est pas redistribué (`data/` est exclu de Git). Les articles datent surtout des années 2000. La presse est un genre très éloigné du classique, donc facile.
+- **Statut :** proposée.
+
 ---
 
 ## Points en attente
 
-- Validation par l'équipe des décisions D01 à D15.
+- Validation par l'équipe des décisions D01 à D16.
 - Repérage des quasi-doublons entre auteurs.

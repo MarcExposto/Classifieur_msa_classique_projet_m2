@@ -1,0 +1,579 @@
+{
+  "seuil_deja_vu": 0.2,
+  "corpus": {
+    "ksucca": {
+      "classe": "CA",
+      "n_passages": 10135,
+      "n_groupes": 245,
+      "n_retires_deja_vus": 344
+    },
+    "presse": {
+      "classe": "MSA",
+      "n_passages": 3216,
+      "n_groupes": 10,
+      "n_retires_deja_vus": 0
+    }
+  },
+  "modeles": {
+    "M1": {
+      "C": 0.1,
+      "par_corpus": {
+        "ksucca": {
+          "rappel": 0.9365564874198322,
+          "ic95": [
+            0.9233610587688305,
+            0.9473493281371581
+          ],
+          "rappel_test_E1B": 0.921616358325219,
+          "detail": [
+            {
+              "detail": "Literature and eloquence",
+              "passages": 1411,
+              "groupes": 40,
+              "rappel": 0.9270021261516654
+            },
+            {
+              "detail": "Hadith",
+              "passages": 1172,
+              "groupes": 34,
+              "rappel": 0.9786689419795221
+            },
+            {
+              "detail": "Poetry",
+              "passages": 849,
+              "groupes": 38,
+              "rappel": 0.9422850412249706
+            },
+            {
+              "detail": "Quranic Studies",
+              "passages": 724,
+              "groupes": 25,
+              "rappel": 0.8895027624309392
+            },
+            {
+              "detail": "Lexicons",
+              "passages": 661,
+              "groupes": 22,
+              "rappel": 0.9591527987897126
+            },
+            {
+              "detail": "Jurisprudence",
+              "passages": 613,
+              "groupes": 16,
+              "rappel": 0.9706362153344209
+            },
+            {
+              "detail": "Ethics and Morals",
+              "passages": 591,
+              "groupes": 19,
+              "rappel": 0.9712351945854484
+            },
+            {
+              "detail": "Belief",
+              "passages": 541,
+              "groupes": 20,
+              "rappel": 0.9205175600739371
+            },
+            {
+              "detail": "History",
+              "passages": 520,
+              "groupes": 17,
+              "rappel": 0.9057692307692308
+            },
+            {
+              "detail": "Other biographies",
+              "passages": 464,
+              "groupes": 14,
+              "rappel": 0.9331896551724138
+            },
+            {
+              "detail": "Geography and Travel",
+              "passages": 386,
+              "groupes": 14,
+              "rappel": 0.8082901554404145
+            },
+            {
+              "detail": "Grammar and Morphology",
+              "passages": 379,
+              "groupes": 9,
+              "rappel": 0.9868073878627969
+            },
+            {
+              "detail": "Exegesis of The Quran",
+              "passages": 349,
+              "groupes": 13,
+              "rappel": 0.9770773638968482
+            },
+            {
+              "detail": "Genealogy",
+              "passages": 253,
+              "groupes": 8,
+              "rappel": 0.924901185770751
+            },
+            {
+              "detail": "Prophet Muhammad Peace be upon him biography",
+              "passages": 234,
+              "groupes": 7,
+              "rappel": 0.9102564102564102
+            },
+            {
+              "detail": "Hadith Studies",
+              "passages": 221,
+              "groupes": 10,
+              "rappel": 0.9773755656108597
+            },
+            {
+              "detail": "Proverbs",
+              "passages": 187,
+              "groupes": 7,
+              "rappel": 0.839572192513369
+            },
+            {
+              "detail": "Language",
+              "passages": 143,
+              "groupes": 5,
+              "rappel": 0.986013986013986
+            },
+            {
+              "detail": "Principles of Jurisprudence",
+              "passages": 111,
+              "groupes": 3,
+              "rappel": 0.954954954954955
+            },
+            {
+              "detail": "Medicine",
+              "passages": 89,
+              "groupes": 3,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Novels",
+              "passages": 60,
+              "groupes": 2,
+              "rappel": 0.85
+            },
+            {
+              "detail": "Astronomy",
+              "passages": 37,
+              "groupes": 2,
+              "rappel": 0.972972972972973
+            },
+            {
+              "detail": "Politics",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.9666666666666667
+            },
+            {
+              "detail": "Philosophy",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.9333333333333333
+            },
+            {
+              "detail": "Miscellaneous",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.6333333333333333
+            },
+            {
+              "detail": "Physics",
+              "passages": 28,
+              "groupes": 1,
+              "rappel": 0.8928571428571429
+            },
+            {
+              "detail": "Quran",
+              "passages": 22,
+              "groupes": 1,
+              "rappel": 0.7727272727272727
+            }
+          ]
+        },
+        "presse": {
+          "rappel": 0.9953358208955224,
+          "ic95": [
+            0.9915592349363495,
+            1.0
+          ],
+          "rappel_test_E1B": 0.8476144109055501,
+          "detail": [
+            {
+              "detail": "Alqabas (Koweit)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.99
+            },
+            {
+              "detail": "Ryiadh (Arabie saoudite)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.986
+            },
+            {
+              "detail": "SaudiYoum (Arabie saoudite)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Youm7 (Egypte)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.994
+            },
+            {
+              "detail": "Almustaqbal (Liban)",
+              "passages": 404,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Alittihad (Emirats)",
+              "passages": 270,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Almasryalyoum (Egypte)",
+              "passages": 252,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Echoroukonline (Algerie)",
+              "passages": 160,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Techreen (Syrie)",
+              "passages": 114,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Sabanews (Yemen)",
+              "passages": 16,
+              "groupes": 1,
+              "rappel": 1.0
+            }
+          ]
+        }
+      },
+      "ensemble": {
+        "f1_macro": 0.9638947375043008,
+        "exactitude": 0.9639303482587065,
+        "par_classe": {
+          "CA": {
+            "precision": 0.9950232249502322,
+            "rappel": 0.9325248756218906,
+            "f1": 0.9627608346709471,
+            "n": 3216
+          },
+          "MSA": {
+            "precision": 0.9365125804564073,
+            "rappel": 0.9953358208955224,
+            "f1": 0.9650286403376545,
+            "n": 3216
+          }
+        },
+        "confusion": [
+          [
+            2999,
+            217
+          ],
+          [
+            15,
+            3201
+          ]
+        ],
+        "ic95_f1_macro": [
+          0.9351902053582545,
+          0.9731155726319596
+        ],
+        "n_par_classe": 3216
+      }
+    },
+    "M2": {
+      "C": 10,
+      "par_corpus": {
+        "ksucca": {
+          "rappel": 0.9240256536753824,
+          "ic95": [
+            0.9113661463823843,
+            0.9352276291370103
+          ],
+          "rappel_test_E1B": 0.9016553067185978,
+          "detail": [
+            {
+              "detail": "Literature and eloquence",
+              "passages": 1411,
+              "groupes": 40,
+              "rappel": 0.9114103472714387
+            },
+            {
+              "detail": "Hadith",
+              "passages": 1172,
+              "groupes": 34,
+              "rappel": 0.9752559726962458
+            },
+            {
+              "detail": "Poetry",
+              "passages": 849,
+              "groupes": 38,
+              "rappel": 0.9151943462897526
+            },
+            {
+              "detail": "Quranic Studies",
+              "passages": 724,
+              "groupes": 25,
+              "rappel": 0.8908839779005525
+            },
+            {
+              "detail": "Lexicons",
+              "passages": 661,
+              "groupes": 22,
+              "rappel": 0.962178517397882
+            },
+            {
+              "detail": "Jurisprudence",
+              "passages": 613,
+              "groupes": 16,
+              "rappel": 0.9494290375203915
+            },
+            {
+              "detail": "Ethics and Morals",
+              "passages": 591,
+              "groupes": 19,
+              "rappel": 0.9678510998307953
+            },
+            {
+              "detail": "Belief",
+              "passages": 541,
+              "groupes": 20,
+              "rappel": 0.8964879852125693
+            },
+            {
+              "detail": "History",
+              "passages": 520,
+              "groupes": 17,
+              "rappel": 0.8826923076923077
+            },
+            {
+              "detail": "Other biographies",
+              "passages": 464,
+              "groupes": 14,
+              "rappel": 0.9331896551724138
+            },
+            {
+              "detail": "Geography and Travel",
+              "passages": 386,
+              "groupes": 14,
+              "rappel": 0.8134715025906736
+            },
+            {
+              "detail": "Grammar and Morphology",
+              "passages": 379,
+              "groupes": 9,
+              "rappel": 0.9815303430079155
+            },
+            {
+              "detail": "Exegesis of The Quran",
+              "passages": 349,
+              "groupes": 13,
+              "rappel": 0.9570200573065902
+            },
+            {
+              "detail": "Genealogy",
+              "passages": 253,
+              "groupes": 8,
+              "rappel": 0.9051383399209486
+            },
+            {
+              "detail": "Prophet Muhammad Peace be upon him biography",
+              "passages": 234,
+              "groupes": 7,
+              "rappel": 0.9145299145299145
+            },
+            {
+              "detail": "Hadith Studies",
+              "passages": 221,
+              "groupes": 10,
+              "rappel": 0.9547511312217195
+            },
+            {
+              "detail": "Proverbs",
+              "passages": 187,
+              "groupes": 7,
+              "rappel": 0.839572192513369
+            },
+            {
+              "detail": "Language",
+              "passages": 143,
+              "groupes": 5,
+              "rappel": 0.9790209790209791
+            },
+            {
+              "detail": "Principles of Jurisprudence",
+              "passages": 111,
+              "groupes": 3,
+              "rappel": 0.9369369369369369
+            },
+            {
+              "detail": "Medicine",
+              "passages": 89,
+              "groupes": 3,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Novels",
+              "passages": 60,
+              "groupes": 2,
+              "rappel": 0.6666666666666666
+            },
+            {
+              "detail": "Astronomy",
+              "passages": 37,
+              "groupes": 2,
+              "rappel": 0.972972972972973
+            },
+            {
+              "detail": "Politics",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.8
+            },
+            {
+              "detail": "Philosophy",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.8
+            },
+            {
+              "detail": "Miscellaneous",
+              "passages": 30,
+              "groupes": 1,
+              "rappel": 0.6666666666666666
+            },
+            {
+              "detail": "Physics",
+              "passages": 28,
+              "groupes": 1,
+              "rappel": 0.8214285714285714
+            },
+            {
+              "detail": "Quran",
+              "passages": 22,
+              "groupes": 1,
+              "rappel": 0.7272727272727273
+            }
+          ]
+        },
+        "presse": {
+          "rappel": 0.9965796019900498,
+          "ic95": [
+            0.994676356992944,
+            0.9987351172694641
+          ],
+          "rappel_test_E1B": 0.8575949367088608,
+          "detail": [
+            {
+              "detail": "Alqabas (Koweit)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.992
+            },
+            {
+              "detail": "Ryiadh (Arabie saoudite)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.994
+            },
+            {
+              "detail": "SaudiYoum (Arabie saoudite)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.998
+            },
+            {
+              "detail": "Youm7 (Egypte)",
+              "passages": 500,
+              "groupes": 1,
+              "rappel": 0.996
+            },
+            {
+              "detail": "Almustaqbal (Liban)",
+              "passages": 404,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Alittihad (Emirats)",
+              "passages": 270,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Almasryalyoum (Egypte)",
+              "passages": 252,
+              "groupes": 1,
+              "rappel": 0.996031746031746
+            },
+            {
+              "detail": "Echoroukonline (Algerie)",
+              "passages": 160,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Techreen (Syrie)",
+              "passages": 114,
+              "groupes": 1,
+              "rappel": 1.0
+            },
+            {
+              "detail": "Sabanews (Yemen)",
+              "passages": 16,
+              "groupes": 1,
+              "rappel": 1.0
+            }
+          ]
+        }
+      },
+      "ensemble": {
+        "f1_macro": 0.9581160947638945,
+        "exactitude": 0.9581778606965174,
+        "par_classe": {
+          "CA": {
+            "precision": 0.9962950488379926,
+            "rappel": 0.9197761194029851,
+            "f1": 0.9565076798706548,
+            "n": 3216
+          },
+          "MSA": {
+            "precision": 0.9254981230147271,
+            "rappel": 0.9965796019900498,
+            "f1": 0.9597245096571343,
+            "n": 3216
+          }
+        },
+        "confusion": [
+          [
+            2958,
+            258
+          ],
+          [
+            11,
+            3205
+          ]
+        ],
+        "ic95_f1_macro": [
+          0.9243990483979385,
+          0.9687555430756388
+        ],
+        "n_par_classe": 3216
+      }
+    }
+  }
+}

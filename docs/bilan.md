@@ -21,7 +21,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
 | Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
 | Expérience E5 (courbe d'apprentissage) | faite pour M1 et M2 |
-| Expérience E4 (test externe) | faite sur KSUCCA (classique) pour M1 et M2 ; partie moderne (OSIAN) pas encore faite |
+| Expérience E4 (test externe) | faite pour M1 et M2 : KSUCCA (classique) et presse Abu El-Khair (MSA, à la place d'OSIAN, D16) |
 | Annotation des genres MSA | 1 806 œuvres (`annotations/genres_msa.csv`) |
 | Documentation | `README.md`, `docs/pipeline.md`, `docs/decisions.md`, `docs/glossaire.md` |
 
@@ -29,7 +29,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 
 Ces points sont détaillés dans `docs/decisions.md` (numéros entre parenthèses). Ils sont directement utilisables dans la partie 5 du rapport et dans les limites.
 
-1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source au lieu de la langue. KSUCCA et OSIAN servent seulement de tests externes (E4 : KSUCCA fait, OSIAN à faire).
+1. **OpenITI suffit pour les deux classes (D01).** Garder une seule source évite que le modèle reconnaisse la source au lieu de la langue. KSUCCA et un corpus de presse (Abu El-Khair, à la place d'OSIAN, D16) servent seulement de tests externes (E4).
 2. **La date 1450 H est une date conventionnelle (D03).** OpenITI l'attribue aux auteurs vivants ou non datés, y compris des collectifs, des institutions et des sites web, qu'on a exclus.
 3. **Des textes classiques sont rangés sous le nom de leur éditeur moderne (D04, D14).** 41 textes repérés par les métadonnées, puis 26 autres repérés en annotant les genres (abrégés d'al-Dhahabī ou d'Ibn Kathīr, recueils d'anecdotes anciennes…). Tous exclus. L'étiquetage par la date de l'auteur laisse donc du bruit, que seule une relecture humaine fait apparaître.
 4. **Les textes d'OpenITI n'ont pas de voyelles (D07).** Le biais de vocalisation prévu dans la présentation ne se pose pas. L'expérience E2 porte donc sur la ponctuation.
@@ -177,16 +177,16 @@ Fichiers : `results/metrics/E5_bert_M3.json`, `results/metrics/E5_bert_M4.json`.
 
 Fichier : `results/metrics/E5_classic.json` (la version précédente est dans `v2_avant_D14/`).
 
-### E4 : test externe sur KSUCCA (arabe classique)
+### E4 : test externe (KSUCCA pour le classique, presse Abu El-Khair pour la MSA)
 
-Passages de KSUCCA préparés comme ceux d'OpenITI, sans les passages dont le texte est déjà dans l'entraînement (D15). M1 et M2 sont entraînés sur E1-B. KSUCCA ne contient que du classique : la mesure est la part des passages classés CA.
+Passages préparés comme ceux d'OpenITI. Pour KSUCCA, on retire les passages dont le texte est déjà dans l'entraînement (D15). Pour la MSA, OSIAN étant introuvable, on prend un échantillon de 5 000 articles de presse de 10 journaux de 8 pays (D16). M1 et M2 sont entraînés sur E1-B. Chaque corpus ne contient qu'une classe : on mesure d'abord la part des passages bien classés, puis le F1 macro sur l'ensemble des deux, avec autant de passages de chaque classe.
 
-| Modèle | KSUCCA : passages classés CA | Intervalle à 95 % | Test E1-B : rappel CA |
-|---|---:|---:|---:|
-| M1 | 93,7 % | [92,3 – 94,7] | 92,2 % |
-| M2 | 92,4 % | [91,1 – 93,5] | 90,2 % |
+| Modèle | KSUCCA : classés CA | Presse : classés MSA | F1 macro, ensemble | Test E1-B : rappel CA / MSA, F1 macro |
+|---|---:|---:|---:|---:|
+| M1 | 93,7 % [92,3 – 94,7] | 99,5 % [99,2 – 100] | 0,964 [0,935 – 0,973] | 92,2 % / 84,8 %, 0,884 |
+| M2 | 92,4 % [91,1 – 93,5] | 99,7 % [99,5 – 99,9] | 0,958 [0,924 – 0,969] | 90,2 % / 85,8 %, 0,880 |
 
-10 135 passages, 245 auteurs, 410 œuvres (344 passages retirés car déjà vus).
+KSUCCA : 10 135 passages, 245 auteurs, 410 œuvres (344 passages retirés car déjà vus). Presse : 3 216 passages (les articles de moins de 110 mots ne donnent aucun passage), 10 journaux. Ensemble équilibré : 3 216 passages par classe.
 
 | Genre KSUCCA (M1) | Passages | Auteurs | Classés CA |
 |---|---:|---:|---:|
@@ -199,12 +199,13 @@ Passages de KSUCCA préparés comme ceux d'OpenITI, sans les passages dont le te
 | Proverbes | 187 | 7 | 84,0 % |
 | Géographie et voyages | 386 | 14 | 80,8 % |
 
-- **Le classique est aussi bien reconnu hors d'OpenITI** (93,7 % contre 92,2 %) : le modèle ne s'appuie pas sur le balisage ou la préparation propres à OpenITI.
-- **Ce n'est pas un test indépendant** : KSUCCA vient surtout de shamela.ws, comme OpenITI, et environ 60 % de ses livres sont d'auteurs vus à l'entraînement (D15).
-- **Le biais de genre se retrouve** : les genres religieux sont presque toujours reconnus (ḥadīth, exégèse, droit : 97 à 98 %), les genres profanes moins bien (géographie et voyages : 81 %, proverbes : 84 %). C'est le biais de E3 vu du côté classique : en MSA, le religieux était mal reconnu ; ici, c'est le profane. Le modèle associe le religieux au classique et le profane au moderne.
-- **Reste à faire : la partie moderne** (presse, OSIAN). C'est elle qui dira si le modèle a appris la MSA ou le style de Hindawi (`docs/limites.md`, 1.3). Le site qui distribue OSIAN (Leipzig) était injoignable le 30/12.
+- **Le modèle n'a pas seulement appris la MSA de Hindawi** : la presse de 8 pays est reconnue à 99,5 %, bien mieux que la MSA de notre test (84,8 %). Chaque journal dépasse 98,6 %, qu'il emploie la graphie égyptienne « فى » (Youm7 : 100 % des cas, Almasryalyoum : 61 %) ou non (les 8 autres : 4 % au plus) : cette graphie (D11) n'est pas le raccourci.
+- **La presse est pourtant le cas facile** : c'est un genre profane, très loin du classique. La MSA difficile reste la MSA religieuse (53 % pour M1 dans le test E1-B, E3). Le F1 macro de 0,96 sur l'ensemble ne veut donc pas dire que le modèle est meilleur hors d'OpenITI : les deux corpus extérieurs sont plus faciles que notre test.
+- **Les 15 passages de presse classés CA (M1) sont presque tous particuliers** : 6 citations anciennes (ḥadīth, fatwa sur la possession des chiens, anecdotes d'Ibn ʿAqīl et d'Ibn ʿAbd al-Ḥakam, chronique), qui sont de bonnes réponses au sens de la langue ; 6 poèmes nabaṭī (poésie en dialecte du Golfe, dans *al-Riyāḍ*), qui ne sont ni du CA ni de la MSA, que le modèle classe CA, peut-être parce qu'ils sont en vers ; 3 vraies erreurs seulement (articles de santé de *Youm7*).
+- **Le classique est aussi bien reconnu hors d'OpenITI** (93,7 % contre 92,2 %) : le modèle ne s'appuie pas sur la préparation des textes d'OpenITI. Mais KSUCCA n'est pas un test indépendant : il vient surtout de shamela.ws, comme OpenITI, et environ 60 % de ses livres sont d'auteurs vus à l'entraînement (D15).
+- **Le biais de genre se retrouve du côté classique** : les genres religieux sont presque toujours reconnus (ḥadīth, exégèse, droit : 97 à 98 %), les genres profanes moins bien (géographie et voyages : 81 %, proverbes : 84 %). En MSA (E3), c'était l'inverse : le religieux était mal reconnu. Le modèle associe le religieux au classique et le profane au moderne.
 
-Fichiers : `results/metrics/E4_ksucca.json`, `results/predictions/E4_ksucca.csv` (identifiants et prédictions, sans texte).
+Fichiers : `results/metrics/E4_ksucca_presse.json`, `results/predictions/E4_ksucca_presse.csv` (identifiants et prédictions, sans texte).
 
 ### Mots les plus discriminants (M2, E1-B)
 
@@ -255,4 +256,4 @@ Fichiers : `results/metrics/E1B.json`, `results/metrics/E1B_M5_traits.csv`, `res
 
 1. Intégrer CAMeLBERT dans la partie 5 du rapport (fait dans le brouillon de la partie 5).
 2. Pour le rapport : présenter en score principal le score global **et** le score à genre égal (religion, histoire) (fait dans le brouillon de la partie 5).
-3. Test externe (E4) : fait sur KSUCCA ; reste OSIAN (partie moderne), dès que le corpus est téléchargeable.
+3. Test externe (E4) : fait (KSUCCA et presse Abu El-Khair).

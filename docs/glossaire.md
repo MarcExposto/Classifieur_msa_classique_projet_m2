@@ -79,7 +79,7 @@ Les termes utilisés dans le projet, expliqués simplement.
 | E1 | biais d'auteur : partition aléatoire (E1-A) contre partition par auteur (E1-B) |
 | E2 | influence de la ponctuation et des conventions d'édition |
 | E3 | influence du genre et du thème |
-| E4 | test sur d'autres corpus (KSUCCA, OSIAN) |
+| E4 | test sur d'autres corpus (KSUCCA pour le classique, presse Abu El-Khair pour la MSA) |
 | E5 | performances avec peu de données |
 | E6 | analyse des mots discriminants et des erreurs |
 | D01, D02… | décisions numérotées, voir `docs/decisions.md` |

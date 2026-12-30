@@ -22,7 +22,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 
 - **Limite :** tout vient d'OpenITI (D01), et 80 % des œuvres MSA viennent de la fondation Hindawi (livres égyptiens : romans, essais, histoire, traductions).
 - **Conséquence :** le modèle peut avoir appris « la MSA de Hindawi » plutôt que la MSA : graphies propres à ces éditions (« وفى », D11), choix de ponctuation, genres de ce catalogue. Les traductions modernes, gardées en MSA (D06), ont aussi leur propre style.
-- **Que faire :** test externe (expérience E4). Fait sur KSUCCA pour le classique (2.8) : le classique est aussi bien reconnu hors d'OpenITI. Reste la partie moderne (OSIAN, presse) : c'est elle qui répond à la question de Hindawi. Tant qu'elle n'est pas faite, aucun score MSA ne vaut en dehors d'OpenITI.
+- **Fait :** test externe (E4, section 2.8). La presse de 8 pays (corpus Abu El-Khair, D16) est reconnue comme MSA à 99,5 % par M1 : le modèle n'a pas seulement appris la MSA de Hindawi. Mais la presse est le cas facile (genre profane) : on ne sait toujours pas comment le modèle se comporte sur de la MSA religieuse ou savante venue d'ailleurs que d'OpenITI.
 
 ### 1.4 Le genre n'est pas réparti de la même façon dans les deux classes
 
@@ -126,13 +126,15 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | On n'a cherché que dans un sens : des textes anciens rangés en MSA. | L'inverse (introductions ou notes modernes longues dans des éditions de textes CA) n'a pas été vérifié. |
 | Les cas douteux ont été tranchés par une seule personne. | Une partie des décisions (traductions modernes gardées, études avec de longues citations exclues) se discute. |
 
-### 2.8 E4 : test externe sur KSUCCA (M1 : 93,7 % des passages classés CA ; 92,2 % sur le test E1-B)
+### 2.8 E4 : test externe (M1 : KSUCCA 93,7 % classés CA ; presse 99,5 % classés MSA ; F1 macro 0,964 sur l'ensemble)
 
 | Limite | Conséquence |
 |---|---|
 | KSUCCA vient surtout de shamela.ws, comme une grande partie d'OpenITI ; environ 60 % de ses livres sont d'auteurs vus à l'entraînement (D15). | Ce n'est pas un test indépendant : il montre que le modèle ne dépend pas de la préparation des textes d'OpenITI, pas qu'il reconnaît le classique dans des textes nouveaux. |
 | On retire seulement le texte déjà vu mot pour mot (8-grammes, seuil de 20 %) ; la correspondance des auteurs entre les deux corpus est approximative. | Des passages d'œuvres très proches (autres éditions, abrégés) peuvent rester. Le score est plutôt optimiste. |
-| KSUCCA ne contient qu'une classe. | On mesure un rappel, pas un F1 macro : on ne sait pas combien de passages MSA seraient pris pour du classique dans ce cadre. |
+| Les deux corpus extérieurs sont plus faciles que notre test : classique surtout religieux d'un côté, presse de l'autre. | Le F1 macro de 0,96 sur l'ensemble est plus haut que celui du test E1-B (0,88) à cause de la composition des corpus, pas parce que le modèle généralise mieux. |
+| La presse vient d'un seul corpus (Abu El-Khair, surtout des années 2000) et d'un échantillon de 5 000 articles ; la licence n'est pas précisée (D16). | Les journaux sont inégalement représentés (16 passages pour Sabanews, 500 pour les plus gros). Le corpus sert seulement à l'évaluation et n'est pas redistribué. |
+| L'intervalle de la presse est calculé sur 10 journaux seulement. | Il est sans doute trop étroit. |
 | Seuls M1 et M2 ont été testés. | CAMeLBERT n'est pas testé hors d'OpenITI (il faudrait le réentraîner : environ 2 h 45 par modèle). |
 | Les genres rares (moins de 100 passages) reposent sur 1 à 3 auteurs. | Leurs scores ne sont pas interprétables un par un. |
 
@@ -140,7 +142,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 
 Par ordre d'importance :
 
-1. **Test externe (E4) sur la partie moderne (OSIAN)** : seul moyen de savoir si le modèle a appris la MSA ou Hindawi (1.3). KSUCCA est fait (2.8).
+1. **Test externe sur de la MSA religieuse ou savante hors d'OpenITI** : E4 (2.8) montre que la presse est bien reconnue, mais c'est le cas facile ; la MSA difficile (religieuse) n'a été testée que dans OpenITI.
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
 3. **Plusieurs graines de partition** pour E1-B (1.5).
 4. **E3 pour M2** (2.3).
