@@ -80,7 +80,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 | Peu d'auteurs dans certains tests : 18 auteurs MSA en religion, **5 auteurs CA** en pensée et sciences. | Le résultat « pensée et sciences » (0,97–0,99) n'est pas fiable et ne doit pas être commenté. Celui de religion a un intervalle large ([0,63 – 0,79]). |
 | Le tableau croisé (entraînement sur un genre, test sur un autre) n'a pas d'intervalles de confiance, et les modèles par genre n'ont pas la même taille (449 à 5 302 passages). | Ne comparer que les grands écarts (par exemple 0,48 contre 0,99), pas les différences de quelques points. |
 | Les partitions E3 sont rééquilibrées par genre : le test n'est pas le même que celui de E1-B. | Les scores par genre ne se comparent pas directement au 0,884 global ; seul le rappel par genre sur le test E1-B (53 % pour la MSA religieuse) s'y rapporte directement. |
-| E3 complet n'est fait que pour M1 ; pour M3 et M4, on n'a pour l'instant que le modèle complet testé par genre. | Le biais de genre touche aussi CAMeLBERT (religion 0,83–0,85 contre 0,97 pour les lettres), mais moins fortement. Il reste à vérifier pour M2. |
+| E3 est fait pour M1, M3 et M4, mais pas pour M2 ; le témoin « tous genres, même taille » n'est fait que pour M1. | Le biais de genre touche aussi CAMeLBERT (religion 0,83–0,85 contre 0,97 pour les lettres), mais moins fortement. Pour CAMeLBERT, on ne peut pas séparer l'effet du genre de celui de la taille de l'entraînement. |
 
 ### 2.3 bis CAMeLBERT sur E1-B (M3 : 0,921 ; M4 : 0,926)
 
@@ -98,6 +98,8 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 |---|---|
 | Trois tirages seulement jusqu'à 1 000 passages, un seul au-delà. | La forme générale de la courbe est fiable ; un écart d'un point entre deux tailles voisines ne l'est pas. |
 | Les sous-ensembles gardent le mélange de genres du corpus. | Le score élevé avec 100 passages s'explique en partie par le genre (E3) : avec peu de données, le modèle apprend d'abord « religieux = classique ». |
+| CAMeLBERT : validation réduite à 1 000 passages par classe, 10 époques jusqu'à 1 000 passages, et choix de la meilleure époque sur la validation. | Ce choix d'époque est un réglage que M1 et M2 n'ont pas ; il avantage un peu CAMeLBERT avec peu de données. L'écart (8 à 10 points à 100 passages) reste bien plus grand que cet effet. |
+| M4 a pu voir des textes de notre test pendant son pré-entraînement sur OpenITI. | Son excellent score avec 100 passages (0,91) peut en partie venir de là. M3, pré-entraîné sur de l'arabe moderne, obtient 0,88 : la conclusion H2 tient sans M4. |
 | Le test est le même pour toutes les tailles. | Toute la courbe dépend des 410 auteurs de ce test (voir 1.5). |
 
 ### 2.5 Mots les plus discriminants (M2)
@@ -114,7 +116,7 @@ Les chiffres viennent de la version actuelle des résultats (v3, voir `docs/bila
 |---|---|
 | Petits effectifs : 54 passages MSA de test contiennent la formule. | Le 28 % de passages MSA bien classés avec la formule est fragile. |
 | On ne mesure qu'une formule. | D'autres marqueurs religieux ou confessionnels peuvent jouer le même rôle sans avoir été cherchés. |
-| D13 donne d'anciens chiffres (v2) : 3,0 % en MSA, 61 %, 85 erreurs sur 1 002. Le bilan donne ceux de v3 : 3,4 %, 28 %, 81 sur 948. | Dans le rapport, utiliser les chiffres de v3 (`results/metrics/E1B_M1_formule.json`). |
+| Le score des passages MSA avec la formule a beaucoup changé d'une version à l'autre (61 % en v2, 28 % en v3), en changeant seulement les auteurs du test. | Ce chiffre dépend de quelques auteurs : il illustre une difficulté, il ne la mesure pas. Utiliser les chiffres de v3 (`results/metrics/E1B_M1_formule.json`). |
 
 ### 2.7 Correction D14 (0,886 → 0,892 à modèles égaux)
 
@@ -131,7 +133,7 @@ Par ordre d'importance :
 1. **Test externe (E4)** sur OSIAN et KSUCCA : seul moyen de savoir si le modèle a appris la MSA ou Hindawi (1.3).
 2. **Relecture humaine** : 100 passages pour le bruit d'étiquetage (1.1, 2.7) et 100 lignes de l'annotation des genres (2.3).
 3. **Plusieurs graines de partition** pour E1-B (1.5).
-4. **E3 pour M2**, et fin de E3 pour CAMeLBERT (2.3).
+4. **E3 pour M2** (2.3).
 5. **Plusieurs graines d'entraînement pour CAMeLBERT** (2.3 bis).
 6. **Variante avec orthographe normalisée** (2.2).
 6. **Repérage des quasi-doublons** entre auteurs (1.6).

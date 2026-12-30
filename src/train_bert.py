@@ -19,8 +19,10 @@ Usage :
 """
 
 import argparse
+import gc
 import json
 import shutil
+import sys
 import time
 from pathlib import Path
 
@@ -72,11 +74,12 @@ def affiner(nom, tokenizer, tr, dev, args, seed):
     torch.manual_seed(seed)
     modele = AutoModelForSequenceClassification.from_pretrained(nom, num_labels=2)
     n = int(tr["label_auto"].value_counts().min())
-    pas = -(-len(tr) // args.batch) * nb_epoques(n)
+    pas = -(-len(tr) // (args.batch * args.accumulation)) * nb_epoques(n)
     reglages = TrainingArguments(
         output_dir=args.tmp, seed=seed,
         num_train_epochs=nb_epoques(n), learning_rate=2e-5, warmup_steps=int(0.1 * pas), weight_decay=0.01,
         per_device_train_batch_size=args.batch, per_device_eval_batch_size=args.batch * 2,
+        gradient_accumulation_steps=args.accumulation,
         eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="f1",
         fp16=torch.cuda.is_available(), report_to="none", logging_strategy="epoch",
@@ -89,6 +92,15 @@ def affiner(nom, tokenizer, tr, dev, args, seed):
     trainer.train()
     journal = [l for l in trainer.state.log_history if "eval_f1" in l]
     return trainer, {"epoques": nb_epoques(n), "f1_dev_par_epoque": [round(l["eval_f1"], 4) for l in journal]}
+
+
+def liberer():
+    """Vide la memoire du GPU entre deux modeles (carte NVIDIA ou GPU de Mac)."""
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    elif torch.backends.mps.is_available():
+        torch.mps.empty_cache()
 
 
 def predire(trainer, df, tokenizer, longueur):
@@ -122,10 +134,16 @@ def main():
     p.add_argument("--tache", choices=["E1B", "E5", "E3"], required=True)
     p.add_argument("--longueur", type=int, default=256, help="nombre maximal de sous-mots")
     p.add_argument("--batch", type=int, default=32)
+    p.add_argument("--accumulation", type=int, default=1,
+                   help="lots additionnes avant chaque mise a jour (--batch 8 --accumulation 2 = lots de 16, "
+                        "avec moins de memoire)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--tmp", default="/tmp/bert")
     p.add_argument("--out", default="results")
     p.add_argument("--limite", type=int, default=0, help="test rapide : n passages par partition")
+    p.add_argument("--un-modele", action="store_true",
+                   help="E3 et E5 : entrainer un seul modele puis s'arreter (code 10 s'il en reste) ; "
+                        "on relance le script jusqu'au bout, la memoire du GPU est ainsi videe entre deux modeles")
     args = p.parse_args()
 
     nom = MODELES[args.modele]
@@ -169,9 +187,15 @@ def main():
     elif args.tache == "E5":
         # validation reduite (1 000 passages par classe) pour que les petites tailles restent rapides
         dev = sous_ensemble(e1b["dev"], 1000, args.seed)
-        lignes, chemin = [], out_m / f"E5_bert_{args.modele}.json"
+        chemin = out_m / f"E5_bert_{args.modele}.json"
+        # reprise : on garde les modeles deja entraines (sauf le point final, ajoute a la fin)
+        lignes = json.load(open(chemin, encoding="utf-8")) if chemin.exists() else []
+        lignes = [l for l in lignes if "epoques" in l]
+        faits = {(l["par_classe"], l["graine"]) for l in lignes}
         for n in TAILLES:
             for seed in (GRAINES_PETITES_TAILLES if n <= 1000 else [42]):
+                if (n, seed) in faits:
+                    continue
                 sub = sous_ensemble(e1b["train"], n, seed)
                 trainer, journal = affiner(nom, tokenizer, sub, dev, args, seed)
                 r, _ = noter(trainer, e1b["test"], tokenizer, args.longueur, n_tirages=300)
@@ -181,8 +205,10 @@ def main():
                                "ic95_haut": r["ic95_f1_macro"][1]})
                 print(f"{args.modele} n={n:>6} graine={seed:<5} F1={r['f1_macro']:.3f}", flush=True)
                 del trainer
-                torch.cuda.empty_cache()
+                liberer()
                 ecrire(chemin, lignes)   # sauvegarde apres chaque modele
+                if args.un_modele:
+                    sys.exit(10)
         # point final : l'entrainement complet, repris de la tache E1B s'il existe
         complet = out_m / f"E1B_{args.modele}.json"
         if complet.exists():
@@ -194,8 +220,12 @@ def main():
             ecrire(chemin, lignes)
 
     else:  # E3
-        res, chemin = {**commun, "entraine_sur_un_genre": {}}, out_m / f"E3_genre_{args.modele}.json"
+        chemin = out_m / f"E3_genre_{args.modele}.json"
+        # reprise : on garde les genres deja faits
+        res = json.load(open(chemin, encoding="utf-8")) if chemin.exists() else {**commun, "entraine_sur_un_genre": {}}
         for g in genres:
+            if g in res["entraine_sur_un_genre"]:
+                continue
             tr_g = e3["train"][e3["train"]["genre"] == g]
             dev_g = e3["dev"][e3["dev"]["genre"] == g]
             trainer, journal = affiner(nom, tokenizer, tr_g, dev_g, args, args.seed)
@@ -206,7 +236,11 @@ def main():
                     "f1_macro": rh["f1_macro"], "ic95": rh["ic95_f1_macro"], "auteurs": rh["auteurs"]}
             print(g, {h: round(v["f1_macro"], 3) for h, v in res["entraine_sur_un_genre"][g]["test"].items()},
                   flush=True)
+            del trainer
+            liberer()
             ecrire(chemin, res)
+            if args.un_modele:
+                sys.exit(10)
 
 
 if __name__ == "__main__":

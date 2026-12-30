@@ -1,11 +1,11 @@
 # Bilan d'étape — partie D (code)
 
-**Date :** 28 décembre 2026
+**Date :** 29 décembre 2026
 **Branche :** `anes`
 
 ## En une phrase
 
-Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,78.
+Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, sans biais d'auteur marqué et sans dépendre de la ponctuation ; mais l'expérience E3 montre qu'une bonne partie de ce score vient du **genre** des textes : à genre égal, sur les textes religieux, le score tombe à 0,72–0,78. CAMeLBERT (M3, M4) fait mieux (0,92–0,93), surtout avec peu de données, mais le biais de genre demeure.
 
 ## 1. Ce qui est fait
 
@@ -16,7 +16,7 @@ Les modèles simples atteignent un F1 macro de 0,88 sur des auteurs jamais vus, 
 | Nettoyage et découpage | 200 255 passages de 100 mots, dont 780 retirés ensuite (D14) |
 | Partitions | entraînement 40 404 passages, validation 9 576, test 8 216 ; autant de CA que de MSA ; un auteur n'est jamais dans deux partitions |
 | Modèles M0, M1, M2, M5 | entraînés et évalués |
-| Modèles CAMeLBERT M3, M4 | entraînés et évalués sur E1-B ; E3 et E5 en cours |
+| Modèles CAMeLBERT M3, M4 | entraînés et évalués : E1-B, E3, E5 |
 | Expérience E1 (biais d'auteur) | faite |
 | Expérience E2 (avec et sans ponctuation) | faite pour M1 et M2 |
 | Expérience E3 (genre) | faite pour M1 (genres MSA annotés à la main, genres CA tirés d'OpenITI) |
@@ -100,7 +100,21 @@ Sur le test E1-B, le modèle complet reconnaît 92 % des passages CA religieux, 
 | Lettres | 0,95 [0,92 – 0,97] | 0,97 [0,94 – 0,98] | 0,97 [0,94 – 0,99] | 95 % / 95 % / 96 % |
 | Pensée et sciences | 0,97 | 0,98 | 0,98 | 95 % / 97 % / 98 % |
 
-CAMeLBERT réduit le biais de genre sans le supprimer : la religion reste 12 à 14 points sous les lettres, et le modèle y laisse encore passer un texte moderne sur quatre. L'expérience E3 complète (un modèle par genre) est en cours pour M3 et M4.
+CAMeLBERT réduit le biais de genre sans le supprimer : la religion reste 12 à 14 points sous les lettres, et le modèle y laisse encore passer un texte moderne sur quatre.
+
+**CAMeLBERT entraîné sur un seul genre** (F1 macro sur le test du même genre ; entre parenthèses, le modèle complet) :
+
+| Genre | M1 | M3 | M4 |
+|---|---:|---:|---:|
+| Religion | 0,78 (0,72) | 0,87 [0,82 – 0,91] (0,83) | 0,87 [0,82 – 0,92] (0,85) |
+| Histoire et biographies | 0,85 (0,81) | 0,89 (0,89) | 0,91 (0,88) |
+| Lettres | 0,96 (0,95) | 0,96 (0,97) | 0,96 (0,97) |
+
+- **Même constat que pour M1** : sur la religion, un modèle entraîné sur ce seul genre, avec quatre fois moins de passages, fait mieux que le modèle complet (0,87 contre 0,83–0,85). Le déséquilibre des genres pèse donc aussi sur CAMeLBERT.
+- **Le transfert d'un genre à l'autre reste mauvais** : entraîné sur les lettres, CAMeLBERT obtient 0,69 (M3) et 0,66 (M4) sur la religion, comme M1 (0,65).
+- Pensée et sciences : 0,98–0,99, mais avec 5 auteurs CA dans le test (non fiable).
+
+Fichiers : `results/metrics/E3_genre_M3.json`, `results/metrics/E3_genre_M4.json`.
 
 **2. Entraîné sur un genre, testé sur un autre** (lignes : genre d'entraînement ; colonnes : genre de test) :
 
@@ -144,13 +158,21 @@ F1 macro sur le test E1-B, selon le nombre de passages d'entraînement par class
 |---|---:|---:|---:|---:|---:|---:|---:|
 | M1 | 0,806 | 0,833 | 0,843 | 0,851 | 0,863 | 0,873 | 0,884 |
 | M2 | 0,775 | 0,807 | 0,817 | 0,836 | 0,853 | 0,872 | 0,880 |
+| M3 : CAMeLBERT-MSA | 0,882 | 0,886 | 0,890 | 0,891 | 0,904 | 0,914 | 0,921 |
+| M4 : CAMeLBERT-CA | 0,908 | 0,911 | 0,912 | 0,916 | 0,917 | 0,929 | 0,926 |
 
 ![Courbe d'apprentissage](../results/figures/E5_courbe.png)
 
 - **Avec seulement 100 passages par classe, M1 atteint déjà 0,81** : la différence entre les deux variétés (et entre les genres, voir E3) est en grande partie visible au niveau des caractères.
 - **Le score monte vite jusqu'à 1 000 passages, puis progresse lentement** : passer de 10 000 à 20 000 passages n'apporte qu'un point.
 - **M1 est meilleur que M2 avec peu de données** (3 points à 100 passages) ; l'écart disparaît au-delà de 10 000.
-- Ces chiffres serviront de référence pour CAMeLBERT (question Q2 : un modèle pré-entraîné fait-il mieux avec peu de données ?) ; la courbe de M3 et M4 est en cours.
+- **CAMeLBERT fait beaucoup mieux avec peu de données (hypothèse H2 confirmée)** : avec 100 passages par classe, M3 obtient 0,88 et M4 0,91, autant ou plus que M1 avec tous les passages (0,884). L'écart avec M1 est de 8 à 10 points à 100 passages, et de 4 points avec tout.
+- **Il gagne ensuite peu** : de 100 à 20 000 passages, 4 points pour M3 et 2 points pour M4. Le pré-entraînement apporte l'essentiel.
+- **M4 est meilleur que M3 avec peu de données** (2 à 3 points jusqu'à 1 000 passages), puis l'écart se réduit. Il faut garder en tête que M4 a été pré-entraîné sur OpenITI (voir `docs/limites.md`).
+
+![Courbe d'apprentissage, quatre modèles](../results/figures/E5_courbe_bert.png)
+
+Fichiers : `results/metrics/E5_bert_M3.json`, `results/metrics/E5_bert_M4.json`.
 
 Fichier : `results/metrics/E5_classic.json` (la version précédente est dans `v2_avant_D14/`).
 
@@ -201,6 +223,6 @@ Fichiers : `results/metrics/E1B.json`, `results/metrics/E1B_M5_traits.csv`, `res
 
 ## 6. Prochaines étapes (partie D)
 
-1. Finir CAMeLBERT : E3 (un modèle par genre) et E5 (courbe d'apprentissage, question Q2 avec peu de données).
+1. Intégrer CAMeLBERT dans la partie 5 du rapport (fait dans le brouillon de la partie 5).
 2. Pour le rapport : présenter en score principal le score global **et** le score à genre égal (religion, histoire).
 3. Si le temps le permet : test externe sur KSUCCA et OSIAN (E4).

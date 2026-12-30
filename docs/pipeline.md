@@ -194,7 +194,7 @@ Sur son ordinateur : `.venv/bin/python src/train_bert.py --modele M3 --tache E1B
 - **M3** : CAMeLBERT-MSA (`CAMeL-Lab/bert-base-arabic-camelbert-msa`), pré-entraîné sur de l'arabe moderne ;
 - **M4** : CAMeLBERT-CA (`CAMeL-Lab/bert-base-arabic-camelbert-ca`), pré-entraîné sur de l'arabe classique.
 
-Réglages : 256 sous-mots au plus par passage (le script affiche la part des passages coupés), taux d'apprentissage 2e-5, lots de 32 par défaut (16 sur un GPU de 16 Go, comme prévu par le cahier des charges) ; 3 époques (5 jusqu'à 3 000 passages par classe, 10 jusqu'à 1 000), en gardant l'époque qui a le meilleur F1 macro sur la validation.
+Réglages : 256 sous-mots au plus par passage (le script affiche la part des passages coupés), taux d'apprentissage 2e-5, lots de 32 par défaut (16 sur un GPU de 16 Go, comme prévu par le cahier des charges ; sur le Mac, E3 et E5 ont été faits avec `--batch 8 --accumulation 2`, qui revient à des lots de 16 avec moins de mémoire) ; 3 époques (5 jusqu'à 3 000 passages par classe, 10 jusqu'à 1 000), en gardant l'époque qui a le meilleur F1 macro sur la validation.
 
 | Commande (`src/train_bert.py`) | Ce qu'elle fait | Sorties |
 |---|---|---|
@@ -202,7 +202,9 @@ Réglages : 256 sous-mots au plus par passage (le script affiche la part des pas
 | `--modele M3 --tache E5` | courbe d'apprentissage, mêmes tailles et mêmes graines que pour M1 et M2 (validation réduite à 1 000 passages par classe) | `results/metrics/E5_bert_M3.json` |
 | `--modele M3 --tache E3` | un modèle par genre, testé sur chaque genre | `results/metrics/E3_genre_M3.json` |
 
-Même chose avec `--modele M4`. Figure commune aux quatre modèles :
+Même chose avec `--modele M4`. Pour E3 et E5, qui entraînent plusieurs modèles, l'option `--un-modele` entraîne un seul modèle puis s'arrête (code 10 s'il en reste) : on relance le script jusqu'au bout, ce qui vide la mémoire du GPU entre deux modèles ; les modèles déjà faits sont sautés.
+
+Figure commune aux quatre modèles :
 
 ```bash
 .venv/bin/python src/plot_learning_curve.py --entree results/metrics/E5_classic.json \
